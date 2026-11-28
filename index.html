@@ -284,8 +284,8 @@ html.dark .hubh{color:#c4b5fd}html.dark .hubh::after{background:linear-gradient(
 <div class="box"><h3>قناة هادي على واتساب</h3><p>أخبار الموقع والامتحانات الجديدة.</p><a class="btn" style="background:#7c3aed" href="https://whatsapp.com/channel/0029VbDlGRLHQbS7uO4PYl3J" target="_blank" rel="noopener noreferrer">ادخل القناة</a></div><div class="box"><h3>إنت مدرس؟</h3><p>اعرف إزاي تتواصل معانا.</p><a class="btn" style="background:#0f766e" href="#forteachers">للمدرسين</a></div></div><div class="view" data-v="daily"><p class="lbl" id="daily">التحدي اليومي</p><h2 class="hd">سؤال ولفة كل يوم</h2>
 <div class="dl-streak"><span class="dl-flame">🔥</span><div><div class="dl-num" id="dlS">0</div><div class="dl-lbl">يوم متواصل في التحدي</div></div><div class="dl-best">أحسن سلسلة<b id="dlB">0</b></div></div>
 <div class="dl-card"><h3>❓ سؤال اليوم</h3><span class="dl-subj" id="dlSubj"></span><p class="dl-q" id="dlQ"></p><div id="dlOpts"></div><p class="dl-why" id="dlWhy"></p></div>
-<div class="dl-card"><h3>🎡 عجلة الحظ</h3><p class="srcs" style="margin-top:0">لفة واحدة كل يوم: يا مهمة صغيرة تخلصها في دقايق، يا نصيحة تشد حيلك.</p>
-<div class="dl-wheelbox"><span class="dl-ptr"></span><div class="dl-wheel" id="dlW"></div><span class="dl-seg" style="transform:rotate(0deg)">مهمة</span><span class="dl-seg" style="transform:rotate(45deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(90deg)">مهمة</span><span class="dl-seg" style="transform:rotate(135deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(180deg)">مهمة</span><span class="dl-seg" style="transform:rotate(225deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(270deg)">مهمة</span><span class="dl-seg" style="transform:rotate(315deg)">نصيحة</span><span class="dl-hub">🎁</span></div>
+<div class="dl-card"><h3>🎡 عجلة الحظ</h3><p class="srcs" style="margin-top:0">لفة واحدة كل يوم: يا مهمة صغيرة تخلصها في دقايق، يا نصيحة تشد حيلك، يا سؤال مراجعة سريع.</p>
+<div class="dl-wheelbox"><span class="dl-ptr"></span><div class="dl-wheel" id="dlW"></div><span class="dl-seg" style="transform:rotate(0deg)">مهمة</span><span class="dl-seg" style="transform:rotate(40deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(80deg)">سؤال</span><span class="dl-seg" style="transform:rotate(120deg)">مهمة</span><span class="dl-seg" style="transform:rotate(160deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(200deg)">سؤال</span><span class="dl-seg" style="transform:rotate(240deg)">مهمة</span><span class="dl-seg" style="transform:rotate(280deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(320deg)">سؤال</span><span class="dl-hub">🎁</span></div>
 <div class="dl-spin"><button class="bt" id="dlSpin" type="button">لف العجلة</button></div>
 <div class="dl-res" id="dlRes"></div></div>
 <p class="srcs">اليوم بيتحسب في السلسلة لما تحل سؤال اليوم أو تلف العجلة. كل حاجة بتتحفظ على موبايلك بس ومفيش حاجة بتتبعت لأي حد، فلو مسحت بيانات المتصفح السلسلة هتبدأ من جديد. اليوم بيتحسب بتوقيت القاهرة.</p></div>
@@ -306,14 +306,16 @@ html.dark .hubh{color:#c4b5fd}html.dark .hubh::after{background:linear-gradient(
 .dl-no{background:#fee2e2!important;border-color:#dc2626!important}
 .dl-why{font-size:13px;color:#475569;margin:4px 0 0}
 .dl-wheelbox{position:relative;width:230px;height:230px;margin:6px auto}
-.dl-wheel{width:100%;height:100%;border-radius:50%;border:6px solid #7c3aed;box-sizing:border-box;box-shadow:0 6px 18px rgba(76,29,149,.25);transition:transform 4s cubic-bezier(.15,.9,.25,1);background:conic-gradient(from -22.5deg,#7c3aed 0 45deg,#f59e0b 45deg 90deg,#7c3aed 90deg 135deg,#f59e0b 135deg 180deg,#7c3aed 180deg 225deg,#f59e0b 225deg 270deg,#7c3aed 270deg 315deg,#f59e0b 315deg 360deg)}
-.dl-seg{position:absolute;top:12px;right:calc(50% - 22px);width:44px;text-align:center;font-size:11px;font-weight:700;color:#fff;transform-origin:22px 103px;pointer-events:none}
+.dl-wheel{width:100%;height:100%;border-radius:50%;border:6px solid #7c3aed;box-sizing:border-box;box-shadow:0 6px 18px rgba(76,29,149,.25);transition:transform 4s cubic-bezier(.15,.9,.25,1);background:conic-gradient(from -20deg,#7c3aed 0 40deg,#f59e0b 40deg 80deg,#0d9488 80deg 120deg,#7c3aed 120deg 160deg,#f59e0b 160deg 200deg,#0d9488 200deg 240deg,#7c3aed 240deg 280deg,#f59e0b 280deg 320deg,#0d9488 320deg 360deg)}
+.dl-seg{position:absolute;top:14px;right:calc(50% - 22px);width:44px;text-align:center;font-size:10px;font-weight:700;color:#fff;transform-origin:22px 101px;pointer-events:none}
 .dl-hub{position:absolute;top:50%;right:50%;transform:translate(50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff;border:4px solid #7c3aed;display:grid;place-items:center;font-size:22px}
 .dl-ptr{position:absolute;top:-4px;right:calc(50% - 10px);width:0;height:0;border-right:10px solid transparent;border-left:10px solid transparent;border-top:16px solid #4c1d95;z-index:2}
 .dl-spin{text-align:center}
 .dl-res{margin-top:10px;border-radius:12px;padding:12px;font-size:15px;font-weight:600;display:none}
 .dl-res.task{display:block;background:#ede9fe;color:#4c1d95}
 .dl-res.tip{display:block;background:#fef3c7;color:#92400e}
+.dl-res.quiz{display:block;background:#ccfbf1;color:#134e4a}
+.dl-rev{margin-top:6px;font-size:13px;font-weight:400}
 html.dark .dl-streak{background:#2a2444;border-color:#4a3f6b}
 html.dark .dl-num,html.dark .dl-best b{color:#fdba74}
 html.dark .dl-lbl,html.dark .dl-best{color:#d6c8a8}
@@ -325,6 +327,7 @@ html.dark .dl-why{color:#a8a3bd}
 html.dark .dl-hub{background:#1e1a30}
 html.dark .dl-res.task{background:#312e81;color:#ddd6fe}
 html.dark .dl-res.tip{background:#451a03;color:#fcd34d}
+html.dark .dl-res.quiz{background:#134e4a;color:#99f6e4}
 </style><div class="closing">Designed by Hadi Diaa · أبطال الثانوية العامة 2027</div></div><script>(function(){try{
 var T=new Date('2027-06-26T00:00:00+03:00'),n=new Date(),d=Math.ceil((T-n)/864e5),el=document.getElementById('cd');if(el&&d>0)el.textContent='باقي '+d+' يوم';
 var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(n),w=[].slice.call(document.querySelectorAll('.exwrap')),pick=null,todays=[];
@@ -695,16 +698,16 @@ var QB=[
 ['فيزياء','وحدة قياس المقاومة الكهربية هي:',['الأوم','الأمبير','الفولت','الفاراد'],0,'الفاراد للسعة، والباقي عرفناه فوق.'],
 ['كيمياء','العدد الذري لعنصر الكربون هو:',['٤','٦','٨','١٢'],1,'العدد الذري = عدد البروتونات = ٦، أما ١٢ فهو العدد الكتلي.'],
 ['أحياء','تحدث عملية البناء الضوئي داخل:',['الميتوكندريا','النواة','البلاستيدة الخضراء','الريبوسوم'],2,'لأنها تحتوي على صبغة الكلوروفيل.'],
-['عربي','جمع كلمة «كتاب» هو:',['كُتُب','كاتبون','مكتبات','كِتابات'],0,'جمع تكسير: كُتُب.'],
+['عربي','في قولنا «زارتنا السعادةُ» نوع الاستعارة هو:',['استعارة مكنية','استعارة تصريحية','تشبيه بليغ','كناية عن صفة'],0,'شُبّهت السعادة بإنسان يزور، وحُذف المشبَّه به (الإنسان) ونُسب إليه الفعل: استعارة مكنية.'],
 ['إنجليزي','بنستخدم المضارع البسيط للتعبير عن:',['حدث خلص في الماضي','عادات وحقائق','حدث بيحصل دلوقتي','خطط مستقبلية قريبة'],1,'زي always وusually وevery day: عادات وحقائق ثابتة.'],
 ['رياضة','قيمة جا ٩٠ درجة تساوي:',['صفر','نصف','١','جذر ٣ على ٢'],2,'جا ٩٠° = ١، وجتا ٩٠° = صفر.'],
-['فيزياء','سرعة الضوء في الفراغ تساوي تقريبًا:',['٣٤٠ م/ث','٣×١٠^٦ م/ث','٣×١٠^٨ م/ث','٣×١٠^١٠ م/ث'],2,'٣٤٠ م/ث هي سرعة الصوت في الهواء، متتلخبطش بينهم.'],
-['كيمياء','الغاز الذي يساعد على الاشتعال هو:',['النيتروجين','ثاني أكسيد الكربون','الأكسجين','الهيدروجين'],2,'الأكسجين مساعد على الاشتعال، أما الهيدروجين فهو اللي بيشتعل.'],
+['فيزياء','قانون كيرشوف الأول يعبّر عن قانون حفظ:',['الطاقة','الشحنة الكهربية','الزخم','الكتلة'],1,'كيرشوف الأول (التيار) من حفظ الشحنة، وكيرشوف الثاني (الجهد) من حفظ الطاقة.'],
+['كيمياء','تقع العناصر الانتقالية في الجدول الدوري الحديث في:',['أقصى اليمين','أقصى اليسار','وسط الجدول','أسفل الجدول فقط'],2,'العناصر الانتقالية هي عناصر المجموعات B في وسط الجدول الدوري.'],
 ['أحياء','الغذاء المخزَّن في النبات هو:',['الجلوكوز','النشا','السيليولوز','البروتين'],1,'الجلوكوز بيتكون أولًا ثم يتحول ويُخزن على هيئة نشا.'],
 ['تاريخ','أول رئيس لجمهورية مصر بعد ثورة يوليو ١٩٥٢ هو:',['جمال عبد الناصر','أنور السادات','محمد نجيب','سعد زغلول'],2,'محمد نجيب ١٩٥٣، وجاء بعده جمال عبد الناصر.'],
 ['جغرافيا','أطول أنهار العالم هو نهر:',['الأمازون','النيل','الدانوب','الفرات'],1,'النيل أطول أنهار العالم في المنهج المصري.'],
 ['عربي','علامة رفع الفاعل الأصلية هي:',['الفتحة','الكسرة','الضمة','السكون'],2,'الرفع ضمة، والنصب فتحة، والجر كسرة.'],
-['إنجليزي','عكس كلمة ancient هو:',['old','modern','historic','antique'],1,'ancient يعني قديم جدًا، وعكسها modern يعني حديث.'],
+['إنجليزي','اختار الصحيح: I ___ my homework yesterday.',['do','does','did','done'],2,'yesterday بتدل على الماضي البسيط، وتصريف do في الماضي did.'],
 ['رياضة','إذا كانت ق(س) = ٣س + ١، فإن ق(٢) تساوي:',['٥','٦','٧','٨'],2,'٣ في ٢ يساوي ٦، زائد ١ يساوي ٧.'],
 ['فيزياء','الجهاز المستخدم لقياس فرق الجهد الكهربي هو:',['الأميتر','الفولتميتر','الجلفانومتر','الأوميتر'],1,'الفولتميتر لفرق الجهد، والأميتر لشدة التيار.'],
 ['كيمياء','الرقم الهيدروجيني (pH) للمحلول المتعادل هو:',['صفر','١','٧','١٤'],2,'أقل من ٧ حمضي، وأكبر من ٧ قاعدي، و٧ متعادل.'],
@@ -750,18 +753,38 @@ if(answered!=null&&day.qi===idx)lock(answered);
 var sp=document.getElementById('dlSpin');
 if(sp){
 var res=document.getElementById('dlRes'),wheel=document.getElementById('dlW'),rot=0;
-function showRes(kind,text){res.className='dl-res '+kind;res.innerHTML=(kind==='task'?'🎯 مهمة النهاردة: ':'💡 نصيحة النهاردة: ')+text;}
-if(d.days[t]&&d.days[t].wt){showRes(d.days[t].wk,d.days[t].wt);sp.textContent='لفيت النهاردة، تعالى بكرة تاني';sp.disabled=true;}
+function quizPick(){
+var day=d.days[t]||{};
+if(!(day.qa!=null&&day.qi===idx))return -1;
+var j=Math.floor(Math.random()*(QB.length-1));if(j>=idx)j++;return j;
+}
+function bindRev(){
+var rb=document.getElementById('dlRev');if(!rb)return;
+rb.addEventListener('click',function(){
+var wi=+rb.getAttribute('data-wi');if(isNaN(wi)||!QB[wi])return;
+var an=document.getElementById('dlAns');if(an)an.innerHTML='<br>الإجابة: <b>'+QB[wi][2][QB[wi][3]]+'</b>. '+QB[wi][4];
+rb.style.display='none';
+});
+}
+function wheelResult(seg){
+if(seg%3===0)return ['task','🎯 مهمة النهاردة: '+TASKS[Math.floor(Math.random()*TASKS.length)]];
+if(seg%3===1)return ['tip','💡 نصيحة النهاردة: '+TIPS[Math.floor(Math.random()*TIPS.length)]];
+var j=quizPick();
+if(j<0)return ['quiz','❓ سؤال النهاردة لسه مستنيك فوق، جاوبه من كارت «سؤال اليوم» 👆'];
+return ['quiz','❓ سؤال مراجعة ('+QB[j][0]+'): '+QB[j][1]+'<div class="dl-rev">افتكر الإجابة الأول، وبعدين اضغط: <button class="bt" id="dlRev" data-wi="'+j+'" type="button" style="padding:4px 14px;font-size:13px">شوف الإجابة</button><span id="dlAns"></span></div>'];
+}
+if(d.days[t]&&d.days[t].wt){res.className='dl-res '+d.days[t].wk;res.innerHTML=d.days[t].wt;sp.textContent='لفيت النهاردة، تعالى بكرة تاني';sp.disabled=true;bindRev();}
 sp.addEventListener('click',function(){
 if(sp.disabled)return;sp.disabled=true;sp.textContent='العجلة بتلف...';
-var seg=Math.floor(Math.random()*8);
-rot+=360*5+((360-seg*45-rot)%360);
+var seg=Math.floor(Math.random()*9);
+rot+=360*5+((360-seg*40-rot)%360);
 wheel.style.transform='rotate('+rot+'deg)';
 setTimeout(function(){
-var kind=seg%2===0?'task':'tip';
-var text=kind==='task'?TASKS[Math.floor(Math.random()*TASKS.length)]:TIPS[Math.floor(Math.random()*TIPS.length)];
-showRes(kind,text);
-var x=d.days[t]||{};x.w=1;x.wk=kind;x.wt=text;d.days[t]=x;sv(DK2,d);
+var r=wheelResult(seg);
+res.className='dl-res '+r[0];res.innerHTML=r[1];
+if(r[1].indexOf('مستنيك')>=0){var card=document.getElementById('dlQ');if(card)card.scrollIntoView({behavior:'smooth',block:'center'});}
+bindRev();
+var x=d.days[t]||{};x.w=1;x.wk=r[0];x.wt=r[1];d.days[t]=x;sv(DK2,d);
 sp.textContent='لفيت النهاردة، تعالى بكرة تاني';
 renderStreak();
 },4300);
