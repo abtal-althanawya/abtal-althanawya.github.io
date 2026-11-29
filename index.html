@@ -288,7 +288,7 @@ html.dark .hubh{color:#c4b5fd}html.dark .hubh::after{background:linear-gradient(
 <div class="dl-wheelbox"><span class="dl-ptr"></span><div class="dl-wheel" id="dlW"></div><span class="dl-seg" style="transform:rotate(0deg)">مهمة</span><span class="dl-seg" style="transform:rotate(40deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(80deg)">سؤال</span><span class="dl-seg" style="transform:rotate(120deg)">مهمة</span><span class="dl-seg" style="transform:rotate(160deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(200deg)">سؤال</span><span class="dl-seg" style="transform:rotate(240deg)">مهمة</span><span class="dl-seg" style="transform:rotate(280deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(320deg)">سؤال</span><span class="dl-hub">🎁</span></div>
 <div class="dl-spin"><button class="bt" id="dlSpin" type="button">لف العجلة</button></div>
 <div class="dl-res" id="dlRes"></div></div>
-<p class="srcs">كل يوم ليه مادة: العربي والإنجليزي لكل الشعب، وباقي المواد بتيجي لشعبتها (الفيزياء والكيمياء لعلمي علوم وعلمي رياضة، الأحياء والعلوم والجيولوجيا لعلمي علوم، الرياضة لعلمي رياضة، التاريخ والجغرافيا لأدبي)، ولو مادة النهاردة مش من شعبتك بتاخد سؤال من مواد شعبتك بدلها. اختار شعبتك من فوق وبيتحفظ اختيارك على موبايلك. اليوم بيتحسب في السلسلة لما تحل سؤال اليوم أو تلف العجلة. كل حاجة بتتحفظ على موبايلك بس ومفيش حاجة بتتبعت لأي حد، فلو مسحت بيانات المتصفح السلسلة هتبدأ من جديد. اليوم بيتحسب بتوقيت القاهرة.</p></div>
+<p class="srcs">كل يوم ليه مادة: العربي والإنجليزي لكل الشعب، وباقي المواد بتيجي لشعبتها (الفيزياء والكيمياء لعلمي علوم وعلمي رياضة، الأحياء والجيولوجيا لعلمي علوم، الرياضة لعلمي رياضة، التاريخ والجغرافيا لأدبي)، ولو مادة النهاردة مش من شعبتك بتاخد سؤال من مواد شعبتك بدلها. اختار شعبتك من فوق وبيتحفظ اختيارك على موبايلك. اليوم بيتحسب في السلسلة لما تحل سؤال اليوم أو تلف العجلة. كل حاجة بتتحفظ على موبايلك بس ومفيش حاجة بتتبعت لأي حد، فلو مسحت بيانات المتصفح السلسلة هتبدأ من جديد. اليوم بيتحسب بتوقيت القاهرة.</p></div>
 <div class="view" data-v="flash"><p class="lbl">بطاقات</p><h2 class="hd">بطاقات المراجعة</h2>
 <div class="chips" id="fcChips"></div>
 <div id="fcDue"></div>
@@ -837,10 +837,10 @@ var hb=document.getElementById('hubstreak');if(hb)hb.textContent=s2>0?('سلسل
 // other subjects go to their tracks and the rest get a question from their own subjects
 var q=document.getElementById('dlQ');
 if(q){
-var SUBJORDER=['عربي','فيزياء','كيمياء','علوم','إنجليزي','رياضة','جيولوجيا','تاريخ','جغرافيا','أحياء'];
+var SUBJORDER=['عربي','فيزياء','كيمياء','إنجليزي','رياضة','جيولوجيا','تاريخ','جغرافيا','أحياء'];
 var TRACKS=[
 ['adab','أدبي',['عربي','إنجليزي','تاريخ','جغرافيا'],['تاريخ','جغرافيا']],
-['sci','علمي علوم',['عربي','إنجليزي','فيزياء','كيمياء','أحياء','علوم','جيولوجيا','رياضة'],['فيزياء','كيمياء','أحياء','علوم','جيولوجيا']],
+['sci','علمي علوم',['عربي','إنجليزي','فيزياء','كيمياء','أحياء','جيولوجيا'],['أحياء','جيولوجيا','فيزياء','كيمياء']],
 ['math','علمي رياضة',['عربي','إنجليزي','فيزياء','كيمياء','رياضة'],['رياضة','فيزياء','كيمياء']]
 ];
 var BY={};QB.forEach(function(q2,i2){(BY[q2[0]]=BY[q2[0]]||[]).push(i2)});
