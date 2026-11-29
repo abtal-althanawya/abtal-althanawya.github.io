@@ -283,12 +283,12 @@ html.dark .hubh{color:#c4b5fd}html.dark .hubh::after{background:linear-gradient(
 <div class="box"><h3>عندك امتحان أو ملخص تفيد بيه زمايلك؟</h3><p>ابعته في جروب الطلبة على واتساب. هنراجعه قبل ما أي حاجة تتنشر على الموقع.</p><p>الإرسال بيتم عن طريق الجروب بس، مفيش رقم تليفون أو إيميل على الموقع.</p><a class="btn" href="https://chat.whatsapp.com/F3GDrOksCbZ008lwNioNYw" target="_blank" rel="noopener noreferrer">ادخل جروب الطلبة على واتساب</a></div>
 <div class="box"><h3>قناة هادي على واتساب</h3><p>أخبار الموقع والامتحانات الجديدة.</p><a class="btn" style="background:#7c3aed" href="https://whatsapp.com/channel/0029VbDlGRLHQbS7uO4PYl3J" target="_blank" rel="noopener noreferrer">ادخل القناة</a></div><div class="box"><h3>إنت مدرس؟</h3><p>اعرف إزاي تتواصل معانا.</p><a class="btn" style="background:#0f766e" href="#forteachers">للمدرسين</a></div></div><div class="view" data-v="daily"><p class="lbl" id="daily">التحدي اليومي</p><h2 class="hd">سؤال ولفة كل يوم</h2>
 <div class="dl-streak"><span class="dl-flame">🔥</span><div><div class="dl-num" id="dlS">0</div><div class="dl-lbl">يوم متواصل في التحدي</div></div><div class="dl-best">أحسن سلسلة<b id="dlB">0</b></div></div>
-<div class="dl-card"><h3>❓ سؤال اليوم</h3><span class="dl-subj" id="dlSubj"></span><p class="dl-q" id="dlQ"></p><div id="dlOpts"></div><p class="dl-why" id="dlWhy"></p></div>
+<div class="dl-card"><h3>❓ سؤال اليوم</h3><div class="chips" id="dlTracks"></div><span class="dl-subj" id="dlSubj"></span><p class="dl-q" id="dlQ"></p><div id="dlOpts"></div><p class="dl-why" id="dlWhy"></p></div>
 <div class="dl-card"><h3>🎡 عجلة الحظ</h3><p class="srcs" style="margin-top:0">لفة واحدة كل يوم: يا مهمة صغيرة تخلصها في دقايق، يا نصيحة تشد حيلك، يا سؤال مراجعة سريع.</p>
 <div class="dl-wheelbox"><span class="dl-ptr"></span><div class="dl-wheel" id="dlW"></div><span class="dl-seg" style="transform:rotate(0deg)">مهمة</span><span class="dl-seg" style="transform:rotate(40deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(80deg)">سؤال</span><span class="dl-seg" style="transform:rotate(120deg)">مهمة</span><span class="dl-seg" style="transform:rotate(160deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(200deg)">سؤال</span><span class="dl-seg" style="transform:rotate(240deg)">مهمة</span><span class="dl-seg" style="transform:rotate(280deg)">نصيحة</span><span class="dl-seg" style="transform:rotate(320deg)">سؤال</span><span class="dl-hub">🎁</span></div>
 <div class="dl-spin"><button class="bt" id="dlSpin" type="button">لف العجلة</button></div>
 <div class="dl-res" id="dlRes"></div></div>
-<p class="srcs">اليوم بيتحسب في السلسلة لما تحل سؤال اليوم أو تلف العجلة. كل حاجة بتتحفظ على موبايلك بس ومفيش حاجة بتتبعت لأي حد، فلو مسحت بيانات المتصفح السلسلة هتبدأ من جديد. اليوم بيتحسب بتوقيت القاهرة.</p></div>
+<p class="srcs">اختار شعبتك (أدبي، علمي علوم، علمي رياضة) من فوق وسؤال اليوم هيبقى من مواد شعبتك، وبيتحفظ اختيارك على موبايلك. اليوم بيتحسب في السلسلة لما تحل سؤال اليوم أو تلف العجلة. كل حاجة بتتحفظ على موبايلك بس ومفيش حاجة بتتبعت لأي حد، فلو مسحت بيانات المتصفح السلسلة هتبدأ من جديد. اليوم بيتحسب بتوقيت القاهرة.</p></div>
 <div class="view" data-v="flash"><p class="lbl">بطاقات</p><h2 class="hd">بطاقات المراجعة</h2>
 <div class="chips" id="fcChips"></div>
 <div id="fcDue"></div>
@@ -833,14 +833,22 @@ keys.forEach(function(k){run=(prev&&sh(prev,1)===k)?run+1:1;if(run>b)b=run;prev=
 el.textContent=s2;document.getElementById('dlB').textContent=b;
 var hb=document.getElementById('hubstreak');if(hb)hb.textContent=s2>0?('سلسلتك: '+s2+' يوم، كمّل 🔥'):'سؤال ولفة كل يوم';
 }
-// daily question
+// daily question (per track: أدبي / علمي علوم / علمي رياضة)
 var q=document.getElementById('dlQ');
 if(q){
-var idx=Math.floor(Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10))/864e5)%QB.length;
-var qq=QB[idx],day=d.days[t]||{},answered=day.qa;
-document.getElementById('dlSubj').textContent=qq[0];
+var TRACKS=[['adab','أدبي',['عربي','تاريخ','جغرافيا','إنجليزي']],['sci','علمي علوم',['فيزياء','كيمياء','أحياء','علوم','جيولوجيا','إنجليزي']],['math','علمي رياضة',['رياضة','فيزياء','إنجليزي']]];
+var POOLS={};TRACKS.forEach(function(tr){POOLS[tr[0]]=[];QB.forEach(function(q2,i2){if(tr[2].indexOf(q2[0])>=0)POOLS[tr[0]].push(i2)})});
+var TK='abtal-daily-track',track=localStorage.getItem(TK)||'sci';
+if(!POOLS[track])track='sci';
+var dayN=Math.floor(Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10))/864e5);
+var idx=-1;
+var subj=document.getElementById('dlSubj'),box=document.getElementById('dlOpts'),why=document.getElementById('dlWhy');
+function renderQ(){
+var pool=POOLS[track];idx=pool[dayN%pool.length];
+var qq=QB[idx],day=d.days[t]||{},answered=(day.qi===idx)?day.qa:null;
+subj.textContent=qq[0];
 q.textContent=qq[1];
-var box=document.getElementById('dlOpts'),why=document.getElementById('dlWhy');
+box.innerHTML='';why.textContent='';
 function lock(chosen){
 var btns=box.querySelectorAll('button');
 for(var i=0;i<btns.length;i++){btns[i].disabled=true;if(i===qq[3])btns[i].className='dl-opt dl-ok';else if(i===chosen)btns[i].className='dl-opt dl-no'}
@@ -848,10 +856,17 @@ why.textContent='الإجابة: '+qq[2][qq[3]]+'. '+qq[4];
 }
 qq[2].forEach(function(o,i){
 var b=document.createElement('button');b.type='button';b.className='dl-opt';b.textContent=o;
-b.addEventListener('click',function(){var x=d.days[t]||{};x.q=1;x.qa=i;x.qi=idx;d.days[t]=x;sv(DK2,d);lock(i);renderStreak()});
+b.addEventListener('click',function(){var x=d.days[t]||{};x.q=1;x.qa=i;x.qi=idx;x.qt=track;d.days[t]=x;sv(DK2,d);lock(i);renderStreak()});
 box.appendChild(b);
 });
-if(answered!=null&&day.qi===idx)lock(answered);
+if(answered!=null)lock(answered);
+}
+function renderTracks(){
+var c=document.getElementById('dlTracks');if(!c)return;
+c.innerHTML=TRACKS.map(function(tr){return '<button type="button" data-tr="'+tr[0]+'"'+(tr[0]===track?' class="on"':'')+'>'+tr[1]+'</button>'}).join('');
+c.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){track=b.getAttribute('data-tr');try{localStorage.setItem(TK,track)}catch(e){}renderTracks();renderQ()})});
+}
+renderTracks();renderQ();
 }
 // wheel
 var sp=document.getElementById('dlSpin');
