@@ -1149,11 +1149,12 @@ clcG.innerHTML=KEYS.map(function(b){var lbl=b[0];
 if(shiftOn&&SHIFTMAP[lbl])lbl=SHIFTMAP[lbl];
 return '<button type="button" class="clc-b '+b[1]+(shiftOn&&SHIFTMAP[b[0]]?' sh':'')+(b[0]==='SHIFT'&&shiftOn?' on':'')+'" data-k="'+b[0]+'">'+lbl+'</button>'}).join('');
 clcG.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){press(b.getAttribute('data-k'))})})}
+var justEq=false;
 function press(k){
 if(k==='SHIFT'){shiftOn=!shiftOn;renderKeys();show();return}
 if(k==='DEG'){mode=mode==='DEG'?'RAD':mode==='RAD'?'GRAD':'DEG';show();return}
-if(k==='C'){expr='';ans=0;show();return}
-if(k==='⌫'){expr=expr.slice(0,-1);show();return}
+if(k==='C'){expr='';ans=0;justEq=false;show();return}
+if(k==='⌫'){if(justEq){expr='';justEq=false}else{expr=expr.slice(0,-1)}show();return}
 if(k==='MC'){mem=0;show();return}
 if(k==='MR'){expr+=String(mem);show();return}
 if(k==='M+'){mem=Math.round((mem+ans)*1e10)/1e10;show();return}
@@ -1162,13 +1163,16 @@ if(k==='SOLVE'){
 if(expr.indexOf('x')<0){cO.textContent='اكتب معادلة فيها x الأول';return}
 var ex0=expr,r=solveX();
 if(r===null){cO.textContent='مفيش حل حقيقي في النطاق';return}
-ans=Math.round(r*1e8)/1e8;hist.push({e:ex0+' = 0, x',v:ans});expr='';show();
+ans=Math.round(r*1e8)/1e8;hist.push({e:ex0+' = 0, x',v:ans});expr='';justEq=false;show();
 cE.innerHTML=esc(toAr(ex0))+' = 0';cO.textContent='x = '+toAr(fmtNum(ans));return}
 if(k==='='){
 if(!expr)return;
 try{var r=evaluate(expr);ans=r;hist.push({e:expr,v:r});if(hist.length>30)hist.shift();
-cE.innerHTML=esc(toAr(expr))+' =';expr=String(fmtNum(r));show()}catch(e){cO.textContent='خطأ'}
+cE.innerHTML=esc(toAr(expr))+' =';expr=String(fmtNum(r));justEq=true;show()}catch(e){cO.textContent='خطأ'}
 return}
+if(justEq){
+if(k==='+'||k==='−'||k==='×'||k==='÷'||k==='^'||k==='%'||k==='x!'||k==='x²'||k==='nCr'||k==='nPr'){}else{expr=''}
+justEq=false}
 if(shiftOn&&SHIFTMAP[k]){
 var f2=SHIFTMAP[k];
 if(f2==='e^x')expr+='e^(';
