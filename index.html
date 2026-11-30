@@ -614,7 +614,7 @@ cv.style.display='block';act.innerHTML='<button class="btn" id="cdl" type="butto
 document.getElementById('cdl').onclick=function(){cv.toBlob(function(b){var f=new File([b],'abtal-score.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='abtal-score.png';a.click()}},'image/png')}});
 }catch(e){}})();</script><script>(function(){try{
 var mats=[].map.call(document.querySelectorAll('.prog'),function(p){return p.getAttribute('data-s')});['اللغة العربية','اللغة الإنجليزية','التاريخ','الجغرافيا','الجيولوجيا','الفيزياء','الكيمياء','الأحياء','الرياضيات'].forEach(function(m){if(mats.indexOf(m)<0)mats.push(m)});
-mats=['الأحياء','الجيولوجيا','الكيمياء','الفيزياء','اللغة العربية','التاريخ','الجغرافيا','اللغة الإنجليزية','الرياضيات','علوم متكاملة'];
+mats=['الأحياء','الجيولوجيا','الكيمياء','الفيزياء','اللغة العربية','التاريخ','الجغرافيا','اللغة الإنجليزية','الرياضيات'];
 var days=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],sm=document.getElementById('smat'),sd=document.getElementById('sday');if(!sm)return;
 function box(el,arr,k,def){el.innerHTML=arr.map(function(a,i){return '<label><input type="checkbox" data-k="'+k+'" value="'+a+'"'+(def.indexOf(a)>-1?' checked':'')+'>'+a+'</label>'}).join('')}
 var SV='abtal-sched-v1',sv={};try{sv=JSON.parse(localStorage.getItem(SV)||'{}')}catch(e){}
@@ -676,7 +676,7 @@ el.innerHTML=l.map(function(x,j){return '<div class="nit"><div class="nm">'+esc(
 el.querySelectorAll('button[data-u]').forEach(function(b){b.addEventListener('click',function(){var l=bms();var x=l.splice(+b.getAttribute('data-u'),1)[0];sv(BK,l);document.querySelectorAll('.pdfrow').forEach(function(r){var i=rowInfo(r);if(x&&i.h===x.h){var s=r.querySelector('.star');if(s)s.classList.remove('on')}});renderSaved()})})}
 renderSaved();
 // notes
-var NK='abtal-notes-v1',SUBJ=['الأحياء','الجيولوجيا','الكيمياء','الفيزياء','اللغة العربية','التاريخ','الجغرافيا','اللغة الإنجليزية','الرياضيات','علوم متكاملة'];
+var NK='abtal-notes-v1',SUBJ=['الأحياء','الجيولوجيا','الكيمياء','الفيزياء','اللغة العربية','التاريخ','الجغرافيا','اللغة الإنجليزية','الرياضيات'];
 var ns=document.getElementById('ns'),nf=document.getElementById('nf');
 if(ns){ns.innerHTML=SUBJ.map(function(s){return '<option>'+s+'</option>'}).join('');nf.innerHTML='<option value="">كل المواد</option>'+SUBJ.map(function(s){return '<option>'+s+'</option>'}).join('');
 function notes(){return ld(NK,[])}
@@ -702,7 +702,7 @@ function cairo(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'
 function shift(s,n){var a=s.split('-'),x=new Date(Date.UTC(+a[0],+a[1]-1,+a[2]));x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
 var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function wname(s){return WD[new Date(s+'T12:00:00Z').getUTCDay()]}
-var SUBJ=['الأحياء','الجيولوجيا','الكيمياء','الفيزياء','اللغة العربية','التاريخ','الجغرافيا','اللغة الإنجليزية','الرياضيات','علوم متكاملة'];
+var SUBJ=['الأحياء','الجيولوجيا','الكيمياء','الفيزياء','اللغة العربية','التاريخ','الجغرافيا','اللغة الإنجليزية','الرياضيات'];
 var opt=SUBJ.map(function(s){return '<option>'+s+'</option>'}).join('');
 // ---- calc
 var CT={sci:[['اللغة العربية',80],['اللغة الأجنبية الأولى',60],['الفيزياء',60],['الكيمياء',60],['الأحياء',60]],math:[['اللغة العربية',80],['اللغة الأجنبية الأولى',60],['الرياضيات',60],['الفيزياء',60],['الكيمياء',60]],lit:[['اللغة العربية',80],['اللغة الأجنبية الأولى',60],['التاريخ',60],['الجغرافيا',60],['الإحصاء',60]]};
@@ -795,7 +795,7 @@ function cairo(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'
 function shift(s,n){var a=s.split('-'),x=new Date(Date.UTC(+a[0],+a[1]-1,+a[2]));x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
 var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function wn(s){return WD[new Date(s+'T12:00:00Z').getUTCDay()]}
-var SUBJ=['الأحياء','الجيولوجيا','الكيمياء','الفيزياء','اللغة العربية','التاريخ','الجغرافيا','اللغة الإنجليزية','الرياضيات','علوم متكاملة'];
+var SUBJ=['الأحياء','الجيولوجيا','الكيمياء','الفيزياء','اللغة العربية','التاريخ','الجغرافيا','اللغة الإنجليزية','الرياضيات'];
 // ---- spaced review
 var SK='abtal-sr-v1',IV=[1,3,7];
 document.addEventListener('change',function(e){var c=e.target;if(!c||!c.matches||!c.matches('input[data-k]'))return;var r=c.closest('.pdfrow');if(!r)return;var k=c.getAttribute('data-k'),s=ld(SK,{});
@@ -1049,7 +1049,7 @@ function cairo(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'
 function shift(s,n){var a=s.split('-'),x=new Date(Date.UTC(+a[0],+a[1]-1,+a[2]));x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
 var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function wn(s){return WD[new Date(s+'T12:00:00Z').getUTCDay()]}
-var SMAP={'عربي':'اللغة العربية','فيزياء':'الفيزياء','كيمياء':'الكيمياء','علوم':'علوم متكاملة','إنجليزي':'اللغة الإنجليزية','رياضة':'الرياضيات','جيولوجيا':'الجيولوجيا','تاريخ':'التاريخ','جغرافيا':'الجغرافيا','أحياء':'الأحياء'};
+var SMAP={'عربي':'اللغة العربية','فيزياء':'الفيزياء','كيمياء':'الكيمياء','إنجليزي':'اللغة الإنجليزية','رياضة':'الرياضيات','جيولوجيا':'الجيولوجيا','تاريخ':'التاريخ','جغرافيا':'الجغرافيا','أحياء':'الأحياء'};
 var IV=[1,3,7];
 // ================= flashcards + spaced review =================
 var fcW=document.getElementById('fcWrap');
