@@ -1,0 +1,141 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>لوحة الأدمن | أبطال الثانوية العامة</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#1e1040 0%,#2e1065 45%,#170b33 100%);color:#f3efff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(167,139,250,.25);border-radius:18px;padding:26px 22px;width:100%;max-width:430px;backdrop-filter:blur(6px)}
+h1{font-size:22px;text-align:center;margin-bottom:4px}
+.sub{text-align:center;color:#c4b5fd;font-size:13px;margin-bottom:20px}
+label{display:block;font-size:13px;color:#d9d0f5;margin:12px 0 5px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #6d5aa8;background:#fff;color:#1f1f1f;font-size:15px;outline:none}
+input:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.25)}
+button.primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+button.primary:hover{background:#8b5cf6}
+button.linkish{background:none;border:0;color:#c4b5fd;font-size:13px;cursor:pointer;margin-top:14px;text-decoration:underline;width:100%;text-align:center}
+.msg{min-height:20px;font-size:13px;text-align:center;margin-top:12px}
+.msg.err{color:#fda4af}.msg.ok{color:#86efac}
+.hidden{display:none!important}
+.stats{display:flex;gap:10px;margin-bottom:16px}
+.stat{flex:1;background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.35);border-radius:14px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-size:26px;color:#fff}
+.stat span{font-size:12px;color:#d9d0f5}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid rgba(167,139,250,.18)}
+th{color:#c4b5fd;font-size:12px;font-weight:600}
+td.t{color:#b8aed9;font-size:12px;white-space:nowrap}
+.wide{max-width:560px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.bar button{background:rgba(255,255,255,.1);border:1px solid rgba(167,139,250,.3);color:#e9e2ff;border-radius:10px;padding:7px 14px;font-size:13px;cursor:pointer}
+.gc{margin-top:18px;text-align:center}
+.gc a{display:inline-block;margin-top:8px;background:#f59e0b;color:#231a00;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:12px;font-size:14px}
+.gc p{font-size:12px;color:#d9d0f5;margin-top:8px;line-height:1.7}
+.foot{margin-top:26px;font-size:12px;color:#9d8fd0;text-align:center}
+.updated{font-size:11px;color:#9d8fd0;text-align:center;margin-top:10px}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
+
+<div class="card" id="vLogin">
+  <h1>لوحة الأدمن</h1>
+  <div class="sub">أبطال الثانوية العامة 2027 — خاصة بصاحب الموقع فقط</div>
+  <label for="em">الجيميل</label>
+  <input id="em" type="email" dir="ltr" placeholder="you@gmail.com" autocomplete="username">
+  <label for="pw">الباسورد</label>
+  <input id="pw" type="password" dir="ltr" placeholder="••••••••" autocomplete="current-password">
+  <button class="primary" id="bLogin">دخول</button>
+  <button class="linkish" id="bForgot">أول مرة تدخل؟ أو نسيت الباسورد؟ ابعتلنك على الجيميل</button>
+  <div class="msg" id="mLogin"></div>
+</div>
+
+<div class="card hidden" id="vReset">
+  <h1>حط باسورد جديد</h1>
+  <div class="sub">اختار باسورد قوي ٨ حروف أو أكتر — هو اللي هتدخل بيه بعد كده</div>
+  <label for="pw1">الباسورد الجديد</label>
+  <input id="pw1" type="password" dir="ltr" autocomplete="new-password">
+  <label for="pw2">تأكيد الباسورد</label>
+  <input id="pw2" type="password" dir="ltr" autocomplete="new-password">
+  <button class="primary" id="bSet">حفظ ودخول</button>
+  <div class="msg" id="mReset"></div>
+</div>
+
+<div class="card wide hidden" id="vDash">
+  <div class="bar">
+    <strong>المسجلون في الموقع</strong>
+    <span>
+      <button id="bRef">تحديث 🔄</button>
+      <button id="bOut">خروج</button>
+    </span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sAll">…</b><span>إجمالي المسجلين</span></div>
+    <div class="stat"><b id="sToday">…</b><span>سجلوا النهاردة</span></div>
+    <div class="stat"><b id="s24">…</b><span>آخر ٢٤ ساعة</span></div>
+  </div>
+  <table><thead><tr><th>#</th><th>الاسم</th><th>وقت التسجيل</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="updated" id="upd"></div>
+  <div class="gc">
+    <strong>إحصائيات الزوار والصفحات</strong><br>
+    <a href="https://abtal-althanawya.goatcounter.com/" target="_blank" rel="noopener noreferrer">افتح إحصائيات الزوار 📊</a>
+    <p>الإحصائيات على GoatCounter زي ما اتفقنا — بتسجل دخولك هناك بنفس الجيميل (h27471534@gmail.com)،<br>ولو نسيت الباسورد اعمل «Forgot password» وهيجيلك لينك على الجيميل.<br>الموقع مابيجمعش أسامي الزوار، بيعد عددهم والصفحات اللي بتتفتح بس.</p>
+  </div>
+</div>
+
+<div class="foot">Designed by Hadi Diaa · أبطال الثانوية العامة 2027</div>
+
+<script>
+var SBU='https://zcamgbtmwwwcumidavut.supabase.co',SBK='sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
+var sb=window.supabase.createClient(SBU,SBK);
+var recoveryMode=false,timer=null;
+function $(i){return document.getElementById(i)}
+function show(id){['vLogin','vReset','vDash'].forEach(function(v){$(v).classList.toggle('hidden',v!==id)})}
+function msg(id,t,ok){var e=$(id);e.textContent=t||'';e.className='msg '+(ok?'ok':(t?'err':''))}
+function cairoDay(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+function fmt(d){return new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).format(d)}
+
+async function loadData(){
+  var r=await sb.from('students').select('name,created_at').order('created_at',{ascending:false});
+  if(r.error){msg('upd','مشكلة في تحميل البيانات: '+r.error.message);return}
+  var rows=r.data||[];
+  var today=cairoDay(new Date()),t=0,last24=0,now=Date.now();
+  rows.forEach(function(x){var d=new Date(x.created_at);if(cairoDay(d)===today)t++;if(now-d.getTime()<86400000)last24++});
+  $('sAll').textContent=rows.length;$('sToday').textContent=t;$('s24').textContent=last24;
+  var tb=$('rows');tb.innerHTML='';
+  rows.forEach(function(x,i){
+    var tr=document.createElement('tr');
+    var c1=document.createElement('td');c1.textContent=i+1;
+    var c2=document.createElement('td');c2.textContent=x.name;
+    var c3=document.createElement('td');c3.className='t';c3.textContent=fmt(new Date(x.created_at));
+    tr.appendChild(c1);tr.appendChild(c2);tr.appendChild(c3);tb.appendChild(tr);
+  });
+  $('upd').textContent='اتحدثت '+fmt(new Date())+' — بتتحدث لوحدها كل دقيقة';
+}
+
+$('bLogin').addEventListener('click',async function(){
+  msg('mLogin','ثانية...',true);
+  var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+  if(r.error)msg('mLogin','الجيميل أو الباسورد غلط. لو أول مرة، دوس على اللينك اللي تحت.');
+});
+$('bForgot').addEventListener('click',async function(){
+  var em=$('em').value.trim();
+  if(!em){msg('mLogin','اكتب الجيميل الأول وبعدين دوس هنا');return}
+  msg('mLogin','ثانية...',true);
+  var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:'https://abtal-althanawya.github.io/admin/'});
+  if(r.error)msg('mLogin','حصلت مشكلة، جرب تاني بعد شوية');
+  else msg('mLogin','تم ✅ افتح الجيميل وهتلاقي رسالة فيها لينك، دوس عليه وحط باسورد من اختيارك.',true);
+});
+$('bSet').addEventListener('click',async function(){
+  var p1=$('pw1').value,p2=$('pw2').value;
+  if(p1.length<8){msg('mReset','الباسورد لازم ٨ حروف على الأقل');return}
+  if(p1!==p2){msg('mReset','الباسوردين مش متطابقين');return}
+  msg('mReset','ثانية...',true);
+  var r=await sb.auth.updateUser({password:p1});
+  if(r.error){msg('mReset','حصلت مشكلة، افتح اللينك من الجيميل تاني');return}
+  recoveryMode=false;show('vDash');loadData();
+  if(timer)clearInterval(timer);timer=setInterval(loadData,60000);
+});
+$('bRef').addEventListener('click',loadData);
+$('bOut').addEventListener('click',async function(){await sb.auth.signOut();if(timer)clearInterval(timer);location.reload()});
+
+sb.auth.onAuthStateChange(function(ev,session){
+  if(ev==='PASSWORD_RECOVERY'){recoveryMode=true;show('vReset')}
+  else if(session&&!recoveryMode){show('vDash');loadData();if(timer)clearInterval(timer);timer=setInterval(loadData,60000)}
+  else if(!session&&!recoveryMode){show('vLogin')}
+});
+sb.auth.getSession().then(function(r){if(r.data&&r.data.session&&!recoveryMode){show('vDash');loadData();timer=setInterval(loadData,60000)}});
+</script></body></html>
