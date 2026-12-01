@@ -907,7 +907,7 @@ var G=[['خطّط وذاكر',['planner','schedule','today','pick','rplan','pomo
 var by={};[].slice.call(v.querySelectorAll('a.hc')).forEach(function(a){by[a.getAttribute('href').slice(1)]=a});
 var used={};G.forEach(function(g){var h=document.createElement('div');h.className='hubh';h.textContent=g[0];v.appendChild(h);g[1].forEach(function(k){if(by[k]){v.appendChild(by[k]);used[k]=1}})});
 Object.keys(by).forEach(function(k){if(!used[k])v.appendChild(by[k])})})();
-}catch(e){}})();</script><script data-goatcounter="https://abtal-althanawya.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>window.addEventListener('hashchange',function(){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash})}catch(e){}});</script><script src="bank.js?v=15"></script><script src="bank2.js?v=15"></script><script src="bank3.js?v=15"></script><script>(function(){try{
+}catch(e){}})();</script><script data-goatcounter="https://abtal-althanawya.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>window.addEventListener('hashchange',function(){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash})}catch(e){}});</script><script src="bank.js?v=16"></script><script src="bank2.js?v=16"></script><script src="bank3.js?v=16"></script><script>(function(){try{
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function cairo(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(d||new Date())}
@@ -1082,8 +1082,9 @@ h+='<div class="qz-row"><div><b>'+esc(s2)+'</b><small>'+(n>QN?'5 أسئلة عش
 qzH.innerHTML=h;document.getElementById('qzRun').innerHTML='';
 qzH.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
 var key=b.getAttribute('data-s');
-var idxs=b.getAttribute('data-mix')?draw(window.QB.map(function(q,i){return i}),QN):draw(subs[key],QN);
+var idxs=b.getAttribute('data-mix')?mixDraw(QN):draw(subs[key],QN);
 startQuiz(idxs,key||'شامل')})})}
+function mixDraw(n){var by={},keys=[];window.QB.forEach(function(q,i){var k=q[0];if(!by[k]){by[k]=[];keys.push(k)}by[k].push(i)});keys=shuffle(keys);var out=[];for(var i=0;i<keys.length&&out.length<n;i++){var pick=draw(by[keys[i]],1);if(pick.length)out.push(pick[0])}return out}
 function startQuiz(idxs,name){
 qzH.innerHTML='';var r=document.getElementById('qzRun'),cur=0,ok=0,wrong=[],items=idxs.map(mkItem);
 function step(){
