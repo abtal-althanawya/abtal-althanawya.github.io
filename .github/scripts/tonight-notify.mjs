@@ -1,6 +1,14 @@
-// إشعار امتحان الليلة — يتبعت كل يوم ١٠ بالليل بتوقيت القاهرة
+// إشعارات امتحانات النهاردة — كل يوم بتوقيت القاهرة
+//   الساعة ٨ بالليل: تذكير («امتحانات النهاردة … باقي ساعتين»)
+//   الساعة ١٠ بالليل: بدء الامتحان («الامتحان بدأ …»)
 // بيقرا امتحانات النهاردة من صفحة الموقع نفسها، ولو فيه ملف notify/tonight.json
 // بتاريخ النهاردة بياخد منه العنوان والنص (عشان الكلام يتغير كل يوم).
+//
+// FORCE (للتجربة):
+//   yes      → لو الساعة دلوقتي ٨ أو ١٠ بالليل يبعت رسالة الوقت ده، وإلا يبعت رسالة تجربة صريحة
+//   start    → يبعت رسالة البدء (استخدمها قريب من ١٠ بالليل بس)
+//   reminder → يبعت رسالة التذكير (استخدمها قريب من ٨ بالليل بس)
+//   test     → رسالة تجربة صريحة، من غير أي ادعاء إن فيه امتحان
 
 import { readFileSync, existsSync } from 'node:fs';
 
@@ -8,7 +16,10 @@ const SITE = 'https://abtal-althanawya.github.io/';
 const TZ = 'Africa/Cairo';
 const APP_ID = process.env.ONESIGNAL_APP_ID;
 const API_KEY = process.env.ONESIGNAL_API_KEY;
-const FORCE = (process.env.FORCE || '').trim().toLowerCase() === 'yes';
+const FORCE = (process.env.FORCE || '').trim().toLowerCase();
+
+const REMINDER_HOUR = 20; // ٨ بالليل
+const START_HOUR = 22;    // ١٠ بالليل
 
 const CHEERS = [
   'يلا بينا، عشرين دقيقة وهتعرف انت فين بالظبط 🔥',
@@ -52,44 +63,69 @@ async function todayExams(dateStr) {
   return names;
 }
 
-function custom(dateStr) {
+function custom(dateStr, mode) {
   const p = 'notify/tonight.json';
   if (!existsSync(p)) return null;
   try {
     const j = JSON.parse(readFileSync(p, 'utf8'));
-    if (j && j.date === dateStr && (j.title || j.body)) return j;
+    if (!j || j.date !== dateStr) return null;
+    const jm = (j.mode || 'start').toLowerCase();
+    if (jm !== mode) return null;
+    if (j.title || j.body) return j;
   } catch (e) {
     console.log(`tonight.json ignored: ${e.message}`);
   }
   return null;
 }
 
-function buildMessage(exams, dateStr) {
-  const c = custom(dateStr);
-  const cheer = CHEERS[dayOfYear(dateStr) % CHEERS.length];
-  if (c) {
-    const list = exams.map((e) => `«${e}»`).join(' و');
-    const body = String(c.body || '').replace('{exam}', list).replace('{cheer}', cheer);
-    return { title: c.title || 'الامتحان بدأ 🔥', body: body || `${list} — ${cheer}` };
-  }
+function buildMessage(mode, exams, dateStr) {
+  const c = custom(dateStr, mode);
   const list = exams.map((e) => `«${e}»`).join(' و');
+  const cheer = CHEERS[dayOfYear(dateStr) % CHEERS.length];
+
+  if (c) {
+    const body = String(c.body || '').replace('{exam}', list).replace('{cheer}', cheer);
+    return { title: c.title || defaultTitle(mode), body: body || `${list} — ${cheer}` };
+  }
+
+  if (mode === 'reminder') {
+    const head = exams.length > 1 ? 'امتحانات النهاردة' : 'امتحان النهاردة';
+    return {
+      title: `${head} 📚`,
+      body: `${list} — الامتحان بيبدأ ١٠ بالليل، يعني باقي ساعتين تقريبًا. خد لفة سريعة على المنهج ويلا.`,
+    };
+  }
+
+  if (mode === 'test') {
+    return {
+      title: 'تجربة إشعارات ✅',
+      body: 'دي رسالة تجربة من الموقع، مش امتحان. لو وصلتك، يبقى الإشعارات شغالة تمام.',
+    };
+  }
+
   const verb = exams.length > 1 ? 'بدأوا' : 'بدأ';
   return { title: 'الامتحان بدأ 🔥', body: `${list} ${verb} دلوقتي — ${cheer}` };
 }
 
-async function send(title, body) {
+function defaultTitle(mode) {
+  if (mode === 'reminder') return 'امتحانات النهاردة 📚';
+  if (mode === 'test') return 'تجربة إشعارات ✅';
+  return 'الامتحان بدأ 🔥';
+}
+
+async function send(mode, title, body) {
   const payload = {
     app_id: APP_ID,
     target_channel: 'push',
     included_segments: ['Total Subscriptions'],
-    headings: { en: 'The exam has started', ar: title },
-    contents: { en: "Tonight's exam is live. Tap to take it now.", ar: body },
+    headings: { en: title, ar: title },
+    contents: { en: body, ar: body },
     url: SITE,
     chrome_web_icon: `${SITE}icon-192.png`,
     firefox_icon: `${SITE}icon-192.png`,
   };
   if (process.env.DRY_RUN === '1') {
-    console.log('DRY_RUN payload:', JSON.stringify(payload));
+    console.log(`DRY_RUN [${mode}] payload:`, JSON.stringify(payload, null, 2));
     return;
   }
   const res = await fetch('https://api.onesignal.com/notifications', {
@@ -103,23 +139,30 @@ async function send(title, body) {
 }
 
 const { date, hour } = cairoNow();
-console.log(`cairo date=${date} hour=${hour} force=${FORCE}`);
+console.log(`cairo date=${date} hour=${hour} force=${FORCE || '-'}`);
 
 if (!APP_ID || !API_KEY) throw new Error('missing ONESIGNAL_APP_ID / ONESIGNAL_API_KEY');
 
-if (!FORCE && hour !== 22) {
-  console.log('not 10 PM in Cairo — skipping (this run covers the other DST offset)');
+let mode = null;
+if (hour === REMINDER_HOUR) mode = 'reminder';
+else if (hour === START_HOUR) mode = 'start';
+
+if (FORCE === 'start' || FORCE === 'reminder' || FORCE === 'test') mode = FORCE;
+else if (FORCE === 'yes' && !mode) mode = 'test';
+
+if (!mode) {
+  console.log('not 8 PM or 10 PM in Cairo — skipping (this run covers the other DST offset)');
   process.exit(0);
 }
 
 const exams = await todayExams(date);
-console.log(`today's exams: ${exams.length ? exams.join(' | ') : 'none'}`);
+console.log(`mode=${mode} today's exams: ${exams.length ? exams.join(' | ') : 'none'}`);
 
-if (!exams.length && !custom(date)) {
+if (!exams.length && !custom(date, mode) && mode !== 'test') {
   console.log('no exam scheduled today — nothing sent');
   process.exit(0);
 }
 
-const msg = buildMessage(exams, date);
-console.log(`sending: ${msg.title} / ${msg.body}`);
-await send(msg.title, msg.body);
+const msg = buildMessage(mode, exams, date);
+console.log(`sending [${mode}]: ${msg.title} / ${msg.body}`);
+await send(mode, msg.title, msg.body);
