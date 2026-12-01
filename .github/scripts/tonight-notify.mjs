@@ -74,14 +74,14 @@ function buildMessage(mode, exams, dateStr) {
 
   if (c) {
     const body = String(c.body || '').replace('{exam}', list).replace('{cheer}', '');
-    return { title: c.title || defaultTitle(mode), body: body || `${list} — يا بطل خش امتحن 🔥` };
+    return { title: c.title || defaultTitle(mode), body: body || `${list}\nيا بطل خش امتحن 🔥` };
   }
 
   if (mode === 'reminder') {
     const head = exams.length > 1 ? 'امتحانات النهاردة' : 'امتحان النهاردة';
     return {
       title: `${head} 📚`,
-      body: `${list} — الامتحان بيبدأ ١٠ بالليل، يعني باقي ساعتين تقريبًا. خد لفة سريعة على المنهج ويلا.`,
+      body: `${head} 📚\n${list}\nالامتحان بيبدأ ١٠ بالليل، يعني باقي ساعتين تقريبًا. خد لفة سريعة على المنهج ويلا.`,
     };
   }
 
@@ -92,7 +92,7 @@ function buildMessage(mode, exams, dateStr) {
     };
   }
 
-  return { title: 'الامتحان بدأ 🔥', body: `${list} — يا بطل خش امتحن 🔥` };
+  return { title: 'الامتحان بدأ 🔥', body: `الامتحان بدأ 🔥\n${list}\nيا بطل خش امتحن 🔥` };
 }
 
 function defaultTitle(mode) {
