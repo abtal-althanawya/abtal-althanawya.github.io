@@ -1,0 +1,37 @@
+name: إشعار امتحان الليلة
+
+# ١٠:٠٠ بالليل بتوقيت القاهرة.
+# الصيف القاهرة +٣ فـ 19:00 UTC، والشتا +٢ فـ 20:00 UTC.
+# بنشغّل الاتنين والسكريبت نفسه بيتأكد إن الساعة ١٠ بالليل في القاهرة قبل ما يبعت،
+# فاللي مش في وقته بيعدّي من غير إشعار.
+
+on:
+  schedule:
+    - cron: '0 19 * * *'
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'اكتب yes عشان تبعت الإشعار دلوقتي مهما كانت الساعة (للتجربة)'
+        required: false
+        default: 'no'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: ابعت إشعار امتحان الليلة
+        env:
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: node .github/scripts/tonight-notify.mjs
