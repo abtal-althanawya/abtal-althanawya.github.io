@@ -81,7 +81,7 @@ async function send(title, body) {
   const payload = {
     app_id: APP_ID,
     target_channel: 'push',
-    included_segments: ['Subscribed Users'],
+    included_segments: ['Total Subscriptions'],
     headings: { en: 'The exam has started', ar: title },
     contents: { en: "Tonight's exam is live. Tap to take it now.", ar: body },
     url: SITE,
