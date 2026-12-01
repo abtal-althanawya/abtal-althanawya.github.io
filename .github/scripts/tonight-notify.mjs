@@ -92,7 +92,8 @@ function buildMessage(mode, exams, dateStr) {
     };
   }
 
-  return { title: 'الامتحان بدأ 🔥', body: `الامتحان بدأ 🔥\n${list}\nيا بطل خش امتحن 🔥` };
+  // رسالة البدء من غير أسماء الامتحانات — الأسماء مكانها التذكير بتاع ٨
+  return { title: 'الامتحان بدأ 🔥', body: 'الامتحان بدأ 🔥\nيا بطل خش امتحن 🔥' };
 }
 
 function defaultTitle(mode) {
