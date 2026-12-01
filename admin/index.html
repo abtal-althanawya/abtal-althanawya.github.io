@@ -29,6 +29,18 @@ td.t{color:#b8aed9;font-size:12px;white-space:nowrap}
 .gc p{font-size:12px;color:#d9d0f5;margin-top:8px;line-height:1.7}
 .foot{margin-top:26px;font-size:12px;color:#9d8fd0;text-align:center}
 .updated{font-size:11px;color:#9d8fd0;text-align:center;margin-top:10px}
+.pin{margin-top:20px;padding-top:16px;border-top:1px solid rgba(167,139,250,.25)}
+.pin h2{font-size:16px;margin-bottom:6px}
+.pin .hint{font-size:12px;color:#c4b5fd;line-height:1.7;margin-bottom:10px}
+.pinf{display:flex;gap:8px}
+.pinf input{flex:1}
+.pinf button{background:#7c3aed;border:0;color:#fff;border-radius:12px;padding:0 18px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pinrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(167,139,250,.15);font-size:14px}
+.pinrow .who{color:#f3efff}
+.pinrow .ph{color:#b8aed9;font-size:12px;direction:ltr;display:block}
+.pinrow button{background:rgba(255,255,255,.1);border:1px solid rgba(167,139,250,.35);color:#e9e2ff;border-radius:10px;padding:7px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.pinrow button:hover{background:rgba(124,58,237,.45)}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 
 <div class="card" id="vLogin">
@@ -69,6 +81,16 @@ td.t{color:#b8aed9;font-size:12px;white-space:nowrap}
   </div>
   <table><thead><tr><th>#</th><th>الاسم</th><th>الموبايل</th><th>وقت التسجيل</th></tr></thead><tbody id="rows"></tbody></table>
   <div class="updated" id="upd"></div>
+  <div class="pin">
+    <h2>استعادة PIN طالب</h2>
+    <div class="hint">لو طالب نسي الـ PIN، اكتب اسمه أو رقم موبايله، دوس بحث، وبعدين «حط PIN جديد» واكتب ٤ أرقام. بيشتغل على طول.</div>
+    <div class="pinf">
+      <input id="pinQ" type="search" placeholder="اسم الطالب أو رقم الموبايل" dir="auto">
+      <button id="bPinSearch">بحث</button>
+    </div>
+    <div id="pinList"></div>
+    <div class="msg" id="mPin"></div>
+  </div>
   <div class="gc">
     <strong>إحصائيات الزوار والصفحات</strong><br>
     <a href="https://abtal-althanawya.goatcounter.com/" target="_blank" rel="noopener noreferrer">افتح إحصائيات الزوار 📊</a>
@@ -130,6 +152,37 @@ $('bSet').addEventListener('click',async function(){
   recoveryMode=false;show('vDash');loadData();
   if(timer)clearInterval(timer);timer=setInterval(loadData,60000);
 });
+async function pinSearch(){
+  var q=$('pinQ').value.trim();
+  if(q.length<3){msg('mPin','اكتب ٣ حروف على الأقل من الاسم أو رقم الموبايل');return}
+  msg('mPin','بيدور...',true);
+  var r=await sb.rpc('exam_admin_search_students',{p_q:q});
+  if(r.error){msg('mPin','حصلت مشكلة: '+r.error.message);return}
+  var list=(r.data&&r.data.students)||[];
+  var box=$('pinList');box.innerHTML='';
+  if(!list.length){msg('mPin','مفيش طالب بالاسم أو الرقم ده');return}
+  msg('mPin','');
+  list.forEach(function(st){
+    var row=document.createElement('div');row.className='pinrow';
+    var who=document.createElement('div');who.className='who';who.textContent=st.name;
+    var ph=document.createElement('span');ph.className='ph';ph.textContent=st.phone;who.appendChild(ph);
+    var b=document.createElement('button');b.textContent='حط PIN جديد';
+    b.addEventListener('click',async function(){
+      var p=prompt('PIN جديد للطالب '+st.name+' ('+st.phone+') — ٤ أرقام');
+      if(p===null)return;
+      p=String(p).trim();
+      if(!/^[0-9]{4}$/.test(p)){msg('mPin','الـ PIN لازم ٤ أرقام بالظبط');return}
+      msg('mPin','ثانية...',true);
+      var rr=await sb.rpc('exam_admin_reset_pin',{p_student_id:st.id,p_pin:p});
+      if(rr.error){msg('mPin','حصلت مشكلة: '+rr.error.message);return}
+      if(!rr.data||!rr.data.ok){msg('mPin','مش حصل، جرب تاني');return}
+      msg('mPin','تم ✅ '+st.name+' بقى له PIN جديد، يقدر يدخل بيه على طول',true);
+    });
+    row.appendChild(who);row.appendChild(b);box.appendChild(row);
+  });
+}
+$('bPinSearch').addEventListener('click',pinSearch);
+$('pinQ').addEventListener('keydown',function(e){if(e.key==='Enter')pinSearch()});
 $('bRef').addEventListener('click',loadData);
 $('bOut').addEventListener('click',async function(){await sb.auth.signOut();if(timer)clearInterval(timer);location.reload()});
 
