@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>امتحان أبطال الثانوية العامة 2027</title>
+<style>
+:root{--page:#14111f;--card:#1c1830;--card2:#241f3d;--line:rgba(255,255,255,.10);--ink:#f4f1ff;--ink2:#a8a3bd;
+--pur:#8b5cf6;--pur2:#a78bfa;--amb:#f59e0b;--ok:#34d399;--bad:#f87171;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;
+-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px 16px;text-align:center;
+background:radial-gradient(circle at 15% 0,#8b5cf6 0,transparent 46%),radial-gradient(circle at 90% 100%,#f59e0b 0,transparent 42%),linear-gradient(135deg,#1e1b4b,#4c1d95 62%,#be185d)}
+.hero .k{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:8px}
+.hero h1{margin:0;font-size:21px;font-weight:800;line-height:1.4;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero p{margin:6px 0 0;font-size:13px;color:#ede9fe}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:14px}
+.lbl{font-size:13px;color:var(--ink2);margin:0 0 6px}
+input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);
+font-family:inherit;font-size:16px;padding:0 14px;outline:none}
+input:focus{border-color:var(--pur)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:14px;
+background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-family:inherit;font-size:16px;font-weight:800;
+cursor:pointer;margin-top:12px;padding:0 16px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:700}
+.btn.sm{min-height:42px;font-size:14px;border-radius:12px;margin-top:8px}
+.err{color:#fca5a5;font-size:14px;margin-top:10px;min-height:18px}
+.row{display:flex;gap:8px;align-items:center}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.b-open{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
+.b-soon{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.b-done{background:rgba(139,92,246,.18);color:#c4b5fd;border:1px solid rgba(139,92,246,.4)}
+.b-closed{background:rgba(255,255,255,.08);color:var(--ink2);border:1px solid var(--line)}
+.exam-t{font-size:17px;font-weight:800;margin:0}
+.meta{font-size:13px;color:var(--ink2);margin-top:2px}
+.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin:10px 0 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#c084fc);border-radius:999px;transition:width .2s}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;background:rgba(245,158,11,.14);
+border:1px solid rgba(245,158,11,.35);color:#fcd34d;border-radius:999px;padding:4px 12px}
+.timer.low{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.45);color:#fca5a5}
+.qn{font-size:13px;color:var(--ink2)}
+.stem{font-size:17px;font-weight:700;line-height:1.75;margin:6px 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;background:var(--card2);
+border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;color:var(--ink);
+font-family:inherit;font-size:15.5px;line-height:1.6;cursor:pointer}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;
+background:rgba(255,255,255,.09);color:var(--ink2)}
+.opt.sel{border-color:var(--pur);background:rgba(139,92,246,.18)}
+.opt.sel .k{background:var(--pur);color:#fff}
+.opt.right{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.12)}
+.opt.right .k{background:var(--ok);color:#06281c}
+.opt.wrong{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.12)}
+.opt.wrong .k{background:var(--bad);color:#2b0a0a}
+.score{text-align:center;padding:6px 0 2px}
+.score .big{font-size:40px;font-weight:900;line-height:1.1}
+.score .of{font-size:14px;color:var(--ink2)}
+.verdict{display:inline-block;margin-top:8px;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700}
+.v-a{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
+.v-b{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.v-c{background:rgba(248,113,113,.14);color:#fca5a5;border:1px solid rgba(248,113,113,.35)}
+.rev{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.rev:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.rev .q{font-size:15px;font-weight:700;line-height:1.7;margin:0 0 8px}
+.ans{font-size:14.5px;line-height:1.7;border-radius:12px;padding:9px 11px;margin-bottom:7px;border:1px solid transparent}
+.ans.you{background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.30)}
+.ans.good{background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.30)}
+.ans .t{font-size:12px;color:var(--ink2);display:block;margin-bottom:1px}
+.why{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);border-radius:12px;padding:9px 11px;font-size:14.5px;line-height:1.75}
+.locked{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:10px 12px;font-size:14px;color:#fcd34d}
+.hide{display:none!important}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:14px}
+summary{cursor:pointer;font-weight:800;font-size:15px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 0}
+.hdr h2{font-size:15px;margin:0;color:var(--ink2);font-weight:700}
+.link{background:none;border:0;color:var(--pur2);font-family:inherit;font-size:13px;cursor:pointer;padding:4px}
+.foot{text-align:center;color:var(--ink2);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="k">أبطال الثانوية العامة 2027</span>
+    <h1 id="heroTitle">امتحانات الموقع</h1>
+    <p id="heroSub">ادخل برقم موبايلك والرقم السري، وامتحن من هنا.</p>
+  </div>
+
+  <!-- login -->
+  <div class="card" id="loginCard">
+    <p class="lbl">رقم الموبايل</p>
+    <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="11">
+    <p class="lbl" style="margin-top:12px">الرقم السري (٤ أرقام)</p>
+    <input id="pin" inputmode="numeric" autocomplete="current-password" placeholder="••••" maxlength="4" type="password">
+    <button class="btn" id="loginBtn">دخول</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+
+  <!-- list -->
+  <div id="listWrap" class="hide">
+    <div class="hdr"><h2>امتحاناتك</h2><button class="link" id="logout">خروج</button></div>
+    <div id="list"></div>
+  </div>
+
+  <!-- runner -->
+  <div id="runWrap" class="hide">
+    <div class="topbar">
+      <div class="qn" id="qn"></div>
+      <div class="timer" id="timer">--:--</div>
+    </div>
+    <div class="bar"><i id="prog" style="width:0%"></i></div>
+    <div class="card">
+      <p class="stem" id="stem"></p>
+      <div id="opts"></div>
+    </div>
+    <div class="row">
+      <button class="btn ghost sm" id="prevQ" style="flex:1">السابق</button>
+      <button class="btn sm" id="nextQ" style="flex:1">التالي</button>
+    </div>
+    <button class="btn" id="submitBtn">تسليم الامتحان</button>
+    <div class="err" id="runErr"></div>
+  </div>
+
+  <!-- result + review -->
+  <div id="resWrap" class="hide">
+    <div class="card">
+      <div class="score">
+        <div class="big" id="scoreBig"></div>
+        <div class="of" id="scoreOf"></div>
+        <div id="verdict"></div>
+      </div>
+      <button class="btn ghost sm" id="backList">رجوع للامتحانات</button>
+    </div>
+    <div id="lockNote"></div>
+    <div class="hdr"><h2 id="revTitle">الأسئلة اللي غلطت فيها</h2></div>
+    <div id="wrongList"></div>
+    <details id="rightBox">
+      <summary id="rightSum">الأسئلة اللي صح</summary>
+      <div id="rightList"></div>
+    </details>
+    <div class="foot">أبطال الثانوية العامة 2027 — من تصميم Hadi Diaa</div>
+  </div>
+
+  <div class="foot" id="footLogin">أبطال الثانوية العامة 2027 — من تصميم Hadi Diaa</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var SB='https://zcamgbtmwwwcumidavut.supabase.co';
+var K='sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
+var TK='abtal-exam-token';
+var mem=null;
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});}
+function el(id){return document.getElementById(id);}
+function show(id,on){el(id).classList.toggle('hide',!on);}
+function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}
+function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function token(){return mem||read(TK);}
+
+async function rpc(fn,body){
+  var r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',
+    headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},
+    body:JSON.stringify(body||{})});
+  var t=await r.text();
+  if(!r.ok){var m='http_'+r.status;try{m=JSON.parse(t).message||m;}catch(e){}throw new Error(m);}
+  return t?JSON.parse(t):null;
+}
+async function call(fn,body){
+  try{return {ok:true,data:await rpc(fn,body)};}
+  catch(e){var m=String(e&&e.message||e);
+    if(m.indexOf('unauthorized')>=0){mem=null;store(TK,null);return {ok:false,err:'unauthorized'};}
+    if(m.indexOf('http_')===0)return {ok:false,err:'server'};
+    return {ok:false,err:'network'};}
+}
+var MSG={unauthorized:'الجلسة انتهت، ادخل تاني.',server:'حصلت مشكلة في السيرفر، جرب تاني.',
+  network:'النت وقع، جرب تاني.',input:'رقم الموبايل أو الرقم السري مش مظبوط.',wrong:'الرقم السري غلط.',
+  locked:'الحساب مقفول مؤقتًا، جرب بعد ١٠ دقايق.',notfound:'الامتحان مش موجود.',notopen:'الامتحان لسه مفتحش.',
+  closed:'الامتحان قفل.',done:'خدت الامتحان ده قبل كده.',late:'الوقت خلص.',already:'تم التسليم قبل كده.',
+  pending:'لسه ما سلمتش الامتحان.',unknown:'حصلت مشكلة، جرب تاني.'};
+function msg(e){return MSG[e]||MSG.unknown;}
+
+/* ---------- login ---------- */
+el('loginBtn').onclick=async function(){
+  var p=el('phone').value.trim(), n=el('pin').value.trim();
+  el('loginErr').textContent='';
+  if(!/^01[0-9]{9}$/.test(p)||!/^[0-9]{4}$/.test(n)){el('loginErr').textContent=MSG.input;return;}
+  el('loginBtn').disabled=true;
+  var r=await call('exam_login',{p_phone:p,p_pin:n});
+  el('loginBtn').disabled=false;
+  if(!r.ok){el('loginErr').textContent=msg(r.err);return;}
+  if(!r.data||!r.data.ok){el('loginErr').textContent=msg(r.data&&r.data.err);return;}
+  mem=r.data.token;store(TK,r.data.token);
+  el('heroSub').textContent='أهلًا '+r.data.name;
+  loadList();
+};
+el('logout').onclick=function(){mem=null;store(TK,null);show('listWrap',false);show('loginCard',true);el('heroSub').textContent='ادخل برقم موبايلك والرقم السري، وامتحن من هنا.';};
+
+/* ---------- list ---------- */
+async function loadList(){
+  var r=await call('exam_list',{p_token:token()});
+  if(!r.ok){if(r.err==='unauthorized'){show('loginCard',true);show('listWrap',false);}return;}
+  var exams=r.data||[];
+  show('loginCard',false);show('runWrap',false);show('resWrap',false);show('listWrap',true);
+  var box=el('list');box.innerHTML='';
+  if(!exams.length){box.innerHTML='<div class="card"><p class="lbl" style="margin:0">مفيش امتحانات مفتوحة دلوقتي.</p></div>';return;}
+  exams.forEach(function(e){
+    var st=e.state, bcls=st==='open'?'b-open':(st==='upcoming'?'b-soon':'b-closed');
+    var btxt=st==='open'?'مفتوح':(st==='upcoming'?'قادم':'مقفل');
+    if(e.attempted)bcls='b-done',btxt='تم';
+    var d=document.createElement('div');d.className='card';
+    d.innerHTML='<div class="row" style="justify-content:space-between"><p class="exam-t">'+esc(e.title)+'</p>'+
+      '<span class="badge '+bcls+'">'+btxt+'</span></div>'+
+      '<p class="meta">'+ar(e.duration_minutes)+' دقيقة'+
+      (e.attempted?' · درجتك: '+ar(e.score)+' من '+ar(e.total):'')+'</p>';
+    var b=document.createElement('button');b.className='btn';
+    if(e.attempted&&e.attempt_id){b.textContent='راجع إجاباتك';b.onclick=function(){showResult(e.attempt_id);};}
+    else if(e.attempted){b.textContent='خدت الامتحان';b.disabled=true;}
+    else if(st==='open'){b.textContent='ابدأ الامتحان';b.onclick=function(){startExam(e.id);};}
+    else if(st==='upcoming'){b.textContent='لسه مفتحش';b.disabled=true;}
+    else {b.textContent='مقفل';b.disabled=true;}
+    d.appendChild(b);box.appendChild(d);
+  });
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* ---------- runner ---------- */
+var S={q:[],i:0,ans:{},attempt:null,exam:null,timer:null,left:0,deadline:0};
+async function startExam(id){
+  var r=await call('exam_start',{p_token:token(),p_exam_id:id});
+  if(!r.ok||!r.data||!r.data.ok){
+    alert(msg(r.ok?(r.data&&r.data.err):r.err));
+    if(r.err==='unauthorized'){show('loginCard',true);show('listWrap',false);}
+    return;
+  }
+  var d=r.data;
+  S.q=d.questions||[];S.i=0;S.ans={};S.attempt=d.attempt_id;
+  var draft=read('abtal-exam-draft:'+d.attempt_id);
+  if(draft){try{var o=JSON.parse(draft);S.ans=o.ans||{};S.i=o.i||0;}catch(e){}}
+  S.deadline=Date.now()+ (d.seconds_left||0)*1000;S.left=d.seconds_left||0;
+  show('listWrap',false);show('resWrap',false);show('runWrap',true);
+  renderQ();tick();
+  clearInterval(S.timer);S.timer=setInterval(tick,1000);
+}
+function tick(){
+  var left=Math.max(0,Math.round((S.deadline-Date.now())/1000));
+  var m=Math.floor(left/60),s=left%60;
+  el('timer').textContent=ar(('0'+m).slice(-2))+':'+ar(('0'+s).slice(-2));
+  el('timer').classList.toggle('low',left<=60);
+  if(left<=0){clearInterval(S.timer);doSubmit(true);}
+}
+function saveDraft(){store('abtal-exam-draft:'+S.attempt,JSON.stringify({ans:S.ans,i:S.i}));}
+function renderQ(){
+  var q=S.q[S.i];if(!q)return;
+  el('qn').textContent='سؤال '+ar(S.i+1)+' من '+ar(S.q.length);
+  el('prog').style.width=(100*(S.i+1)/S.q.length)+'%';
+  el('stem').textContent=q.stem;
+  var box=el('opts');box.innerHTML='';
+  q.opts.forEach(function(o,ix){
+    var b=document.createElement('button');b.className='opt'+(S.ans[q.qid]===ix?' sel':'');
+    b.innerHTML='<span class="k">'+ar(ix+1)+'</span><span>'+esc(o)+'</span>';
+    b.onclick=function(){S.ans[q.qid]=ix;saveDraft();renderQ();};
+    box.appendChild(b);
+  });
+  el('prevQ').disabled=S.i===0;
+  el('nextQ').textContent=S.i===S.q.length-1?'آخر سؤال':'التالي';
+  el('nextQ').onclick=function(){if(S.i<S.q.length-1){S.i++;saveDraft();renderQ();}};
+  el('prevQ').onclick=function(){if(S.i>0){S.i--;saveDraft();renderQ();}};
+}
+el('submitBtn').onclick=function(){doSubmit(false);};
+async function doSubmit(auto){
+  var answered=Object.keys(S.ans).length;
+  if(!auto&&answered<S.q.length){
+    if(!confirm('لسه فاضل '+ar(S.q.length-answered)+' سؤال من غير إجابة. تسلم؟'))return;
+  }
+  clearInterval(S.timer);el('submitBtn').disabled=true;
+  var r=await call('exam_submit',{p_token:token(),p_attempt_id:S.attempt,p_answers:S.ans});
+  el('submitBtn').disabled=false;
+  if(!r.ok||!r.data||!r.data.ok){
+    var e=r.ok?(r.data&&r.data.err):r.err;
+    if(e==='late'||e==='already'){showResult(S.attempt);return;}
+    el('runErr').textContent=msg(e);return;
+  }
+  store('abtal-exam-draft:'+S.attempt,null);
+  showResult(S.attempt);
+}
+async function showResult(attemptId){
+  var r=await call('exam_review',{p_token:token(),p_attempt_id:attemptId});
+  if(!r.ok||!r.data||!r.data.ok){alert(msg(r.ok?(r.data&&r.data.err):r.err));return;}
+  var d=r.data;
+  show('listWrap',false);show('runWrap',false);show('resWrap',true);
+  var pct=d.total?Math.round(100*d.score/d.total):0;
+  el('scoreBig').textContent=ar(d.score)+' من '+ar(d.total);
+  el('scoreOf').textContent='النسبة '+ar(pct)+'٪'+(d.late?' · سلمت بعد الوقت':'');
+  var v=el('verdict');v.className='verdict '+(pct>=80?'v-a':(pct>=50?'v-b':'v-c'));
+  v.textContent=pct>=80?'ممتاز':(pct>=50?'كويس، محتاج مراجعة':'محتاج ترجع للباب تاني');
+  var wrong=d.items.filter(function(x){return !x.correct;});
+  var right=d.items.filter(function(x){return x.correct;});
+  el('revTitle').textContent=wrong.length?'الأسئلة اللي غلطت فيها ('+ar(wrong.length)+')':'مغلطتش في حاجة';
+  var box=el('wrongList');box.innerHTML='';
+  wrong.forEach(function(it){box.appendChild(renderItem(it,d.key_open,true));});
+  if(!wrong.length){box.innerHTML='<div class="card"><p class="lbl" style="margin:0">كل الإجابات صح 🎉</p></div>';}
+  var ln=el('lockNote');
+  if(d.key_open){ln.innerHTML='';}
+  else{ln.innerHTML='<div class="locked" style="margin-top:12px">الإجابات الصحيحة والتفسير تظهر بعد ما الامتحان يقفل. عندك هنا كل سؤال غلطت فيه وإجابتك عليه.</div>';}
+  el('rightSum').textContent='الأسئلة اللي صح ('+ar(right.length)+')';
+  var rb=el('rightList');rb.innerHTML='';
+  right.forEach(function(it){rb.appendChild(renderItem(it,d.key_open,false));});
+  window.scrollTo(0,0);
+}
+function renderItem(it,keyOpen,isWrong){
+  var w=document.createElement('div');w.className='card rev';
+  var h='<p class="q">'+ar(it.ord)+'. '+esc(it.stem)+'</p>';
+  if(it.your_index!==null&&it.your_index!==undefined){
+    h+='<div class="ans '+(it.correct?'good':'you')+'"><span class="t">إجابتك</span>'+
+       ar(it.your_index+1)+' — '+esc(it.opts[it.your_index]||'')+'</div>';
+  }else{
+    h+='<div class="ans you"><span class="t">إجابتك</span>ماسبتش إجابة</div>';
+  }
+  if(keyOpen&&it.correct_index!==null&&it.correct_index!==undefined){
+    if(!it.correct){
+      h+='<div class="ans good"><span class="t">الإجابة الصحيحة</span>'+ar(it.correct_index+1)+' — '+esc(it.opts[it.correct_index]||'')+'</div>';
+    }
+    if(it.why){h+='<div class="why"><b>التعليل:</b> '+esc(it.why)+'</div>';}
+  }
+  w.innerHTML=h;return w;
+}
+el('backList').onclick=function(){loadList();};
+
+/* boot */
+(async function(){
+  if(!token()){return;}
+  var r=await call('exam_list',{p_token:token()});
+  if(r.ok){loadList();}
+  else{show('loginCard',true);}
+})();
+})();
+</script>
+</body>
+</html>
