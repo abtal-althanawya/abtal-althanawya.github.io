@@ -228,7 +228,7 @@ async function loadList(){
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 /* ---------- runner ---------- */
-var S={q:[],i:0,ans:{},attempt:null,exam:null,timer:null,left:0,deadline:0};
+var S={q:[],i:0,ans:{},attempt:null,exam:null,timer:null,left:0,deadline:0,noLimit:false};
 async function startExam(id){
   var r=await call('exam_start',{p_token:token(),p_exam_id:id});
   if(!r.ok||!r.data||!r.data.ok){
@@ -240,12 +240,16 @@ async function startExam(id){
   S.q=d.questions||[];S.i=0;S.ans={};S.attempt=d.attempt_id;
   var draft=read('abtal-exam-draft:'+d.attempt_id);
   if(draft){try{var o=JSON.parse(draft);S.ans=o.ans||{};S.i=o.i||0;}catch(e){}}
+  S.noLimit=(d.seconds_left===null||d.seconds_left===undefined);
   S.deadline=Date.now()+ (d.seconds_left||0)*1000;S.left=d.seconds_left||0;
+  el('timer').style.display=S.noLimit?'none':'';
   show('listWrap',false);show('resWrap',false);show('runWrap',true);
-  renderQ();tick();
-  clearInterval(S.timer);S.timer=setInterval(tick,1000);
+  renderQ();
+  clearInterval(S.timer);
+  if(!S.noLimit){tick();S.timer=setInterval(tick,1000);}
 }
 function tick(){
+  if(S.noLimit)return;
   var left=Math.max(0,Math.round((S.deadline-Date.now())/1000));
   var m=Math.floor(left/60),s=left%60;
   el('timer').textContent=ar(('0'+m).slice(-2))+':'+ar(('0'+s).slice(-2));
