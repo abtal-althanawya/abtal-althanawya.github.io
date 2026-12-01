@@ -1,4 +1,4 @@
-/* أبطال الثانوية العامة — OneSignal notifications, button on the account page */
+/* أبطال الثانوية العامة — OneSignal notifications, on/off switch on the account page */
 (function () {
   if (window.__abtalPush) return;
   window.__abtalPush = true;
@@ -7,6 +7,7 @@
   var OS = null;
   var btn = null;
   var stateEl = null;
+  var busy = false;
 
   function els() {
     if (!btn) btn = document.getElementById('abtalPushBtn');
@@ -14,12 +15,24 @@
     return !!(btn && stateEl);
   }
 
+  function setState(t) {
+    if (!stateEl) return;
+    t = t || '';
+    stateEl.textContent = t;
+    stateEl.style.display = t ? '' : 'none';
+  }
+
   function perm() {
     return ('Notification' in window) ? Notification.permission : 'unsupported';
   }
 
-  function subId() {
-    try { return (OS && OS.User && OS.User.PushSubscription && OS.User.PushSubscription.id) || ''; } catch (e) { return ''; }
+  function sub() {
+    try { return (OS && OS.User && OS.User.PushSubscription) || null; } catch (e) { return null; }
+  }
+
+  function isOn() {
+    var s = sub();
+    return !!(s && s.optedIn);
   }
 
   function unsupportedReason() {
@@ -31,64 +44,87 @@
     return '';
   }
 
+  var IOS_HINT = 'عشان توصلك الإشعارات على الآيفون: افتح الموقع من Safari، اضغط «مشاركة»، واختار «إضافة إلى الشاشة الرئيسية»، وبعدين افتحه من الأيقونة.';
+  var BLOCKED_HINT = 'الإشعارات متقفلة من المتصفح: افتح إعدادات الموقع في المتصفح، اسمح بالإشعارات، وبعدين حدّث الصفحة.';
+
   function paint() {
     if (!els()) return;
-    var p = perm();
-    btn.disabled = false;
     btn.hidden = false;
+    btn.disabled = false;
     btn.classList.remove('is-on');
 
-    if (p === 'unsupported') {
+    var why = unsupportedReason();
+    if (why === 'ios') { btn.hidden = true; setState(IOS_HINT); return; }
+    if (why === 'no-support' || perm() === 'unsupported') {
       btn.hidden = true;
-      stateEl.textContent = 'المتصفح ده مش بيدعم الإشعارات.';
+      setState('المتصفح ده مش بيدعم الإشعارات.');
       return;
     }
-    if (p === 'denied') {
-      btn.textContent = 'الإشعارات متقفلة';
-      btn.disabled = true;
-      stateEl.textContent = 'الإشعارات مرفوضة من إعدادات المتصفح. فعّلها من إعدادات الموقع في المتصفح، وبعدين حدّث الصفحة.';
-      return;
-    }
-    if (p === 'granted' && subId()) {
-      btn.textContent = 'الإشعارات مفعّلة ✅';
-      btn.disabled = true;
+    if (perm() === 'denied') { btn.hidden = true; setState(BLOCKED_HINT); return; }
+
+    if (!OS) { btn.textContent = 'فعّل الإشعارات'; setState(''); return; }
+
+    if (isOn()) {
+      btn.textContent = 'اقفل الإشعارات';
       btn.classList.add('is-on');
-      stateEl.textContent = 'هنبعتلك تنبيه كل يوم ١٠ بالليل أول ما امتحان اليوم يبدأ.';
+      setState('الإشعارات شغالة ✅');
       return;
     }
-    btn.textContent = p === 'granted' ? 'جاري التفعيل…' : 'فعّل الإشعارات';
-    btn.disabled = p === 'granted';
-    stateEl.textContent = p === 'granted'
-      ? 'ثانية واحدة…'
-      : 'دوسة واحدة بس، وهنبعتلك تنبيه كل يوم ١٠ بالليل أول ما امتحان اليوم يبدأ.';
+    btn.textContent = 'فعّل الإشعارات';
+    setState(perm() === 'granted' ? 'الإشعارات مقفولة. تقدر تفعّلها تاني في أي وقت.' : '');
   }
 
-  var clicked = false;
-  function subscribe() {
-    clicked = true;
-    if (!OS) {
-      if (stateEl) stateEl.textContent = 'الإشعارات لسه بتتجهّز. جرّب تاني بعد ثانية.';
+  function afterChange() {
+    setTimeout(paint, 500);
+    setTimeout(paint, 1800);
+  }
+
+  function turnOn() {
+    var s = sub();
+    if (!s) return;
+    try { s.optIn(); } catch (e) {}
+    afterChange();
+  }
+
+  function turnOff() {
+    var s = sub();
+    if (!s) return;
+    try { s.optOut(); } catch (e) {}
+    afterChange();
+  }
+
+  function toggle() {
+    if (busy) return;
+    if (!OS) { setState('الإشعارات لسه بتتجهّز. جرّب تاني بعد ثانية.'); return; }
+    if (isOn()) {
+      busy = true;
+      setState('بنقفل الإشعارات…');
+      turnOff();
+      setTimeout(function () { busy = false; paint(); }, 700);
       return;
     }
-    OS.Notifications.requestPermission().then(function () {
-      setTimeout(paint, 900);
-      setTimeout(paint, 3000);
-    }).catch(function () {
-      if (stateEl) stateEl.textContent = 'مش قادرين نطلب الإذن دلوقتي. جرّب تحدّث الصفحة.';
-    });
+    busy = true;
+    if (perm() !== 'granted') {
+      OS.Notifications.requestPermission().then(function (granted) {
+        busy = false;
+        if (granted) { setState('ثانية واحدة…'); turnOn(); }
+        else paint();
+      }).catch(function () {
+        busy = false;
+        setState('مش قادرين نطلب الإذن دلوقتي. جرّب تحدّث الصفحة.');
+      });
+      return;
+    }
+    setState('ثانية واحدة…');
+    turnOn();
+    setTimeout(function () { busy = false; paint(); }, 700);
   }
 
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(function (OneSignal) {
     OS = OneSignal;
     var why = unsupportedReason();
-    if (why === 'ios') {
-      if (els()) {
-        btn.hidden = true;
-        stateEl.textContent = 'عشان توصلك الإشعارات على الآيفون: افتح الموقع من Safari، اضغط «مشاركة»، واختار «إضافة إلى الشاشة الرئيسية»، وبعدين افتحه من الأيقونة.';
-      }
-      return;
-    }
+    if (why === 'ios') { if (els()) { btn.hidden = true; setState(IOS_HINT); } return; }
     if (why === 'no-support') { paint(); return; }
     OneSignal.init({
       appId: APP_ID,
@@ -97,17 +133,16 @@
       promptOptions: { slidedown: { enabled: false, autoPrompt: false }, native: { enabled: false } }
     }).then(function () {
       paint();
-      if (perm() === 'granted') setTimeout(paint, 1500);
-      document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) paint();
-      });
+      try { OneSignal.User.PushSubscription.addEventListener('change', paint); } catch (e) {}
+      try { OneSignal.Notifications.addEventListener('permissionChange', paint); } catch (e) {}
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(); });
     }).catch(function () {
-      if (els() && clicked) stateEl.textContent = 'مش قادرين نفعّل الإشعارات دلوقتي. جرّب تحدّث الصفحة.';
+      if (els()) setState('مش قادرين نحمّل الإشعارات دلوقتي. جرّب تحدّث الصفحة.');
     });
   });
 
   document.addEventListener('DOMContentLoaded', function () {
-    if (els() && btn) btn.addEventListener('click', subscribe);
+    if (els() && btn) btn.addEventListener('click', toggle);
     paint();
   });
 })();
