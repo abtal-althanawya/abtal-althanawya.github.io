@@ -91,3 +91,11 @@ a.today *{color:var(--goldInk)!important}
 /* the one gold action on the score screen */
 #qzAgain{background:linear-gradient(180deg,#F7C55C,#E0902A)!important;color:var(--goldInk)!important;border:0!important;
  box-shadow:0 8px 22px rgba(224,144,42,.25)!important;font-weight:800!important}
+
+/* quiz list as a two-column grid of subject cards */
+#qzHome{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+#qzHome .qz-row{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:14px 12px!important;margin:0!important}
+#qzHome .qz-row b{font-size:15px!important;line-height:1.35}
+#qzHome .qz-row small{font-size:11.5px!important;line-height:1.45}
+#qzHome .qz-row button{width:100%;margin-top:auto}
+@media (max-width:340px){#qzHome{grid-template-columns:1fr}}
