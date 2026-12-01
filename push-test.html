@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>اختبار الإشعارات</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#faf7ff;color:#2e1065;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}
+.card{background:#fff;border:1px solid #e9d5ff;border-radius:18px;padding:24px;max-width:420px;box-shadow:0 8px 24px rgba(124,58,237,.12)}
+h1{font-size:20px;margin:0 0 8px}
+p{color:#4c1d95;line-height:1.7;font-size:15px}
+button{border:0;border-radius:999px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px;padding:14px 24px;min-height:48px;cursor:pointer;font-family:inherit}
+button[disabled]{background:#a78bfa}
+#st{margin-top:14px;font-size:14px;color:#6b21a8}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>اختبار الإشعارات</h1>
+  <p>صفحة تجربة مؤقتة للتأكد إن إشعارات الموقع شغالة. مش جزء من الموقع.</p>
+  <button id="b" type="button">اسمح بالإشعارات</button>
+  <div id="st">بيتحمّل…</div>
+</div>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+window.OneSignalDeferred.push(async function (OneSignal) {
+  var st = document.getElementById('st');
+  var b = document.getElementById('b');
+  try {
+    await OneSignal.init({
+      appId: '1418a933-2b8a-4669-a80e-1d4bbe6a617a',
+      serviceWorkerPath: 'push/onesignal/OneSignalSDKWorker.js',
+      serviceWorkerParam: { scope: '/push/onesignal/' },
+      promptOptions: { slidedown: { enabled: false, autoPrompt: false }, native: { enabled: false } }
+    });
+    st.textContent = 'التهيئة تمام. حالة الإذن: ' + ((window.Notification && Notification.permission) || 'default');
+    b.addEventListener('click', async function () {
+      try { await OneSignal.Notifications.requestPermission(); } catch (e) { st.textContent = 'خطأ: ' + e.message; }
+      setTimeout(function () {
+        st.textContent = 'حالة الإذن: ' + Notification.permission;
+      }, 800);
+    });
+  } catch (e) {
+    st.textContent = 'فشلت التهيئة: ' + e.message;
+  }
+});
+</script>
+</body>
+</html>
