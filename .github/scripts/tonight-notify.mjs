@@ -21,16 +21,6 @@ const FORCE = (process.env.FORCE || '').trim().toLowerCase();
 const REMINDER_HOUR = 20; // ٨ بالليل
 const START_HOUR = 22;    // ١٠ بالليل
 
-const CHEERS = [
-  'يلا بينا، عشرين دقيقة وهتعرف انت فين بالظبط 🔥',
-  'ادخل امتحن وخلّي اسمك في القايمة اللي فوق 🏆',
-  'الامتحان سهل لو دخلت بتركيز. جرّب وشوف درجتك 💪',
-  'متسيبها لحد بكرة، درجة النهاردة أحلى 😉',
-  'خش دلوقتي وخد درجتك، والتصحيح على طول ✅',
-  'امتحن ربع ساعة وانت كسبان مراجعة كاملة 📚',
-  'اللي بيدخل كل يوم هو اللي بيطلع الأول. دورك 🔥',
-];
-
 function cairoNow(now = new Date()) {
   const fmt = new Intl.DateTimeFormat('en-CA', {
     timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
@@ -81,11 +71,10 @@ function custom(dateStr, mode) {
 function buildMessage(mode, exams, dateStr) {
   const c = custom(dateStr, mode);
   const list = exams.map((e) => `«${e}»`).join(' و');
-  const cheer = CHEERS[dayOfYear(dateStr) % CHEERS.length];
 
   if (c) {
-    const body = String(c.body || '').replace('{exam}', list).replace('{cheer}', cheer);
-    return { title: c.title || defaultTitle(mode), body: body || `${list} — ${cheer}` };
+    const body = String(c.body || '').replace('{exam}', list).replace('{cheer}', '');
+    return { title: c.title || defaultTitle(mode), body: body || `${list} — يا بطل خش امتحن 🔥` };
   }
 
   if (mode === 'reminder') {
@@ -103,8 +92,7 @@ function buildMessage(mode, exams, dateStr) {
     };
   }
 
-  const verb = exams.length > 1 ? 'بدأوا' : 'بدأ';
-  return { title: 'الامتحان بدأ 🔥', body: `${list} ${verb} دلوقتي — ${cheer}` };
+  return { title: 'الامتحان بدأ 🔥', body: `${list} — يا بطل خش امتحن 🔥` };
 }
 
 function defaultTitle(mode) {
