@@ -53,14 +53,14 @@ a.today{background:rgba(34,211,238,.08)!important;color:#A5F3FC!important;border
 :root{--gold:#F5B942;--gold2:#E0902A;--goldInk:#2A1B00;--goldGlow:rgba(245,185,66,.28)}
 /* trophy: warm gold */
 .abtal-trophy{filter:sepia(1) saturate(4.5) hue-rotate(-14deg) brightness(1.08) drop-shadow(0 0 22px rgba(245,185,66,.45))!important}
-/* hero: tournament stage */
-.abtal-hero{position:relative!important;border:1px solid rgba(245,185,66,.22)!important;
- background-image:radial-gradient(600px 260px at 50% -10%,rgba(245,185,66,.16),transparent 62%),radial-gradient(520px 240px at 88% 108%,rgba(34,211,238,.10),transparent 60%)!important;
- box-shadow:0 0 70px rgba(245,185,66,.10),inset 0 1px 0 rgba(245,185,66,.14)!important}
+/* hero: tournament stage, near-black card with one tight gold glow behind the trophy */
+.abtal-hero{position:relative!important;border:1px solid rgba(245,185,66,.18)!important;
+ background-image:radial-gradient(200px 120px at 50% 34px,rgba(245,185,66,.16),transparent 72%)!important;
+ box-shadow:0 0 60px rgba(34,211,238,.05),inset 0 1px 0 rgba(245,185,66,.12)!important}
 .abtal-hero:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
- background:linear-gradient(180deg,rgba(245,185,66,.10),transparent 26%)}
+ background:none}
 .abtal-kicker{background:rgba(245,185,66,.12)!important;border:1px solid rgba(245,185,66,.42)!important;color:#FFD98A!important;font-weight:800!important}
-.abtal-title{background:linear-gradient(180deg,#FFF7E6,#F7D68F 70%,#E9B34A);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(245,185,66,.22))}
+.abtal-title{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:0 1px 0 rgba(0,0,0,.35)!important}
 .abtal-chip{background:rgba(245,185,66,.12)!important;border:1px solid rgba(245,185,66,.34)!important;color:#FFD98A!important}
 .abtal-spark{background:var(--gold)!important;opacity:.55!important}
 /* daily card keeps cyan frame, gold label + streak flame */
@@ -91,6 +91,17 @@ a.today *{color:var(--goldInk)!important}
 /* the one gold action on the score screen */
 #qzAgain{background:linear-gradient(180deg,#F7C55C,#E0902A)!important;color:var(--goldInk)!important;border:0!important;
  box-shadow:0 8px 22px rgba(224,144,42,.25)!important;font-weight:800!important}
+
+/* cyan hero variant */
+.abtal-trophy{filter:sepia(1) saturate(3.2) hue-rotate(155deg) brightness(1.25) drop-shadow(0 0 20px rgba(34,211,238,.55))!important}
+.abtal-hero{border-color:rgba(34,211,238,.22)!important;
+ background-image:radial-gradient(200px 120px at 50% 34px,rgba(34,211,238,.16),transparent 72%)!important;
+ box-shadow:0 0 60px rgba(34,211,238,.07),inset 0 1px 0 rgba(34,211,238,.14)!important}
+.abtal-kicker{background:rgba(34,211,238,.10)!important;border:1px solid rgba(34,211,238,.34)!important;color:#A5F3FC!important}
+.abtal-chip{background:rgba(34,211,238,.10)!important;border:1px solid rgba(34,211,238,.34)!important;color:#67E8F9!important}
+a.today{background:linear-gradient(180deg,#22D3EE,#0EA5C4)!important;color:#06232B!important;border:1px solid rgba(34,211,238,.5)!important;
+ box-shadow:0 8px 22px rgba(34,211,238,.22)!important}
+a.today *{color:#06232B!important}
 
 /* quiz list as a two-column grid of subject cards */
 #qzHome{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
