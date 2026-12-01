@@ -230,33 +230,40 @@ body{background-image:radial-gradient(900px 520px at 50% -18%,rgba(34,211,238,.0
 })();
 </script>
 <script id="lb-daily">
-/* the board shows today's exam only (Cairo date); yesterday rolls off and old Tally-era results never show */
+/* board shows the newest exam day that has results: today if any, otherwise yesterday. Older results never show. */
 (function(){
-  function cairoToday(){
-    try{ var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'});
-      return f.format(new Date()); }catch(e){ var d=new Date(); return d.toISOString().slice(0,10); }
+  function cairoDates(){
+    var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'});
+    var now=new Date(), t=f.format(now), y=f.format(new Date(now.getTime()-864e5));
+    return {today:t, yesterday:y};
   }
   var MON={'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'ابريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12};
   function parseD(txt){
     var m=txt.match(/(\d{1,2})\s+([^\s]+)\s+(\d{4})/);
-    if(!m) return null;
-    var mo=MON[m[2]]; if(!mo) return null;
-    return m[3]+'-'+('0'+mo).slice(-2)+'-'+('0'+m[1]).slice(-2);
+    if(!m||!MON[m[2]]) return null;
+    return m[3]+'-'+('0'+MON[m[2]]).slice(-2)+'-'+('0'+m[1]).slice(-2);
   }
-  var today=cairoToday(), shown=0, secs=document.querySelectorAll('.lbx');
-  for(var i=0;i<secs.length;i++){
-    var dEl=secs[i].querySelector('.d'), d=dEl?parseD(dEl.textContent):null;
-    if(d===today){ shown++; } else { secs[i].parentNode.removeChild(secs[i]); }
-  }
+  var d=cairoDates(), secs=[].slice.call(document.querySelectorAll('.lbx'));
+  var keep={}, best=null;
+  secs.forEach(function(sec){
+    var el=sec.querySelector('.d'), day=el?parseD(el.textContent):null;
+    if(!day) return;
+    if(day!==d.today && day!==d.yesterday) return;
+    if(!best || day>best) best=day;
+    sec.__day=day;
+  });
+  var shown=0;
+  secs.forEach(function(sec){
+    if(best && sec.__day===best){ shown++; } else if(sec.parentNode){ sec.parentNode.removeChild(sec); }
+  });
   if(!shown){
     var w=document.querySelector('.wrap'), anchor=document.querySelector('.srcs');
     var box=document.createElement('section');
     box.className='lb-empty';
-    box.innerHTML='<div class="le-ico">🏆</div><h2>لوحة النهاردة لسه فاضية</h2><p>اللوحة بتتفتح بعد ما امتحان الليلة يقفل، وبتعرض أوائل امتحان النهاردة بس. أوائل الأيام اللي فاتت بتتشال تلقائيًا.</p>';
-    if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor); else w.appendChild(box);
+    box.innerHTML='<div class="le-ico">🏆</div><h2>لوحة النهاردة لسه فاضية</h2><p>مفيش نتايج من امتحان النهاردة ولا امبارح. اللوحة بتتجدد بعد ما امتحان الليلة يقفل.</p>';
+    if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(box,anchor); else w.appendChild(box);
   }
   var note=document.querySelector('.abtal-sub');
-  if(note) note.textContent='أوائل امتحان النهاردة بس. اللوحة بتتجدد كل يوم.';
+  if(note) note.textContent='أوائل آخر امتحان. بنعرض أوائل امتحان النهاردة، ولو لسه مقفولش بنعرض أوائل امتحان امبارح.';
 })();
-</script>
-</body></html>
+</script></body></html>
