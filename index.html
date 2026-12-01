@@ -561,7 +561,7 @@ var T=new Date('2027-06-26T00:00:00+03:00'),n=new Date(),d=Math.ceil((T-n)/864e5
 var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(n),w=[].slice.call(document.querySelectorAll('.exwrap')),pick=null,todays=[];
 w.forEach(function(x){var dt=x.getAttribute('data-date');if(dt===f)todays.push(x);});
 var tw=document.getElementById('todaywrap'),t=document.getElementById('today');
-if(todays.length>1&&tw){var hh='';todays.forEach(function(x){var a=x.querySelector('.abtal-card'),nm='',nn=x.querySelector('.abtal-card-name');if(nn)nm=nn.textContent.split(/[:(]/)[0].trim();var hu=a.getAttribute('href');hh+='<a class="today" href="'+hu+'"'+(hu.charAt(0)==='#'?'':' target="_blank" rel="noopener noreferrer"')+'>امتحان النهاردة: '+nm+' ⚡</a>';});tw.innerHTML=hh;}
+if(todays.length>1&&tw){var hh='';todays.forEach(function(x){var a=x.querySelector('.abtal-card'),nm='',nn=x.querySelector('.abtal-card-name');if(nn)nm=nn.textContent.split(/[:(]/)[0].trim();var hu=a.getAttribute('href');if(hu==='exam.html')return;hh+='<a class="today" href="'+hu+'"'+(hu.charAt(0)==='#'?'':' target="_blank" rel="noopener noreferrer"')+'>امتحان النهاردة: '+nm+' ⚡</a>';});tw.innerHTML=hh;}
 else{
 if(todays.length===1)pick=todays[0];
 if(!pick){w.forEach(function(x){if(x.getAttribute('data-date')<=f)pick=x;});}
