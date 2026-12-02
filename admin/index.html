@@ -52,7 +52,7 @@ td.t{color:#b8aed9;font-size:12px;white-space:nowrap}
 .monstats b{display:block;font-size:22px;color:#3a2f5a}
 .monstats span{font-size:12px;color:#6b6480}
 .montb{width:100%;border-collapse:collapse;font-size:14px}
-.montb th,.montb td{padding:8px 6px;border-bottom:1px solid #eee9f5;text-align:right}
+.montb th,.montb td{padding:7px 4px;font-size:13px;border-bottom:1px solid #eee9f5;text-align:right}
 .montb th{background:#f6f4fb;font-size:12px;color:#5b5470}
 .montb td.t{font-variant-numeric:tabular-nums;direction:ltr;text-align:center}
 .chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}
@@ -115,7 +115,7 @@ td.t{color:#b8aed9;font-size:12px;white-space:nowrap}
     </div>
     <div class="monwrap">
       <table class="montb"><thead><tr>
-        <th>#</th><th>الاسم</th><th>الحالة</th><th>دخل</th><th>سلّم</th><th>الدرجة</th><th>الترتيب</th>
+        <th>#</th><th>الاسم</th><th>دخل</th><th>سلّم</th><th>الدرجة</th>
       </tr></thead><tbody id="monRows"></tbody></table>
     </div>
     <div class="updated" id="monUpd"></div>
@@ -274,21 +274,20 @@ function renderMon(){
   all.forEach(function(x,i){
     var tr=document.createElement('tr');
     var c1=document.createElement('td'); c1.className='t'; c1.textContent=i+1;
-    var c2=document.createElement('td'); c2.textContent=x.name||'';
+    var c2=document.createElement('td');
+    var nm=document.createElement('div'); nm.textContent=x.name||''; nm.style.fontWeight='600'; c2.appendChild(nm);
     var test=(x.is_test===true)||TESTNAMES.indexOf(x.name)>=0;
-    if(test){ var b=document.createElement('span'); b.className='chip test'; b.textContent='تجربة'; b.style.marginRight='6px'; c2.appendChild(b); }
-    var c3=document.createElement('td');
     var st=document.createElement('span'); st.className='chip '+(x.submitted_at?'done':'open');
-    st.textContent=x.submitted_at?'سلّم':'لسه جوه'; c3.appendChild(st);
-    var c4=document.createElement('td'); c4.className='t'; c4.textContent=cairoTime(x.started_at);
-    var c5=document.createElement('td'); c5.className='t'; c5.textContent=x.submitted_at?cairoTime(x.submitted_at):'—';
-    var c6=document.createElement('td'); c6.className='t';
-    c6.textContent=x.submitted_at?((x.score==null?'—':x.score)+' / '+(x.total==null?45:x.total)):'—';
-    var c7=document.createElement('td');
+    st.textContent=x.submitted_at?'سلّم':'لسه جوه'; st.style.marginTop='3px';
+    if(test){ var b=document.createElement('span'); b.className='chip test'; b.textContent='تجربة'; b.style.marginTop='3px'; b.style.marginRight='4px'; c2.appendChild(b); }
+    c2.appendChild(st);
+    var c3=document.createElement('td'); c3.className='t'; c3.textContent=cairoTime(x.started_at);
+    var c4=document.createElement('td'); c4.className='t'; c4.textContent=x.submitted_at?cairoTime(x.submitted_at):'—';
+    var c5=document.createElement('td'); c5.className='t';
+    var sc=document.createElement('div'); sc.textContent=x.submitted_at?((x.score==null?'—':x.score)+' / '+(x.total==null?45:x.total)):'—'; c5.appendChild(sc);
     if(x.submitted_at){ var rk=document.createElement('span'); var ok=isRanked(x);
-      rk.className='chip '+(ok?'rank':'nrank'); rk.textContent=ok?'مصنّف':'مش مصنّف'; c7.appendChild(rk);
-    } else { c7.textContent='—'; }
-    [c1,c2,c3,c4,c5,c6,c7].forEach(function(c){tr.appendChild(c);});
+      rk.className='chip '+(ok?'rank':'nrank'); rk.textContent=ok?'مصنّف':'مش مصنّف'; rk.style.marginTop='3px'; c5.appendChild(rk); }
+    [c1,c2,c3,c4,c5].forEach(function(c){tr.appendChild(c);});
     tb.appendChild(tr);
   });
 }
