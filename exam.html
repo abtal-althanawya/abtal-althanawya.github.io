@@ -160,6 +160,8 @@ function show(id,on){el(id).classList.toggle('hide',!on);}
 function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}
 function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function token(){return mem||read(TK);}
+function wantedExam(){var m=location.search.match(/[?&]e=([^&#]+)/);return m?decodeURIComponent(m[1]):null;}
+function afterList(){var w=wantedExam();if(w)startExam(w);}
 
 async function rpc(fn,body){
   var r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',
@@ -195,7 +197,7 @@ el('loginBtn').onclick=async function(){
   if(!r.data||!r.data.ok){el('loginErr').textContent=msg(r.data&&r.data.err);return;}
   mem=r.data.token;store(TK,r.data.token);
   el('heroSub').textContent='أهلًا '+r.data.name;
-  loadList();
+  loadList().then(afterList);
 };
 el('logout').onclick=function(){mem=null;store(TK,null);show('listWrap',false);show('loginCard',true);el('heroSub').textContent='ادخل برقم موبايلك والرقم السري، وامتحن من هنا.';};
 
@@ -232,7 +234,12 @@ var S={q:[],i:0,ans:{},attempt:null,exam:null,timer:null,left:0,deadline:0,noLim
 async function startExam(id){
   var r=await call('exam_start',{p_token:token(),p_exam_id:id});
   if(!r.ok||!r.data||!r.data.ok){
-    alert(msg(r.ok?(r.data&&r.data.err):r.err));
+    var e1=r.ok?(r.data&&r.data.err):r.err;
+    if(e1==='done'){
+      var m=await call('exam_my_attempt',{p_token:token(),p_exam_id:id});
+      if(m.ok&&m.data&&m.data.ok&&m.data.attempt_id){showResult(m.data.attempt_id);return;}
+    }
+    alert(msg(e1));
     if(r.err==='unauthorized'){show('loginCard',true);show('listWrap',false);}
     return;
   }
@@ -338,7 +345,7 @@ el('backList').onclick=function(){loadList();};
 (async function(){
   if(!token()){return;}
   var r=await call('exam_list',{p_token:token()});
-  if(r.ok){loadList();}
+  if(r.ok){loadList().then(afterList);}
   else{show('loginCard',true);}
 })();
 })();
