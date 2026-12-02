@@ -41,6 +41,27 @@ td.t{color:#b8aed9;font-size:12px;white-space:nowrap}
 .pinrow button{background:rgba(255,255,255,.1);border:1px solid rgba(167,139,250,.35);color:#e9e2ff;border-radius:10px;padding:7px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .pinrow button:hover{background:rgba(124,58,237,.45)}
 
+
+.mon{margin-top:26px;border-top:1px solid #e6e2f0;padding-top:18px}
+.mon h2{font-size:19px;margin:0 0 6px}
+.mon .hint{font-size:13px;color:#6b6480;margin-bottom:12px;line-height:1.7}
+.monbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.monbar select{flex:1;min-width:180px;padding:10px;border:1px solid #d8d3e6;border-radius:10px;font:inherit;background:#fff}
+.monstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.monstats .stat{background:#f6f4fb;border-radius:12px;padding:10px;text-align:center}
+.monstats b{display:block;font-size:22px;color:#3a2f5a}
+.monstats span{font-size:12px;color:#6b6480}
+.montb{width:100%;border-collapse:collapse;font-size:14px}
+.montb th,.montb td{padding:8px 6px;border-bottom:1px solid #eee9f5;text-align:right}
+.montb th{background:#f6f4fb;font-size:12px;color:#5b5470}
+.montb td.t{font-variant-numeric:tabular-nums;direction:ltr;text-align:center}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}
+.chip.open{background:#fff3d6;color:#8a6100}
+.chip.done{background:#e4f6e8;color:#1f6b35}
+.chip.rank{background:#e8f0ff;color:#24467e}
+.chip.nrank{background:#f1eef7;color:#6b6480}
+.chip.test{background:#fde8e8;color:#9b2c2c}
+.monwrap{max-height:60vh;overflow:auto;border:1px solid #eee9f5;border-radius:12px}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 
 <div class="card" id="vLogin">
@@ -78,6 +99,26 @@ td.t{color:#b8aed9;font-size:12px;white-space:nowrap}
     <div class="stat"><b id="sAll">…</b><span>إجمالي المسجلين</span></div>
     <div class="stat"><b id="sToday">…</b><span>سجلوا النهاردة</span></div>
     <div class="stat"><b id="s24">…</b><span>آخر ٢٤ ساعة</span></div>
+  </div>
+
+  <div class="mon">
+    <h2>مراقبة الامتحانات — مباشر</h2>
+    <div class="hint">كل اللي دخل الامتحان وحالته دلوقتي. «مصنّف» يعني سلّم قبل وقت القطع، وبعدها بيتحسب بره الترتيب.</div>
+    <div class="monbar">
+      <select id="monExam"></select>
+      <button id="bMonRef">تحديث 🔄</button>
+    </div>
+    <div class="monstats">
+      <div class="stat"><b id="mIn">…</b><span>دخلوا</span></div>
+      <div class="stat"><b id="mSub">…</b><span>سلّموا</span></div>
+      <div class="stat"><b id="mOpen">…</b><span>لسه جوه</span></div>
+    </div>
+    <div class="monwrap">
+      <table class="montb"><thead><tr>
+        <th>#</th><th>الاسم</th><th>الحالة</th><th>دخل</th><th>سلّم</th><th>الدرجة</th><th>الترتيب</th>
+      </tr></thead><tbody id="monRows"></tbody></table>
+    </div>
+    <div class="updated" id="monUpd"></div>
   </div>
   <table><thead><tr><th>#</th><th>الاسم</th><th>الموبايل</th><th>وقت التسجيل</th></tr></thead><tbody id="rows"></tbody></table>
   <div class="updated" id="upd"></div>
@@ -192,4 +233,72 @@ sb.auth.onAuthStateChange(function(ev,session){
   else if(!session&&!recoveryMode){show('vLogin')}
 });
 sb.auth.getSession().then(function(r){if(r.data&&r.data.session&&!recoveryMode){show('vDash');loadData();timer=setInterval(loadData,60000)}});
+
+var MONROWS=[],montimer=null;
+var TESTNAMES=['هادي ضياء'];
+function cairoTime(iso){ if(!iso) return '—';
+  return new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(iso));
+}
+function cutoffFor(row){
+  if(row.rank_cutoff_at) return new Date(row.rank_cutoff_at);
+  if(!row.opens_at) return null;
+  return new Date(row.opens_at.slice(0,10)+'T23:30:00+02:00');
+}
+function isRanked(row){
+  if(!row.submitted_at) return false;
+  var c=cutoffFor(row); if(!c) return true;
+  return new Date(row.submitted_at)<=c;
+}
+async function loadMon(){
+  var r=await sb.rpc('exam_admin_monitor');
+  if(r.error){ $('monUpd').textContent='مشكلة في تحميل المراقبة: '+r.error.message; return; }
+  var d=r.data||{}; MONROWS=(d.rows||[]);
+  var sel=$('monExam'), cur=sel.value;
+  var exams={}; MONROWS.forEach(function(x){ exams[x.exam_id]=x.exam_title||x.exam_id; });
+  var opts=['<option value="__all">كل الامتحانات</option>'];
+  Object.keys(exams).forEach(function(k){ opts.push('<option value="'+k+'">'+exams[k]+'</option>'); });
+  sel.innerHTML=opts.join('');
+  sel.value = (cur && (cur==='__all'||exams[cur])) ? cur : '__all';
+  renderMon();
+  $('monUpd').textContent='اتحدثت '+cairoTime(new Date().toISOString())+' — بتتحدث لوحدها كل ٣٠ ثانية';
+}
+function renderMon(){
+  var ex=$('monExam').value;
+  var rows=MONROWS.filter(function(x){ return ex==='__all' || x.exam_id===ex; });
+  var sub=rows.filter(function(x){return !!x.submitted_at;});
+  var opn=rows.filter(function(x){return !x.submitted_at;});
+  $('mIn').textContent=rows.length; $('mSub').textContent=sub.length; $('mOpen').textContent=opn.length;
+  opn.sort(function(a,b){return new Date(a.started_at)-new Date(b.started_at);});
+  sub.sort(function(a,b){ return (b.score-a.score) || (new Date(a.submitted_at)-new Date(b.submitted_at)); });
+  var all=opn.concat(sub), tb=$('monRows'); tb.innerHTML='';
+  all.forEach(function(x,i){
+    var tr=document.createElement('tr');
+    var c1=document.createElement('td'); c1.className='t'; c1.textContent=i+1;
+    var c2=document.createElement('td'); c2.textContent=x.name||'';
+    var test=(x.is_test===true)||TESTNAMES.indexOf(x.name)>=0;
+    if(test){ var b=document.createElement('span'); b.className='chip test'; b.textContent='تجربة'; b.style.marginRight='6px'; c2.appendChild(b); }
+    var c3=document.createElement('td');
+    var st=document.createElement('span'); st.className='chip '+(x.submitted_at?'done':'open');
+    st.textContent=x.submitted_at?'سلّم':'لسه جوه'; c3.appendChild(st);
+    var c4=document.createElement('td'); c4.className='t'; c4.textContent=cairoTime(x.started_at);
+    var c5=document.createElement('td'); c5.className='t'; c5.textContent=x.submitted_at?cairoTime(x.submitted_at):'—';
+    var c6=document.createElement('td'); c6.className='t';
+    c6.textContent=x.submitted_at?((x.score==null?'—':x.score)+' / '+(x.total==null?45:x.total)):'—';
+    var c7=document.createElement('td');
+    if(x.submitted_at){ var rk=document.createElement('span'); var ok=isRanked(x);
+      rk.className='chip '+(ok?'rank':'nrank'); rk.textContent=ok?'مصنّف':'مش مصنّف'; c7.appendChild(rk);
+    } else { c7.textContent='—'; }
+    [c1,c2,c3,c4,c5,c6,c7].forEach(function(c){tr.appendChild(c);});
+    tb.appendChild(tr);
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.getElementById('bMonRef'); if(b) b.addEventListener('click',loadMon);
+  var s=document.getElementById('monExam'); if(s) s.addEventListener('change',renderMon);
+  if(montimer) clearInterval(montimer);
+  montimer=setInterval(function(){
+    var d=document.getElementById('vDash');
+    if(d && !d.classList.contains('hidden')) loadMon();
+  },30000);
+});
 </script></body></html>
