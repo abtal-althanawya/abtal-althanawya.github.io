@@ -62,7 +62,9 @@ async function todayExams(dateStr) {
     const c = chunks[i];
     const d = (c.match(/data-date="([^"]+)"/) || [])[1];
     const n = (c.match(/abtal-card-name">([^<]+)</) || [])[1];
-    if (d === dateStr && n) {
+    // كارت الموقع نفسه («امتحانات الموقع: امتحن من هنا») مش امتحان — بيتشال
+    const isSiteCta = /href="exam\.html"/.test(c) || /امتحن من هنا/.test(n || '');
+    if (d === dateStr && n && !isSiteCta) {
       const name = n.trim();
       if (name && !names.includes(name)) names.push(name);
     }
