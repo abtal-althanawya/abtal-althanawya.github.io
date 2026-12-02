@@ -277,7 +277,10 @@ function renderMon(){
     var c1=document.createElement('td'); c1.className='t'; c1.textContent=i+1;
     var c2=document.createElement('td');
     var nm=document.createElement('div'); nm.textContent=x.name||''; nm.style.fontWeight='600'; c2.appendChild(nm);
-    if(ex==='__all'){ var el=document.createElement('div'); el.className='exlab'; el.textContent=x.exam_title||x.exam_id; c2.appendChild(el); }
+    if(ex==='__all'){ var el=document.createElement('div'); el.className='exlab';
+      var tt=x.exam_title||x.exam_id, sh=tt.split(':')[0].split('|')[0].trim();
+      if(tt.indexOf('تدريب')>=0) sh += ' · تدريب';
+      el.textContent=sh; c2.appendChild(el); }
     var test=(x.is_test===true)||TESTNAMES.indexOf(x.name)>=0;
     var st=document.createElement('span'); st.className='chip '+(x.submitted_at?'done':'open');
     st.textContent=x.submitted_at?'سلّم':'لسه جوه'; st.style.marginTop='3px';
