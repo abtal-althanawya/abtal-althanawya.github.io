@@ -216,8 +216,7 @@ async function loadList(){
     var d=document.createElement('div');d.className='card';
     d.innerHTML='<div class="row" style="justify-content:space-between"><p class="exam-t">'+esc(e.title)+'</p>'+
       '<span class="badge '+bcls+'">'+btxt+'</span></div>'+
-      '<p class="meta">'+ar(e.duration_minutes)+' دقيقة'+
-      (e.attempted?' · درجتك: '+ar(e.score)+' من '+ar(e.total):'')+'</p>';
+      (e.attempted?'<p class="meta">درجتك: '+ar(e.score)+' من '+ar(e.total)+'</p>':'');
     var b=document.createElement('button');b.className='btn';
     if(e.attempted&&e.attempt_id){b.textContent='راجع إجاباتك';b.onclick=function(){showResult(e.attempt_id);};}
     else if(e.attempted){b.textContent='خدت الامتحان';b.disabled=true;}
