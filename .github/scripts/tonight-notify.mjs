@@ -30,6 +30,23 @@ function cairoNow(now = new Date()) {
   return { date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour) };
 }
 
+function cairoMinutesNow(now = new Date()) {
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  });
+  const p = Object.fromEntries(fmt.formatToParts(now).map((x) => [x.type, x.value]));
+  return Number(p.hour) * 60 + Number(p.minute);
+}
+
+// كلام صادق عن الوقت الباقي، مهما اتأخر تشغيل الـ cron
+function leftText(mins) {
+  if (mins >= 90) return 'باقي ساعتين تقريبًا';
+  if (mins >= 50) return 'باقي ساعة تقريبًا';
+  if (mins >= 25) return 'فاضل نص ساعة تقريبًا';
+  if (mins > 0) return 'فاضل شوية';
+  return 'على وشك يبدأ';
+}
+
 function dayOfYear(dateStr) {
   const d = new Date(`${dateStr}T00:00:00Z`);
   return Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 0)) / 86400000);
@@ -68,7 +85,7 @@ function custom(dateStr, mode) {
   return null;
 }
 
-function buildMessage(mode, exams, dateStr) {
+function buildMessage(mode, exams, dateStr, minsLeft) {
   const c = custom(dateStr, mode);
   const list = exams.map((e) => `«${e}»`).join(' و');
 
@@ -81,7 +98,7 @@ function buildMessage(mode, exams, dateStr) {
     const head = exams.length > 1 ? 'امتحانات النهاردة' : 'امتحان النهاردة';
     return {
       title: `${head} 📚`,
-      body: `${head} 📚\n${list}\nالامتحان بيبدأ ١٠ بالليل، يعني باقي ساعتين تقريبًا. خد لفة سريعة على المنهج ويلا.`,
+      body: `${head} 📚\n${list}\nالامتحان بيبدأ ١٠ بالليل، ${leftText(minsLeft)}. خد لفة سريعة على المنهج ويلا.`,
     };
   }
 
@@ -102,6 +119,20 @@ function defaultTitle(mode) {
   return 'الامتحان بدأ 🔥';
 }
 
+async function alreadySent(mode, dateStr) {
+  try {
+    const res = await fetch(`https://api.onesignal.com/notifications?app_id=${APP_ID}&limit=30`, {
+      headers: { Authorization: `Key ${API_KEY}` },
+    });
+    if (!res.ok) return false;
+    const j = await res.json();
+    return (j.notifications || []).some((n) => n && n.data && n.data.abtal === mode && n.data.day === dateStr);
+  } catch (e) {
+    console.log(`dedupe check failed: ${e.message}`);
+    return false;
+  }
+}
+
 async function send(mode, title, body) {
   const payload = {
     app_id: APP_ID,
@@ -109,6 +140,7 @@ async function send(mode, title, body) {
     included_segments: ['Total Subscriptions'],
     headings: { en: title, ar: title },
     contents: { en: body, ar: body },
+    data: { abtal: mode, day: new Date().toISOString().slice(0, 10) },
     url: SITE,
     chrome_web_icon: `${SITE}icon-192.png`,
     firefox_icon: `${SITE}icon-192.png`,
@@ -132,9 +164,11 @@ console.log(`cairo date=${date} hour=${hour} force=${FORCE || '-'}`);
 
 if (!APP_ID || !API_KEY) throw new Error('missing ONESIGNAL_APP_ID / ONESIGNAL_API_KEY');
 
+// شبابيك مش ساعة واحدة: تشغيل الـ cron بيتأخر أحيانًا نص ساعة أو أكتر،
+// والرسالة لازم تطلع في وقتها المفهوم مش تتبعت متأخر أو تتفوّت.
 let mode = null;
-if (hour === REMINDER_HOUR) mode = 'reminder';
-else if (hour === START_HOUR) mode = 'start';
+if (hour === 20 || hour === 21) mode = 'reminder';
+else if (hour === 22 || hour === 23) mode = 'start';
 
 if (FORCE === 'start' || FORCE === 'reminder' || FORCE === 'test') mode = FORCE;
 else if (FORCE === 'yes' && !mode) mode = 'test';
@@ -152,6 +186,12 @@ if (!exams.length && !custom(date, mode) && mode !== 'test') {
   process.exit(0);
 }
 
-const msg = buildMessage(mode, exams, date);
+if (process.env.DRY_RUN !== '1' && await alreadySent(mode, date)) {
+  console.log(`already sent ${mode} for ${date} — skipping`);
+  process.exit(0);
+}
+
+const minsLeft = START_HOUR * 60 - cairoMinutesNow();
+const msg = buildMessage(mode, exams, date, minsLeft);
 console.log(`sending [${mode}]: ${msg.title} / ${msg.body}`);
 await send(mode, msg.title, msg.body);
