@@ -436,6 +436,7 @@ async function start(){
   el('heroSub').textContent='أهلًا '+ST.name;
   await loadBoard();
   loadNotebook(false);
+  if(location.hash==='#nb'){ var nb=document.querySelector('.tab[data-t="nb"]'); if(nb) nb.click(); }
 }
 (async function(){ if(token()) start(); })();
 })();
