@@ -1596,6 +1596,9 @@ document.addEventListener('DOMContentLoaded',function(){
   var lb=$('acLB'),rb=$('acRB'),qb=$('acQB');
   if(lb)lb.addEventListener('click',function(){mint($('acLK'),$('acLP'))});
   if(rb)rb.addEventListener('click',function(){mint($('acRK'),$('acRP'))});
+  var glb=$('gLB'),grb=$('gRB');
+  if(glb)glb.addEventListener('click',function(){mint($('gLK'),$('gLP'))});
+  if(grb)grb.addEventListener('click',function(){mint($('gRK'),$('gRP'))});
   if(qb)qb.addEventListener('click',function(){
     var s=sess();if(!s)return;
     var pin=digits($('acQP').value);
