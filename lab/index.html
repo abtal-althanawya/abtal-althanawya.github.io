@@ -307,9 +307,9 @@ el('changeGov').onclick=function(){ show('pickCard',true); el('govSel').value=ST
 
 /* ---------- notebook ---------- */
 async function loadNotebook(force){
-  var lst=await call('exam_list',{p_token:token()});
+  var lst=await call('exam_my_attempts',{p_token:token()});
   if(!lst.ok){if(lst.err==='unauthorized')logout();return}
-  var exams=(lst.data||[]).filter(function(e){return e.attempted&&e.attempt_id});
+  var exams=(lst.data||[]).filter(function(e){return e.attempt_id});
   ST.items=[];
   el('nbSum').textContent='بجمع أخطاءك…';
   for(var i=0;i<exams.length;i++){
