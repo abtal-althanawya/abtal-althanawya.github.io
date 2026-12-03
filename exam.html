@@ -79,9 +79,20 @@ summary{cursor:pointer;font-weight:800;font-size:15px}
 .hdr h2{font-size:15px;margin:0;color:var(--ink2);font-weight:700}
 .link{background:none;border:0;color:var(--pur2);font-family:inherit;font-size:13px;cursor:pointer;padding:4px}
 .foot{text-align:center;color:var(--ink2);font-size:12px;margin-top:18px}
+/* ---- gov prompt, lab links, fx ---- */
+.govSel{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);
+font-family:inherit;font-size:16px;padding:0 14px;outline:none;margin-top:4px}
+.govRow{display:flex;gap:8px;margin-top:10px}
+.govRow .btn{margin-top:0}
+.labRow{display:flex;gap:8px;margin:10px 0 4px}
+.labRow a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:13px;
+border:1px solid var(--line);background:var(--card2);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
+.muteBtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:17px;cursor:pointer}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
 <div class="wrap">
   <div class="hero">
     <span class="k">أبطال الثانوية العامة 2027</span>
@@ -99,9 +110,21 @@ summary{cursor:pointer;font-weight:800;font-size:15px}
     <div class="err" id="loginErr"></div>
   </div>
 
+  <!-- governorate -->
+  <div class="card hide" id="govCard">
+    <p class="lbl">🏅 اختار محافظتك — تتحسب في دوري المحافظات</p>
+    <select class="govSel" id="govSel"></select>
+    <div class="govRow">
+      <button class="btn" id="govSave" style="flex:1">ثبّت محافظتي</button>
+      <button class="btn ghost" id="govSkip" style="flex:1">بعدين</button>
+    </div>
+    <div class="err" id="govErr"></div>
+    <p class="lbl" style="margin:8px 0 0;font-size:12px">درجاتك القديمة هتتحسب لمحافظتك أول ما تختارها. تقدر تغيرها بعدين من صفحة الدوري.</p>
+  </div>
+
   <!-- list -->
   <div id="listWrap" class="hide">
-    <div class="hdr"><h2>امتحاناتك</h2><button class="link" id="logout">خروج</button></div>
+    <div class="hdr"><h2>امتحاناتك</h2><button class="muteBtn" id="mute" title="الصوت">🔊</button><button class="link" id="logout">خروج</button></div><div class="labRow"><a href="lab/">🏅 دوري المحافظات</a><a href="lab/#nb">📕 دفتر أخطائي</a></div>
     <div id="list"></div>
   </div>
 
@@ -185,6 +208,74 @@ var MSG={unauthorized:'الجلسة انتهت، ادخل تاني.',server:'ح�
   pending:'لسه ما سلمتش الامتحان.',unknown:'حصلت مشكلة، جرب تاني.'};
 function msg(e){return MSG[e]||MSG.unknown;}
 
+/* ---------- fx: sound + confetti ---------- */
+var MUTE=(read('abtal-mute')==='1'), AC=null, UNLOCKED=false;
+function actx(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}} return AC; }
+function unlockAudio(){ if(UNLOCKED)return; UNLOCKED=true; var a=actx(); if(a&&a.state==='suspended'){try{a.resume();}catch(e){}} }
+document.addEventListener('pointerdown',unlockAudio,{once:true});
+document.addEventListener('keydown',unlockAudio,{once:true});
+function beep(freq,start,dur,type,gain){
+  if(MUTE)return; var a=actx(); if(!a)return;
+  var o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine'; o.frequency.value=freq;
+  var t0=a.currentTime+(start||0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(gain||0.08,t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+dur+0.03);
+}
+function sGood(){beep(660,0,.14,'sine',.09);beep(990,.10,.18,'sine',.09);}
+function sBad(){beep(180,0,.22,'sawtooth',.06);}
+function sFinish(){beep(523,0,.14);beep(659,.12,.14);beep(784,.24,.20);beep(1047,.38,.28);}
+function setMuteBtn(){var b=el('mute');if(b)b.textContent=MUTE?'🔇':'🔊';}
+var _cvs=el('fx'), _cx=_cvs?_cvs.getContext('2d'):null, _parts=[], _raf=null;
+function fitFx(){ if(!_cvs)return; _cvs.width=innerWidth*devicePixelRatio; _cvs.height=innerHeight*devicePixelRatio; _cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+addEventListener('resize',fitFx); fitFx();
+var _COL=['#f59e0b','#8b5cf6','#34d399','#f472b6','#60a5fa'];
+function confetti(n){
+  if(!_cvs||MUTE)return;
+  for(var i=0;i<(n||60);i++){
+    _parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*0.3,vx:(Math.random()-.5)*7,vy:-Math.random()*9-3,
+      s:4+Math.random()*5,c:_COL[Math.floor(Math.random()*_COL.length)],r:Math.random()*6,vr:(Math.random()-.5)*.35,life:0});
+  }
+  if(!_raf)_raf=requestAnimationFrame(_step);
+}
+function _step(){
+  _cx.clearRect(0,0,innerWidth,innerHeight);
+  for(var i=_parts.length-1;i>=0;i--){
+    var p=_parts[i]; p.vy+=0.32; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++;
+    _cx.save(); _cx.translate(p.x,p.y); _cx.rotate(p.r); _cx.fillStyle=p.c; _cx.globalAlpha=Math.max(0,1-p.life/95);
+    _cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.5); _cx.restore();
+    if(p.y>innerHeight+40||p.life>110)_parts.splice(i,1);
+  }
+  if(_parts.length)_raf=requestAnimationFrame(_step); else {_raf=null;_cx.clearRect(0,0,innerWidth,innerHeight);}
+}
+var _mb=el('mute');
+if(_mb){ _mb.onclick=function(){ MUTE=!MUTE; store('abtal-mute',MUTE?'1':'0'); setMuteBtn(); if(!MUTE){unlockAudio();sGood();} }; }
+setMuteBtn();
+
+/* ---------- governorate prompt ---------- */
+var GOVS=['القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','المنوفية','القليوبية','الغربية','كفر الشيخ','البحيرة','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','البحر الأحمر','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','الوادي الجديد','مطروح'];
+(function(){var s=el('govSel'); if(s)s.innerHTML='<option value="">— اختار محافظة —</option>'+GOVS.map(function(g){return '<option>'+g+'</option>';}).join('');})();
+async function maybeGov(){
+  try{
+    var r=await call('exam_gov_board',{p_token:token()});
+    if(r.ok&&r.data&&r.data.ok&&!r.data.gov){ show('govCard',true); }
+  }catch(e){}
+}
+var _gs=el('govSave'), _gk=el('govSkip');
+if(_gs)_gs.onclick=async function(){
+  unlockAudio();
+  var g=el('govSel').value; el('govErr').textContent='';
+  if(!g){el('govErr').textContent='اختار محافظة الأول.';return;}
+  _gs.disabled=true;
+  var r=await call('exam_set_gov',{p_token:token(),p_gov:g});
+  _gs.disabled=false;
+  if(!r.ok||!r.data||!r.data.ok){el('govErr').textContent=msg(r.ok?(r.data&&r.data.err):r.err);return;}
+  show('govCard',false); sFinish(); confetti(50);
+};
+if(_gk)_gk.onclick=function(){ show('govCard',false); };
+
 /* ---------- login ---------- */
 el('loginBtn').onclick=async function(){
   var p=el('phone').value.trim(), n=el('pin').value.trim();
@@ -197,6 +288,7 @@ el('loginBtn').onclick=async function(){
   if(!r.data||!r.data.ok){el('loginErr').textContent=msg(r.data&&r.data.err);return;}
   mem=r.data.token;store(TK,r.data.token);
   el('heroSub').textContent='أهلًا '+r.data.name;
+  maybeGov();
   loadList().then(afterList);
 };
 el('logout').onclick=function(){mem=null;store(TK,null);show('listWrap',false);show('loginCard',true);el('heroSub').textContent='ادخل برقم موبايلك والرقم السري، وامتحن من هنا.';};
@@ -295,6 +387,7 @@ async function doSubmit(auto){
     el('runErr').textContent=msg(e);return;
   }
   store('abtal-exam-draft:'+S.attempt,null);
+  sFinish();
   showResult(S.attempt);
 }
 async function showResult(attemptId){
@@ -303,6 +396,7 @@ async function showResult(attemptId){
   var d=r.data;
   show('listWrap',false);show('runWrap',false);show('resWrap',true);
   var pct=d.total?Math.round(100*d.score/d.total):0;
+  if(pct>=80)confetti(90); else if(pct>=50)sGood();
   el('scoreBig').textContent=ar(d.score)+' من '+ar(d.total);
   el('scoreOf').textContent='النسبة '+ar(pct)+'٪'+(d.late?' · سلمت بعد الوقت':'');
   var v=el('verdict');v.className='verdict '+(pct>=80?'v-a':(pct>=50?'v-b':'v-c'));
@@ -344,7 +438,7 @@ el('backList').onclick=function(){loadList();};
 (async function(){
   if(!token()){return;}
   var r=await call('exam_list',{p_token:token()});
-  if(r.ok){loadList().then(afterList);}
+  if(r.ok){maybeGov();loadList().then(afterList);}
   else{show('loginCard',true);}
 })();
 })();
