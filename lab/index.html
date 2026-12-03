@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دوري المحافظات ودفتر أخطائي | أبطال الثانوية العامة 2027</title>
+<style>
+:root{--page:#14111f;--card:#1c1830;--card2:#241f3d;--line:rgba(255,255,255,.10);--ink:#f4f1ff;--ink2:#a8a3bd;
+--pur:#8b5cf6;--pur2:#a78bfa;--amb:#f59e0b;--ok:#34d399;--bad:#f87171;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 60px}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px 16px;text-align:center;
+background:radial-gradient(circle at 15% 0,#8b5cf6 0,transparent 46%),radial-gradient(circle at 90% 100%,#f59e0b 0,transparent 42%),linear-gradient(135deg,#1e1b4b,#4c1d95 62%,#be185d)}
+.hero .k{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px;font-size:12.5px;margin-bottom:8px}
+.hero h1{margin:0;font-size:20px;font-weight:800;line-height:1.4;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero p{margin:6px 0 0;font-size:13px;color:#ede9fe}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:14px}
+.lbl{font-size:13px;color:var(--ink2);margin:0 0 6px}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);
+font-family:inherit;font-size:16px;padding:0 14px;outline:none}
+input:focus,select:focus{border-color:var(--pur)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:14px;
+background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-family:inherit;font-size:16px;font-weight:800;
+cursor:pointer;margin-top:12px;padding:0 16px;transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:700}
+.btn.sm{min-height:44px;font-size:14.5px;border-radius:12px;margin-top:8px}
+.err{color:#fca5a5;font-size:14px;margin-top:10px;min-height:18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:18px;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-top:14px}
+.tab{flex:1;min-height:46px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);
+font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:transparent}
+.rank{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card2);margin-bottom:8px}
+.rank.me{border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.16)}
+.rank .n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:rgba(255,255,255,.08)}
+.rank .g{flex:1;font-weight:800;font-size:15.5px}
+.rank .g small{display:block;font-weight:600;font-size:12px;color:var(--ink2)}
+.rank .p{font-weight:900;font-size:16px;color:#c4b5fd;font-variant-numeric:tabular-nums}
+.rank .p small{display:block;font-size:11px;font-weight:600;color:var(--ink2);text-align:left}
+.streak{display:flex;align-items:center;gap:10px;justify-content:center;background:rgba(245,158,11,.13);
+border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:10px;margin-top:12px;font-weight:800;color:#fcd34d}
+.streak b{font-size:22px;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.b-ok{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
+.b-soon{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.q{font-size:16px;font-weight:800;line-height:1.7;margin:2px 0 10px}
+.ans{border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:14.5px;border:1px solid var(--line);background:var(--card2)}
+.ans .t{display:block;font-size:11.5px;color:var(--ink2);font-weight:700;margin-bottom:2px}
+.ans.good{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.10)}
+.ans.you{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.10)}
+.why{border-radius:12px;padding:9px 12px;font-size:14px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);margin-top:6px}
+.src{font-size:12px;color:var(--ink2);margin-top:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;background:var(--card2);border:1px solid var(--line);
+border-radius:14px;padding:12px;margin-bottom:9px;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.6;cursor:pointer}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:rgba(255,255,255,.09);color:var(--ink2)}
+.opt.sel{border-color:var(--pur);background:rgba(139,92,246,.18)}
+.opt.sel .k{background:var(--pur);color:#fff}
+.opt.right{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.12)}
+.opt.right .k{background:var(--ok);color:#06281c}
+.opt.wrong{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.12)}
+.opt.wrong .k{background:var(--bad);color:#2b0a0a}
+.empty{text-align:center;color:var(--ink2);font-size:14px;padding:16px 6px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;right:50%;transform:translateX(50%);top:12px;z-index:70;background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+color:#fff;font-weight:800;font-size:14.5px;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);
+opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(50%) translateY(6px)}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.rankup{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(139,92,246,.18));border:1px solid rgba(245,158,11,.5);
+border-radius:14px;padding:12px;text-align:center;font-weight:800;color:#fcd34d;margin-bottom:10px;display:none}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+
+  <div class="topbar">
+    <button class="iconbtn" id="mute" title="الصوت">🔊</button>
+    <span class="badge b-soon">نسخة تجريبية — مش منشورة</span>
+    <button class="iconbtn" id="out" title="خروج" style="display:none">↩</button>
+  </div>
+
+  <div class="hero">
+    <span class="k">أبطال الثانوية العامة 2027</span>
+    <h1>دوري المحافظات ودفتر أخطائي</h1>
+    <p id="heroSub">ادخل برقم موبايلك والرقم السري.</p>
+  </div>
+
+  <div class="card" id="loginCard">
+    <p class="lbl">رقم الموبايل</p>
+    <input id="phone" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
+    <p class="lbl" style="margin-top:10px">الرقم السري</p>
+    <input id="pin" inputmode="numeric" maxlength="4" placeholder="4 أرقام" type="password">
+    <button class="btn" id="loginBtn">ادخل</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="tabs">
+      <button class="tab on" data-t="gov">🏅 دوري المحافظات</button>
+      <button class="tab" data-t="nb">📕 دفتر أخطائي</button>
+    </div>
+
+    <div id="vGov">
+      <div class="card" id="pickCard" style="display:none">
+        <p class="lbl">اختار محافظتك (تقدر تغيرها بعدين)</p>
+        <select id="govSel"></select>
+        <button class="btn" id="saveGov">ثبّت محافظتي</button>
+        <div class="err" id="govErr"></div>
+        <p class="src">درجاتك القديمة هتتحسب لمحافظتك أول ما تختارها. من غير اختيار، تقدر تلعب عادي بس مش هتظهر في الجدول.</p>
+      </div>
+
+      <div id="boardWrap" style="display:none">
+        <div class="card">
+          <div class="streak" id="streakBox">🔥 <b>0</b> يوم متتالي</div>
+          <div class="rankup" id="rankUp"></div>
+          <p class="lbl" style="margin:14px 0 8px">ترتيب المحافظات — متوسط درجة الطالب</p>
+          <div id="board"></div>
+          <p class="src" id="boardNote"></p>
+        </div>
+        <button class="btn ghost sm" id="changeGov">تغيير محافظتي</button>
+      </div>
+    </div>
+
+    <div id="vNb" style="display:none">
+      <div class="card">
+        <p class="lbl" id="nbSum">…</p>
+        <button class="btn" id="reviewBtn">🎯 مراجعة ٥ أسئلة من أخطائك</button>
+        <p class="src">أسئلة من امتحاناتك اللي فاتت، بنفس ترتيبها وبتعليلها.</p>
+      </div>
+      <div id="nbList"></div>
+    </div>
+
+    <div id="vQuiz" style="display:none">
+      <div class="card">
+        <div class="topbar"><span class="lbl" id="qzProg" style="margin:0">١ من ٥</span><span class="badge b-ok" id="qzScore">٠ صح</span></div>
+        <p class="q" id="qzStem"></p>
+        <div id="qzOpts"></div>
+        <div class="why" id="qzWhy" style="display:none"></div>
+        <button class="btn" id="qzNext" style="display:none">التالي</button>
+        <button class="btn ghost sm" id="qzQuit">خروج من المراجعة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var SB='https://zcamgbtmwwwcumidavut.supabase.co';
+var K='sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
+var TK='abtal-exam-token';
+var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(id,on){el(id).style.display=on?'':'none'}
+function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+/* ---------- sound + effects ---------- */
+var MUTE=(read('abtal-mute')==='1'), AC=null, unlocked=false;
+function ctx(){
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}
+  return AC;
+}
+function unlock(){
+  if(unlocked)return; unlocked=true;
+  var a=ctx(); if(a&&a.state==='suspended'){a.resume()}
+}
+document.addEventListener('pointerdown',unlock,{once:true});
+document.addEventListener('keydown',unlock,{once:true});
+function beep(freq,start,dur,type,gain){
+  if(MUTE)return; var a=ctx(); if(!a)return;
+  var o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine'; o.frequency.value=freq;
+  var t0=a.currentTime+(start||0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(gain||0.09,t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+dur+0.02);
+}
+function sGood(){beep(660,0,.14,'sine',.10);beep(990,.10,.18,'sine',.10)}
+function sBad(){beep(180,0,.22,'sawtooth',.07)}
+function sFinish(){beep(523,0,.14);beep(659,.12,.14);beep(784,.24,.20);beep(1047,.38,.28)}
+function sRank(){beep(784,0,.12,'triangle',.10);beep(988,.10,.12,'triangle',.10);beep(1319,.22,.30,'triangle',.11)}
+el('mute').onclick=function(){MUTE=!MUTE;store('abtal-mute',MUTE?'1':'0');el('mute').textContent=MUTE?'🔇':'🔊';if(!MUTE){unlock();sGood()}};
+el('mute').textContent=MUTE?'🔇':'🔊';
+
+var cvs=el('fx'), cx=cvs.getContext('2d'), parts=[], raf=null;
+function fit(){cvs.width=innerWidth*devicePixelRatio;cvs.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',fit); fit();
+var COLORS=['#f59e0b','#8b5cf6','#34d399','#f472b6','#60a5fa'];
+function confetti(n){
+  if(MUTE)return;
+  for(var i=0;i<(n||60);i++){
+    parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*0.32,vx:(Math.random()-.5)*7,vy:-Math.random()*9-3,
+      s:4+Math.random()*5,c:COLORS[Math.floor(Math.random()*COLORS.length)],r:Math.random()*6,vr:(Math.random()-.5)*.35,life:0});
+  }
+  if(!raf) raf=requestAnimationFrame(step);
+}
+function step(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  for(var i=parts.length-1;i>=0;i--){
+    var p=parts[i]; p.vy+=0.32; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.globalAlpha=Math.max(0,1-p.life/95);
+    cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.5); cx.restore();
+    if(p.y>innerHeight+40||p.life>110) parts.splice(i,1);
+  }
+  if(parts.length) raf=requestAnimationFrame(step); else {raf=null;cx.clearRect(0,0,innerWidth,innerHeight)}
+}
+function toast(msg,ms){
+  var t=el('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on')},ms||2200);
+}
+
+/* ---------- api ---------- */
+async function rpc(fn,body){
+  var r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',
+    headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},
+    body:JSON.stringify(body||{})});
+  var t=await r.text();
+  if(!r.ok){var m='http_'+r.status;try{m=JSON.parse(t).message||m}catch(e){}throw new Error(m)}
+  return t?JSON.parse(t):null;
+}
+var mem=null;
+function token(){return mem||read(TK)}
+async function call(fn,body){
+  try{return {ok:true,data:await rpc(fn,body)}}
+  catch(e){var m=String(e&&e.message||e);
+    if(m.indexOf('unauthorized')>=0){mem=null;store(TK,null);return {ok:false,err:'unauthorized'}}
+    return {ok:false,err:'network'}}
+}
+function msgErr(e){
+  return e==='unauthorized'?'الجلسة انتهت، ادخل تاني':(e==='badgov'?'اختار محافظة صح':'في مشكلة في الاتصال، جرّب تاني');
+}
+
+/* ---------- governorates ---------- */
+var GOVS=['القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','المنوفية','القليوبية','الغربية','كفر الشيخ','البحيرة',
+'دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','البحر الأحمر','الفيوم','بني سويف','المنيا',
+'أسيوط','سوهاج','قنا','الأقصر','أسوان','الوادي الجديد','مطروح'];
+(function(){var s=el('govSel');s.innerHTML='<option value="">— اختار —</option>'+GOVS.map(function(g){return '<option>'+g+'</option>'}).join('')})();
+
+/* ---------- state ---------- */
+var ST={gov:null,board:[],me:null,streak:0,name:'',items:[],quiz:null};
+var QZ={list:[],i:0,score:0,locked:false};
+
+/* ---------- league ---------- */
+async function loadBoard(){
+  var r=await call('exam_gov_board',{p_token:token()});
+  if(!r.ok){if(r.err==='unauthorized')logout();return}
+  var d=r.data||{};
+  if(!d.ok)return;
+  ST.gov=d.gov; ST.board=d.board||[]; ST.me=d.me||{pct:0,exams:0}; ST.streak=d.streak||0;
+  show('pickCard',!ST.gov);
+  show('boardWrap',!!ST.gov);
+  if(!ST.gov){show('board',false);return}
+  renderBoard();
+}
+
+function renderBoard(){
+  var box=el('board'); box.innerHTML='';
+  el('streakBox').innerHTML='🔥 <b>'+ar(ST.streak)+'</b> يوم متتالي'+(ST.streak>=3?' — كمّل!':'');
+  if(!ST.board.length){
+    box.innerHTML='<div class="empty">لسه مفيش محافظات على الجدول.<br>أول ما الطلبة تختار محافظاتها، الجدول هيتحرك.</div>';
+  } else {
+    ST.board.forEach(function(row,i){
+      var mine=(row.gov===ST.gov);
+      var d=document.createElement('div');
+      d.className='rank'+(mine?' me pop':'');
+      d.innerHTML='<span class="n">'+ar(i+1)+'</span>'+
+        '<span class="g">'+esc(row.gov)+(mine?' <small>محافظتك</small>':'<small>'+ar(row.students)+' طالب · '+ar(row.exams)+' امتحان</small>')+'</span>'+
+        '<span class="p">'+ar(Math.round(row.avg_pct))+'٪<small>متوسط</small></span>';
+      box.appendChild(d);
+    });
+  }
+  var myRank=ST.board.findIndex(function(r){return r.gov===ST.gov})+1;
+  el('boardNote').textContent = ST.board.length? ('ترتيبك: المركز '+ar(myRank)+' · متوسطك '+ar(Math.round(ST.me.pct||0))+'٪ من '+ar(ST.me.exams||0)+' امتحان'):'';
+  var key='abtal-gov-rank:'+ST.gov, prev=parseInt(read(key)||'0',10);
+  if(myRank>0 && prev>0 && myRank<prev){
+    el('rankUp').style.display='block';
+    el('rankUp').innerHTML='🎉 طلعتوا! '+esc(ST.gov)+' بقت المركز '+ar(myRank)+' بعد ما كنتوا '+ar(prev);
+    sRank(); confetti(80);
+  } else { el('rankUp').style.display='none'; }
+  if(myRank>0) store(key,String(myRank));
+}
+
+el('saveGov').onclick=async function(){
+  unlock();
+  var g=el('govSel').value;
+  el('govErr').textContent='';
+  if(!g){el('govErr').textContent='اختار محافظة الأول';return}
+  el('saveGov').disabled=true;
+  var r=await call('exam_set_gov',{p_token:token(),p_gov:g});
+  el('saveGov').disabled=false;
+  if(!r.ok||!r.data||!r.data.ok){el('govErr').textContent=msgErr(r.ok?(r.data&&r.data.err):r.err);return}
+  sFinish(); confetti(50); toast('تم! محافظتك: '+g);
+  await loadBoard();
+};
+el('changeGov').onclick=function(){ show('pickCard',true); el('govSel').value=ST.gov||''; };
+
+/* ---------- notebook ---------- */
+async function loadNotebook(force){
+  var lst=await call('exam_list',{p_token:token()});
+  if(!lst.ok){if(lst.err==='unauthorized')logout();return}
+  var exams=(lst.data||[]).filter(function(e){return e.attempted&&e.attempt_id});
+  ST.items=[];
+  el('nbSum').textContent='بجمع أخطاءك…';
+  for(var i=0;i<exams.length;i++){
+    var e=exams[i], rev=null;
+    var cached=read('abtal-rev:'+e.attempt_id);
+    if(cached&&!force){try{rev=JSON.parse(cached)}catch(x){}}
+    if(!rev){
+      var r=await call('exam_review',{p_token:token(),p_attempt_id:e.attempt_id});
+      if(r.ok&&r.data&&r.data.ok){rev=r.data;store('abtal-rev:'+e.attempt_id,JSON.stringify(rev))}
+    }
+    if(!rev||!rev.items)continue;
+    rev.items.forEach(function(it){
+      if(it.correct)return;
+      ST.items.push({exam:e.title,examId:e.id,ord:it.ord,stem:it.stem,opts:it.opts,
+        your:it.your_index,right:it.correct_index,why:it.why,keyOpen:!!rev.key_open});
+    });
+  }
+  renderNotebook();
+}
+function renderNotebook(){
+  var box=el('nbList'); box.innerHTML='';
+  if(!ST.items.length){
+    el('nbSum').textContent='مفيش أخطاء مسجّلة لحد الآن.';
+    box.innerHTML='<div class="card"><div class="empty">أول ما تحل امتحان وتغلط، السؤال هينزل هنا لوحده.</div></div>';
+    el('reviewBtn').disabled=true;
+    return;
+  }
+  el('reviewBtn').disabled=false;
+  el('nbSum').innerHTML='عندك <b>'+ar(ST.items.length)+'</b> سؤال غلطت فيهم — محفوظين ليك لوحدك.';
+  var byExam={};
+  ST.items.forEach(function(it){ (byExam[it.exam]=byExam[it.exam]||[]).push(it) });
+  Object.keys(byExam).forEach(function(name){
+    var c=document.createElement('div'); c.className='card';
+    c.innerHTML='<p class="lbl" style="margin-bottom:10px">📕 '+esc(name)+' · '+ar(byExam[name].length)+' خطأ</p>';
+    byExam[name].forEach(function(it){
+      var w=document.createElement('div'); w.style.marginBottom='14px';
+      var h='<p class="q">'+ar(it.ord)+'. '+esc(it.stem)+'</p>';
+      h+='<div class="ans you"><span class="t">إجابتك</span>'+(it.your==null?'ماسبتش إجابة':ar(it.your+1)+' — '+esc(it.opts[it.your]||''))+'</div>';
+      if(it.keyOpen&&it.right!=null) h+='<div class="ans good"><span class="t">الإجابة الصحيحة</span>'+ar(it.right+1)+' — '+esc(it.opts[it.right]||'')+'</div>';
+      if(it.keyOpen&&it.why) h+='<div class="why"><b>التعليل:</b> '+esc(it.why)+'</div>';
+      if(!it.keyOpen) h+='<div class="src">الإجابة الصحيحة تظهر بعد ما الامتحان يقفل.</div>';
+      h+='<div class="src">📖 المصدر: '+esc(it.exam)+' — سؤال '+ar(it.ord)+'</div>';
+      w.innerHTML=h; c.appendChild(w);
+    });
+    box.appendChild(c);
+  });
+}
+
+/* ---------- daily review ---------- */
+el('reviewBtn').onclick=function(){
+  unlock();
+  if(!ST.items.length)return;
+  var pool=ST.items.slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
+  QZ.list=pool.slice(0,5); QZ.i=0; QZ.score=0; QZ.locked=false;
+  show('vQuiz',true); show('vNb',false); show('vGov',false);
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on')});
+  renderQz();
+};
+el('qzQuit').onclick=function(){show('vQuiz',false);show('vNb',true);document.querySelector('.tab[data-t="nb"]').classList.add('on')};
+function renderQz(){
+  var it=QZ.list[QZ.i];
+  if(!it){finishQz();return}
+  QZ.locked=false;
+  el('qzProg').textContent=ar(QZ.i+1)+' من '+ar(QZ.list.length);
+  el('qzScore').textContent=ar(QZ.score)+' صح';
+  el('qzStem').textContent=it.stem;
+  el('qzWhy').style.display='none';
+  el('qzNext').style.display='none';
+  var box=el('qzOpts'); box.innerHTML='';
+  it.opts.forEach(function(o,idx){
+    var b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="k">'+ar(idx+1)+'</span><span>'+esc(o)+'</span>';
+    b.onclick=function(){
+      if(QZ.locked)return; QZ.locked=true;
+      var right=(idx===it.right);
+      b.classList.add(right?'right':'wrong');
+      if(!right && it.right!=null){var rb=box.children[it.right]; if(rb)rb.classList.add('right')}
+      if(right){QZ.score++;sGood();el('qzScore').textContent=ar(QZ.score)+' صح';}
+      else sBad();
+      if(it.why){el('qzWhy').style.display='block';el('qzWhy').innerHTML='<b>التعليل:</b> '+esc(it.why)}
+      el('qzNext').style.display='';
+    };
+    box.appendChild(b);
+  });
+}
+el('qzNext').onclick=function(){QZ.i++;renderQz()};
+function finishQz(){
+  show('vQuiz',false); show('vNb',true);
+  document.querySelector('.tab[data-t="nb"]').classList.add('on');
+  sFinish(); confetti(90);
+  toast('خلصت مراجعة النهاردة: '+ar(QZ.score)+' من '+ar(QZ.list.length)+' صح 🔥',3200);
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){
+  b.onclick=function(){
+    unlock();
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var t=b.getAttribute('data-t');
+    show('vGov',t==='gov'); show('vNb',t==='nb'); show('vQuiz',false);
+    if(t==='gov')loadBoard(); else if(!ST.items.length)loadNotebook(false);
+  };
+});
+
+/* ---------- auth ---------- */
+el('loginBtn').onclick=async function(){
+  unlock();
+  var p=el('phone').value.trim(), n=el('pin').value.trim();
+  el('loginErr').textContent='';
+  if(!/^01[0-9]{9}$/.test(p)||!/^[0-9]{4}$/.test(n)){el('loginErr').textContent='رقم الموبايل ١١ رقم والرقم السري ٤ أرقام';return}
+  el('loginBtn').disabled=true;
+  var r=await call('exam_login',{p_phone:p,p_pin:n});
+  el('loginBtn').disabled=false;
+  if(!r.ok||!r.data||!r.data.ok){el('loginErr').textContent=msgErr(r.ok?(r.data&&r.data.err):r.err);return}
+  mem=r.data.token; store(TK,mem); ST.name=r.data.name||'';
+  start();
+};
+function logout(){mem=null;store(TK,null);show('app',false);show('loginCard',true);el('out').style.display='none';el('heroSub').textContent='ادخل برقم موبايلك والرقم السري.'}
+el('out').onclick=logout;
+async function start(){
+  show('loginCard',false); show('app',true); el('out').style.display='';
+  el('heroSub').textContent='أهلًا '+ST.name;
+  await loadBoard();
+  loadNotebook(false);
+}
+(async function(){ if(token()) start(); })();
+})();
+</script>
+</body>
+</html>
