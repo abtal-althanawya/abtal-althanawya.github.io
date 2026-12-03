@@ -376,7 +376,7 @@ html.dark .hc.hc-hot{background:linear-gradient(135deg,#2a1418,#3b1a20);border-c
 <div class="dl-card"><h3>👋 أهلاً يا <b id="acName"></b></h3>
 <p class="ac-who">رقمك: <b id="acPhone"></b></p>
 <p class="ac-note">حسابك اتسجل ✅ قريب: تقدمك وسلسلتك هيتسجلوا على حسابك وتلاقيهم على أي جهاز.</p>
-<bu<div class="dl-card" id="acRes">
+<button class="btn ac-out" id="acOutB">تسجيل خروج</button></div><div class="dl-card" id="acRes">
 <h3>📊 نتايجك على الموقع</h3>
 <div class="ac-stats">
 <div class="ac-stat"><b id="acN">٠</b><span>امتحان</span></div>
@@ -392,7 +392,7 @@ html.dark .hc.hc-hot{background:linear-gradient(135deg,#2a1418,#3b1a20);border-c
 <p class="ac-msg" id="acResM"></p>
 <p class="ac-note" style="margin-top:10px">درجتك ومركزك بيظهروا بعد التسليم. المركز بيتحسب للي سلّم قبل ١١:٣٠ بالليل.</p>
 </div>
-tton class="btn ac-out" id="acOutB">تسجيل خروج</button></div>
+
 </div></div>
 <div class="view" data-v="privacy"><p class="lbl" id="privacy">سياسة الخصوصية</p><h2 class="hd">بياناتك في أمان</h2>
 <div class="dl-card"><h3>🔒 سياسة الخصوصية</h3>
@@ -576,7 +576,9 @@ html.dark .ac-in{background:#1f1b2e;border-color:#4c1d95}#authgate .ac-in{backgr
 .ac-consent a{color:#7c3aed}
 .ac-note{font-size:13px;color:#6b6b6b;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 12px}
 html.dark .ac-note{background:#292524;border-color:#57534e;color:#d6d3d1}
-.ac-out{background:#dc2626;.ac-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.ac-out{background:#dc2626;border:0;cursor:pointer;font:inherit;font-weight:800}
+.ac-who{font-size:15px;margin:6px 0}
+.ac-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
 .ac-stat{background:#f5f3ff;border:1px solid #e9d5ff;border-radius:12px;padding:10px 6px;text-align:center}
 .ac-stat b{display:block;font-size:20px;line-height:1.25}
 .ac-stat span{font-size:12px;color:#6b6b6b}
@@ -597,8 +599,6 @@ html.dark .ac-r-rank{color:#c4b5fd}
 html.dark .ac-row{border-color:#332b47}
 .ac-empty{font-size:14px;color:#6b6b6b;background:#faf7ff;border:1px dashed #ddd0f5;border-radius:12px;padding:12px;text-align:center;margin:0}
 html.dark .ac-empty{background:#241f36;border-color:#4c1d95;color:#c4b5fd}
-border:0;cursor:pointer;font:inherit;font-weight:800}
-.ac-who{font-size:15px;margin:6px 0}
 </style><div class="closing">Designed by Hadi Diaa · أبطال الثانوية العامة 2027</div></div><script>(function(){try{
 var T=new Date('2027-06-26T00:00:00+03:00'),n=new Date(),d=Math.ceil((T-n)/864e5),el=document.getElementById('cd');if(el&&d>0)el.textContent='باقي '+d+' يوم';
 var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(n),w=[].slice.call(document.querySelectorAll('.exwrap')),pick=null,todays=[];
@@ -1537,7 +1537,12 @@ window.__dailyMsg=msg;
       var el=els[i], t=new Date(el.getAttribute('data-open'))-new Date();
       if(t<=0){ el.textContent='مفتوح الآن'; el.classList.add('on'); continue; }
       var h=Math.floor(t/3600000), m=Math.floor(t%3600000/60000), s=Math.floor(t%60000/1000);
-      el.textC<script>(function(){'use strict';
+      el.textContent='يفتح بعد '+ar(h)+' ساعة و'+ar(m)+' دقيقة';
+    }
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script><script>(function(){'use strict';
 var SBU='https://zcamgbtmwwwcumidavut.supabase.co',SBK='sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M',ACK='abtal-account',TK='abtal-exam-token';
 function $(i){return document.getElementById(i)}
 function digits(s){return (s||'').replace(/[\u0660-\u0669]/g,function(c){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(c)}).replace(/[^0-9]/g,'')}
@@ -1595,9 +1600,4 @@ document.addEventListener('DOMContentLoaded',function(){
   load();
 });
 })();</script>
-ontent='يفتح بعد '+ar(h)+' ساعة و'+ar(m)+' دقيقة';
-    }
-  }
-  tick(); setInterval(tick,1000);
-})();
-</script></body></html>
+</body></html>
