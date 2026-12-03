@@ -1580,9 +1580,17 @@ function load(){
 function mint(pinEl,phoneEl){
   var ph=digits(phoneEl&&phoneEl.value),pin=digits(pinEl&&pinEl.value);
   if(!/^01[0-9]{9}$/.test(ph)||!/^[0-9]{4}$/.test(pin))return;
-  rpc('exam_login',{p_phone:ph,p_pin:pin}).then(function(r){
-    if(r.ok&&r.data&&r.data.ok&&r.data.token){try{localStorage.setItem(TK,r.data.token)}catch(e){}load()}
-  });
+  var tries=0;
+  (function wait(){
+    var s=sess();
+    if(s&&digits(s.phone)===ph){
+      rpc('exam_login',{p_phone:ph,p_pin:pin}).then(function(r){
+        if(r.ok&&r.data&&r.data.ok&&r.data.token){try{localStorage.setItem(TK,r.data.token)}catch(e){}load()}
+      });
+      return;
+    }
+    if(tries++<10)setTimeout(wait,400);
+  })();
 }
 document.addEventListener('DOMContentLoaded',function(){
   var lb=$('acLB'),rb=$('acRB'),qb=$('acQB');
