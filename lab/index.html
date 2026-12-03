@@ -323,6 +323,7 @@ async function loadNotebook(force){
     if(!rev||!rev.items)continue;
     rev.items.forEach(function(it){
       if(it.correct)return;
+      if(it.your_index===null||it.your_index===undefined)return;
       ST.items.push({exam:e.title,examId:e.id,ord:it.ord,stem:it.stem,opts:it.opts,
         your:it.your_index,right:it.correct_index,why:it.why,keyOpen:!!rev.key_open});
     });
