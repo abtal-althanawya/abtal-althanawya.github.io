@@ -383,6 +383,8 @@ html.dark .hc.hc-hot{background:linear-gradient(135deg,#2a1418,#3b1a20);border-c
 <div class="ac-stat"><b id="acAvg">—</b><span>المتوسط</span></div>
 <div class="ac-stat"><b id="acBest">—</b><span>أحسن درجة</span></div>
 </div>
+<div class="ac-streak" id="acStreak" hidden></div>
+<div class="ac-badges" id="acBadges" hidden></div>
 <div id="acList"><p class="ac-empty">بتجيب نتايجك…</p></div>
 <div id="acQuick" hidden>
 <label class="ac-l" for="acQP">الكود السري</label>
@@ -599,6 +601,18 @@ html.dark .ac-r-rank{color:#c4b5fd}
 html.dark .ac-row{border-color:#332b47}
 .ac-empty{font-size:14px;color:#6b6b6b;background:#faf7ff;border:1px dashed #ddd0f5;border-radius:12px;padding:12px;text-align:center;margin:0}
 html.dark .ac-empty{background:#241f36;border-color:#4c1d95;color:#c4b5fd}
+.ac-streak{display:flex;align-items:center;gap:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.ac-streak .ac-flame{font-size:22px;line-height:1}
+.ac-streak b{display:block;font-size:20px;line-height:1.2}
+.ac-streak span{font-size:12px;color:#9a3412}
+html.dark .ac-streak{background:#2a2118;border-color:#7c4a1e}
+html.dark .ac-streak b{color:#fde68a}
+html.dark .ac-streak span{color:#fdba74}
+.ac-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ac-badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;background:#f5f3ff;border:1px solid #e9d5ff;color:#5b21b6;border-radius:999px;padding:5px 10px}
+.ac-badge.off{background:#f6f6f7;border-color:#e5e7eb;color:#9ca3af;font-weight:600}
+html.dark .ac-badge{background:#241f36;border-color:#4c1d95;color:#c4b5fd}
+html.dark .ac-badge.off{background:#1b1a23;border-color:#2f2b3a;color:#6b7280}
 </style><div class="closing">Designed by Hadi Diaa · أبطال الثانوية العامة 2027</div></div><script>(function(){try{
 var T=new Date('2027-06-26T00:00:00+03:00'),n=new Date(),d=Math.ceil((T-n)/864e5),el=document.getElementById('cd');if(el&&d>0)el.textContent='باقي '+d+' يوم';
 var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(n),w=[].slice.call(document.querySelectorAll('.exwrap')),pick=null,todays=[];
@@ -1553,7 +1567,13 @@ function tok(){try{return localStorage.getItem(TK)}catch(e){return null}}
 function sess(){try{return JSON.parse(localStorage.getItem(ACK)||'null')}catch(e){return null}}
 function fmtD(iso){try{return new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'short'}).format(new Date(iso))}catch(e){return ''}}
 function empty(t){$('acList').innerHTML='<p class="ac-empty">'+t+'</p>'}
+function renderGame(d){
+  var s=+d.streak||0,el=$('acStreak'),bg=$('acBadges');
+  if(el){el.innerHTML='<span class="ac-flame">\uD83D\uDD25</span><div><b>'+(s>0?ar(s):'\u0644\u0633\u0647')+'</b><span>'+(s>0?'\u0644\u064a\u0644\u0629 \u0627\u0645\u062a\u062d\u0627\u0646 \u0648\u0631\u0627 \u0628\u0639\u0636':'\u0627\u0628\u062f\u0623 \u0633\u0644\u0633\u0644\u062a\u0643 \u0628\u0623\u0648\u0644 \u0627\u0645\u062a\u062d\u0627\u0646')+'</span></div>';el.hidden=(d.streak==null)}
+  if(bg){var b=d.badges||[];bg.innerHTML=b.map(function(x){return '<span class="ac-badge'+(x.earned?'':' off')+'">'+esc(x.icon)+' '+esc(x.label)+'</span>'}).join('');bg.hidden=!b.length}
+}
 function render(d){
+  renderGame(d);
   $('acN').textContent=ar(d.exams||0);
   $('acAvg').textContent=(d.avg_pct==null?'—':ar(d.avg_pct)+'\u066a');
   $('acBest').textContent=(d.best_pct==null?'—':ar(d.best_pct)+'\u066a');
