@@ -75,8 +75,16 @@ async function todayExams(dateStr) {
 function custom(dateStr, mode) {
   const p = 'notify/tonight.json';
   if (!existsSync(p)) return null;
+  let raw = null;
   try {
-    const j = JSON.parse(readFileSync(p, 'utf8'));
+    raw = readFileSync(p, 'utf8');
+  } catch (e) {
+    // الملف بقى فولدر جوّاه ملف بنفس الاسم — بنقراه من جوّه بدل ما نتجاهله
+    try { raw = readFileSync(`${p}/tonight.json`, 'utf8'); }
+    catch (e2) { console.log(`tonight.json unreadable: ${e2.message}`); return null; }
+  }
+  try {
+    const j = JSON.parse(raw);
     if (!j || j.date !== dateStr) return null;
     const jm = (j.mode || 'start').toLowerCase();
     if (jm !== mode) return null;
@@ -128,7 +136,18 @@ async function alreadySent(mode, dateStr) {
     });
     if (!res.ok) return false;
     const j = await res.json();
-    return (j.notifications || []).some((n) => n && n.data && n.data.abtal === mode && n.data.day === dateStr);
+    return (j.notifications || []).some((n) => {
+      if (!n) return false;
+      const d = n.data || {};
+      if (d.abtal === mode && d.day === dateStr) return true;
+      // إشعار بدء اتبعت بإيدينا من الداشبورد النهاردة (من غير data) — مش نبعته تاني
+      if (mode === 'start') {
+        const head = (n.headings && (n.headings.ar || n.headings.en)) || '';
+        const when = Number(n.queued_at || n.send_after || 0) * 1000;
+        if (when && /بدأت/.test(head) && new Date(when).toISOString().slice(0, 10) === dateStr) return true;
+      }
+      return false;
+    });
   } catch (e) {
     console.log(`dedupe check failed: ${e.message}`);
     return false;
