@@ -228,7 +228,44 @@ html.dark .hc.hc-hot{background:linear-gradient(135deg,#2a1418,#3b1a20);border-c
         <rect x="54" y="76" width="12" height="16" fill="#f59e0b" />
         <rect x="38" y="92" width="44" height="12" rx="4" fill="#b45309" />
         <path d="M60 30l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#fff" opacity=".9" />
-    </svg><div class="sp-t">أبطال الثانوية العامة</div><div class="sp-b">Designed by Hadi Diaa</div><div class="sp-line"><i></i></div></div><div class="wrap"><nav class="nav ob-top" id="topnav"><a class="ob-ib ob-avatar" href="#account" aria-label="حسابي" title="حسابي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.8 4.2-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg></a><a class="ob-brand" href="#home" aria-label="الرئيسية"><img class="ob-logo" src="img/logo.svg" alt=""><b>أبطال الثانوية العامة</b><i>2027</i></a><a href="#home" id="homebtn" hidden>🏠 الرئيسية</a><span id="vtitle" hidden></span><button class="tg" id="theme" type="button" aria-label="الوضع الليلي">🌙</button></nav><div class="view" data-v="home" id="home"><div class="dline" id="dailyline" data-msg="قاتل لحلمك وما قيمة الحلم ان كان سهلا ميسرا"><span class="dl-lbl">رسالة النهاردة</span><div class="dl-txt">قاتل لحلمك وما قيمة الحلم ان كان سهلا ميسرا</div><span class="dl-date"></span></div><section class="abtal-hero"><span class="abtal-spark abtal-s1"></span><span class="abtal-spark abtal-s2"></span><span class="abtal-spark abtal-s3"></span><span class="abtal-spark abtal-s4"></span><svg class="abtal-trophy" viewBox="0 0 120 120" width="96" height="96" role="img" aria-label="كأس">
+    </svg><div class="sp-t">أبطال الثانوية العامة</div><div class="sp-b">Designed by Hadi Diaa</div><div class="sp-line"><i></i></div></div><div class="wrap"><nav class="nav ob-top" id="topnav"><a class="ob-ib ob-avatar" href="#account" aria-label="حسابي" title="حسابي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.8 4.2-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg></a><a class="ob-brand" href="#home" aria-label="الرئيسية"><img class="ob-logo" src="img/logo.svg" alt=""><b>أبطال الثانوية العامة</b><i>2027</i></a><a href="#home" id="homebtn" hidden>🏠 الرئيسية</a><span id="vtitle" hidden></span><button class="tg" id="theme" type="button" aria-label="الوضع الليلي">🌙</button></nav><div class="view" data-v="home" id="home"><div class="dline" id="dailyline" data-msg="قاتل لحلمك وما قيمة الحلم ان كان سهلا ميسرا"><span class="dl-lbl">رسالة النهاردة</span><div class="dl-txt">قاتل لحلمك وما قيمة الحلم ان كان سهلا ميسرا</div><span class="dl-date"></span></div><div id="hncd" class="hncd" hidden>
+<div class="hncd-t">📚 امتحان اللغة العربية النهاردة ١٠:٠٠ بالليل</div>
+<div class="hncd-c"><div class="hncd-u"><b id="hnh">٠٠</b><span>ساعة</span></div><div class="hncd-u"><b id="hnm">٠٠</b><span>دقيقة</span></div><div class="hncd-u"><b id="hns">٠٠</b><span>ثانية</span></div></div>
+<a id="hngo" class="hncd-go" href="#tonight">يفتح ١٠:٠٠ بالليل</a>
+</div>
+<style>
+.hncd{margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;text-align:center;box-shadow:0 8px 24px rgba(29,78,216,.28)}
+.hncd-t{font-weight:800;font-size:15.5px;line-height:1.6;margin-bottom:10px}
+.hncd-c{display:flex;justify-content:center;gap:10px;direction:rtl}
+.hncd-u{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:66px}
+.hncd-u b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.hncd-u span{font-size:11.5px;opacity:.9}
+.hncd-go{display:block;margin-top:12px;background:#fff;color:#1d4ed8;font-weight:800;border-radius:12px;padding:10px;text-decoration:none}
+.hncd-go.off{background:rgba(255,255,255,.2);color:#fff}
+.hncd.live{background:linear-gradient(135deg,#059669,#0d9488)}
+</style>
+<script>(function(){try{
+var OPEN=new Date('2026-12-07T22:00:00+02:00').getTime(),CUT=new Date('2026-12-07T23:30:00+02:00').getTime();
+var box=document.getElementById('hncd'); if(!box) return;
+function ar(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function p2(n){return (n<10?'0':'')+n}
+function todayCairo(){var d=new Date(Date.now()+2*3600*1000);return d.toISOString().slice(0,10)}
+function t(){
+  var now=Date.now();
+  if(todayCairo()!=='2026-12-07'){box.hidden=true;return}
+  box.hidden=false;
+  var live=now>=OPEN, closed=now>=CUT;
+  var left=live?(closed?0:CUT-now):(OPEN-now), s=Math.max(0,Math.floor(left/1000));
+  document.getElementById('hnh').textContent=ar(p2(Math.floor(s/3600)));
+  document.getElementById('hnm').textContent=ar(p2(Math.floor(s%3600/60)));
+  document.getElementById('hns').textContent=ar(p2(s%60));
+  var go=document.getElementById('hngo');
+  if(!live){box.className='hncd';go.className='hncd-go off';go.removeAttribute('href');go.textContent='يفتح ١٠:٠٠ بالليل'}
+  else{box.className='hncd live';go.className='hncd-go';go.setAttribute('href','exam.html?e=ar-u1-2027');go.textContent=closed?'ادخل الامتحان — الترتيب قفل':'ادخل الامتحان'}
+}
+t();setInterval(t,1000);
+}catch(e){}})();</script>
+<section class="abtal-hero"><span class="abtal-spark abtal-s1"></span><span class="abtal-spark abtal-s2"></span><span class="abtal-spark abtal-s3"></span><span class="abtal-spark abtal-s4"></span><svg class="abtal-trophy" viewBox="0 0 120 120" width="96" height="96" role="img" aria-label="كأس">
         <defs><linearGradient id="abg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a" /><stop offset="1" stop-color="#f59e0b" /></linearGradient></defs>
         <path d="M30 18h60v30c0 17-13 30-30 30S30 65 30 48z" fill="url(#abg)" />
         <path d="M30 26H14c0 20 8 30 20 32M90 26h16c0 20-8 30-20 32" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" />
