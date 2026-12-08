@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنك الأسئلة والنماذج الاسترشادية — أبطال الثانوية العامة</title>
+<meta name="description" content="بنك أسئلة من كتاب الوزارة والنماذج الاسترشادية ٢٠٢٦، بفلتر مادة وسنة وباب، ونماذج الوزارة الرسمية PDF.">
+<style>
+:root{--bg:#0B0F14;--card:#11161D;--card2:#151B23;--line:rgba(148,163,184,.16);--cyan:#22D3EE;--ink:#F8FAFC;--muted:#94A3B8;
+--ok:#34D399;--bad:#F87171;--r:18px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;
+background-image:radial-gradient(1000px 600px at 50% -20%,rgba(34,211,238,.10),transparent 60%);background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.hero{border-radius:24px;padding:20px 16px 18px;text-align:center;background:var(--card);border:1px solid var(--line);box-shadow:0 0 60px rgba(34,211,238,.07)}
+.hero .k{display:inline-block;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.3);color:#A5F3FC;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.hero h1{margin:0;font-size:22px;font-weight:800;line-height:1.4}
+.hero p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-top:14px}
+.tabs button{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:#CBD5E1;
+font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.tabs button.on{background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.55);color:#A5F3FC}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:14px}
+.lbl{font-size:12.5px;color:var(--cyan);font-weight:700;margin:12px 0 6px}
+.lbl:first-child{margin-top:0}
+select,input{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);
+font-family:inherit;font-size:15px;padding:0 12px;outline:none;margin-top:4px}
+select:focus,input:focus{border-color:var(--cyan)}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1;min-width:0}
+.cnt{font-size:13px;color:var(--muted);margin:14px 4px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qn{font-size:13px;color:var(--muted);margin:0 0 4px}
+.stem{font-size:17px;font-weight:700;line-height:1.85;margin:8px 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;background:var(--card2);border:1px solid var(--line);
+border-radius:14px;padding:12px;margin-bottom:9px;color:var(--ink);font-family:inherit;font-size:15.5px;line-height:1.65;cursor:pointer}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:rgba(255,255,255,.09);color:var(--muted)}
+.opt.right{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.12)}
+.opt.right .k{background:var(--ok);color:#06281C}
+.opt.wrong{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.12)}
+.opt.wrong .k{background:var(--bad);color:#2B0A0A}
+.opt:disabled{cursor:default;opacity:1}
+.why{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.85;margin-top:6px}
+.src{font-size:12.5px;color:var(--cyan);opacity:.9;margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;border-radius:13px;margin-top:12px;
+background:var(--cyan);color:#06232B;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:700}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px}
+.bk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bk-h b{font-size:16.5px;font-weight:800}
+.tag{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+.bk-m{font-size:12.5px;color:var(--muted);margin-top:6px}
+.note{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:16px;padding:12px 14px;margin-top:16px;font-size:13.5px;color:#FCD34D;line-height:1.85}
+.note b{color:#FDE68A}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:20px;line-height:1.9}
+.foot a{color:var(--cyan);text-decoration:none}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:20px 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="k">أبطال الثانوية العامة 2027</span>
+    <h1>بنك الأسئلة والنماذج</h1>
+    <p>أسئلة من كتاب الوزارة والنماذج الاسترشادية ٢٠٢٦ — فلتر بالمادة والسنة والباب</p>
+  </div>
+
+  <div class="tabs">
+    <button id="tabP" class="on" type="button">اتدرّب على الأسئلة</button>
+    <button id="tabM" type="button">نماذج الوزارة ٢٠٢٦</button>
+  </div>
+
+  <div id="paneP">
+    <div class="card">
+      <div class="row2">
+        <div>
+          <p class="lbl">المادة</p>
+          <select id="fSub"></select>
+        </div>
+        <div>
+          <p class="lbl">المصدر</p>
+          <select id="fSrc">
+            <option value="">كل المصادر</option>
+            <option value="book">كتاب الوزارة</option>
+            <option value="model">نماذج استرشادية ٢٠٢٦</option>
+            <option value="exam">امتحانات</option>
+            <option value="other">مصادر تانية</option>
+          </select>
+        </div>
+      </div>
+      <p class="lbl">الباب / الفصل</p>
+      <select id="fCh"><option value="">كل الأبواب</option></select>
+      <p class="lbl">تدوير في نص السؤال</p>
+      <input id="fQ" type="search" placeholder="اكتب كلمة من السؤال…" autocomplete="off">
+    </div>
+
+    <p class="cnt"><span id="cnt"></span><span id="pos"></span></p>
+    <div id="qbox"></div>
+  </div>
+
+  <div id="paneM" class="hide">
+    <div class="card">
+      <p class="lbl">المادة</p>
+      <select id="mSub"></select>
+    </div>
+    <p class="cnt"><span id="mcnt"></span></p>
+    <div id="mlist"></div>
+    <div class="note">
+      دي النماذج الاسترشادية الرسمية لثالثة ثانوي <b>٢٠٢٦</b> من ملفات وزارة التربية والتعليم نفسها.
+      <br><b>نماذج ٢٠٢٧ لسه مش منشورة رسميًا</b> — الوزارة بتنزلها من آخر فبراير/مارس، وهتتضاف هنا أول ما تنزل.
+      <br>النماذج ٣ لحد ١٠ كانت على صفحة الوزارة اللي اتشالت، فمش موجودة دلوقتي بشكل رسمي مباشر.
+    </div>
+  </div>
+
+  <div class="foot">
+    المصدر: وزارة التربية والتعليم والتعليم الفني — المكتبة الإلكترونية<br>
+    <a href="https://ellibrary.moe.gov.eg/Books/Books-sec/" target="_blank" rel="noopener">ellibrary.moe.gov.eg</a>
+    · أبطال الثانوية العامة 2027 — من تصميم Hadi Diaa
+  </div>
+</div>
+<script src="../bank.js?v=17"></script>
+<script src="../bank2.js?v=17"></script>
+<script src="../bank3.js?v=17"></script>
+<script src="../bank4.js?v=17"></script>
+<script>
+var QB=window.QB||[];
+var MODELS=[{"s": "اللغة العربية", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Arabic_3Secondary_1.pdf"}, {"s": "اللغة العربية", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Arabic_3Secondary_2.pdf"}, {"s": "الجغرافيا", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Geography_3_Secondary_1.pdf"}, {"s": "الجغرافيا", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Geography_3_Secondary_2.pdf"}, {"s": "التاريخ", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_1.pdf"}, {"s": "التاريخ", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_2.pdf"}, {"s": "رياضيات بحتة (عربي)", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Pure_Math_AR_3_Secondary_1.pdf"}, {"s": "رياضيات بحتة (عربي)", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Pure_Math_AR_3_Secondary_2.pdf"}, {"s": "رياضيات بحتة (إنجليزي)", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Pure_Math_EN_3_Secondary_1.pdf"}, {"s": "رياضيات بحتة (إنجليزي)", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Pure_Math_EN_3_Secondary_2.pdf"}, {"s": "كيمياء (عربي)", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_1.pdf"}, {"s": "كيمياء (عربي)", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_2.pdf"}, {"s": "كيمياء (إنجليزي)", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_EN_3_Secondary_1.pdf"}, {"s": "كيمياء (إنجليزي)", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_EN_3_Secondary_2.pdf"}, {"s": "فيزياء (عربي)", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf"}, {"s": "فيزياء (عربي)", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf"}, {"s": "فيزياء (إنجليزي)", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_EN_3_Secondary_1.pdf"}, {"s": "فيزياء (إنجليزي)", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_EN_3_Secondary_2.pdf"}, {"s": "أحياء (عربي)", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_1.pdf"}, {"s": "أحياء (عربي)", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_2.pdf"}, {"s": "أحياء (إنجليزي)", "n": 1, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_EN_3_Secondary_1.pdf"}, {"s": "أحياء (إنجليزي)", "n": 2, "u": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_EN_3_Secondary_2.pdf"}];
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});}
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+var ORD='(الأولى|الأول|الثانية|الثاني عشر|الثاني|الثالثة|الثالث|الرابعة|الرابع|الخامسة|الخامس|السادسة|السادس|السابعة|السابع|الثامنة|الثامن|التاسعة|التاسع|العاشرة|العاشر|الحادي عشر)';
+var CH_RE=new RegExp('(الفصل|الوحدة|الباب|الدرس|التمارين|تمرين)\\s*'+ORD);
+var MDL_RE=new RegExp('النموذج الاسترشادي\\s*('+ORD+')');
+function meta(q){
+  var s=q[5]||'';
+  var type='other',year='',ch='',model='';
+  if(/النموذج الاسترشادي/.test(s)){type='model';}
+  else if(/^كتاب /.test(s)){type='book';}
+  else if(/امتحان/.test(s)){type='exam';}
+  if(/٢٠٢٦|2026/.test(s))year='2026';
+  var mm=s.match(MDL_RE);
+  if(mm)model=mm[1];
+  var m3=s.match(CH_RE);
+  if(m3)ch=m3[0];
+  if(!ch){
+    var segs=s.split('—');
+    for(var si=segs.length-1;si>=1;si--){
+      var cand=segs[si].split(':')[0].trim();
+      if(cand&&cand.length<=28&&!/^ص|^مثال|^تمرين|^الصف|^كتاب|^النموذج|^النسخة/.test(cand)){ch=cand;break;}
+    }
+  }
+  if(!ch){var en=s.match(/Unit\s*\d+/);if(en)ch=en[0];}
+  if(ch&&ch.length>34)ch=ch.slice(0,34);
+  return {type:type,year:year,ch:ch||'عام',model:model};
+}
+var META=QB.map(meta);
+var SRCNAME={book:'كتاب الوزارة',model:'نموذج استرشادي ٢٠٢٦',exam:'امتحان',other:'مصدر تاني'};
+var F={sub:'',src:'',ch:'',q:''};
+var pool=[],cur=-1,answered=false;
+
+function filtered(){
+  var out=[];
+  for(var i=0;i<QB.length;i++){
+    var m=META[i];
+    if(F.sub&&QB[i][0]!==F.sub)continue;
+    if(F.src&&m.type!==F.src)continue;
+    if(F.ch&&m.ch!==F.ch)continue;
+    if(F.q&&QB[i][1].indexOf(F.q)<0&&(QB[i][5]||'').indexOf(F.q)<0)continue;
+    out.push(i);
+  }
+  return out;
+}
+function fillChapters(){
+  var seen={},list=[];
+  for(var i=0;i<QB.length;i++){
+    if(F.sub&&QB[i][0]!==F.sub)continue;
+    if(F.src&&META[i].type!==F.src)continue;
+    var c=META[i].ch;
+    if(!seen[c]){seen[c]=1;list.push(c);}
+  }
+  list.sort();
+  var s=el('fCh');s.innerHTML='<option value="">كل الأبواب</option>';
+  list.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;s.appendChild(o);});
+  if(F.ch&&!seen[F.ch])F.ch='';
+  s.value=F.ch||'';
+}
+function refresh(){
+  fillChapters();
+  pool=filtered();
+  el('cnt').textContent=ar(pool.length)+' سؤال متاح';
+  cur=-1;nextQ(true);
+}
+function nextQ(first){
+  if(!pool.length){el('qbox').innerHTML='<div class="card"><div class="empty">مفيش أسئلة بالفلتر ده. جرّب تغيّر المادة أو المصدر.</div></div>';el('pos').textContent='';return;}
+  var pick;
+  if(first||pool.length===1)pick=0;
+  else{do{pick=Math.floor(Math.random()*pool.length);}while(pool[pick]===cur);}
+  cur=pool[pick];answered=false;
+  renderQ();
+}
+function renderQ(){
+  var q=QB[cur],m=META[cur];
+  el('pos').textContent='';
+  var h='<div class="card"><p class="qn">'+esc(q[0])+' · '+esc(SRCNAME[m.type])+(m.ch&&m.ch!=='عام'?' · '+esc(m.ch):'')+'</p>'+
+        '<p class="stem">'+esc(q[1])+'</p><div id="opts"></div><div id="fb"></div>'+
+        '<button class="btn ghost" id="nx" type="button">سؤال تاني ↻</button></div>';
+  el('qbox').innerHTML=h;
+  var box=el('opts');
+  q[2].forEach(function(o,ix){
+    var b=document.createElement('button');b.className='opt';b.type='button';
+    b.innerHTML='<span class="k">'+ar(ix+1)+'</span><span>'+esc(o)+'</span>';
+    b.onclick=function(){answer(ix);};
+    box.appendChild(b);
+  });
+  el('nx').onclick=function(){nextQ(false);};
+}
+function answer(ix){
+  if(answered)return;answered=true;
+  var q=QB[cur];
+  var btns=el('opts').children;
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled=true;
+    if(i===q[3])btns[i].className='opt right';
+    else if(i===ix)btns[i].className='opt wrong';
+  }
+  var good=(ix===q[3]);
+  var f='<div class="why"><b>'+(good?'إجابة صح ✅':'الإجابة الصح: '+ar(q[3]+1)+' — '+esc(q[2][q[3]]))+'</b>';
+  if(q[4])f+='<br>'+esc(q[4]);
+  f+='</div><p class="src">المصدر: '+esc(q[5]||'—')+'</p>';
+  el('fb').innerHTML=f;
+}
+(function(){
+  var subs=[];QB.forEach(function(q){if(subs.indexOf(q[0])<0)subs.push(q[0]);});
+  var fs=el('fSub');fs.innerHTML='<option value="">كل المواد</option>';
+  subs.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);});
+  fs.onchange=function(){F.sub=this.value;refresh();};
+  el('fSrc').onchange=function(){F.src=this.value;refresh();};
+  el('fCh').onchange=function(){F.ch=this.value;refresh();};
+  var t=null;
+  el('fQ').oninput=function(){var v=this.value.trim();clearTimeout(t);t=setTimeout(function(){F.q=v;refresh();},220);};
+  el('tabP').onclick=function(){el('tabP').className='on';el('tabM').className='';el('paneP').className='';el('paneM').className='hide';};
+  el('tabM').onclick=function(){el('tabM').className='on';el('tabP').className='';el('paneM').className='';el('paneP').className='hide';};
+
+  var msubs=[];MODELS.forEach(function(x){if(msubs.indexOf(x.s)<0)msubs.push(x.s);});
+  var ms=el('mSub');ms.innerHTML='<option value="">كل المواد</option>';
+  msubs.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;ms.appendChild(o);});
+  function renderM(){
+    var box=el('mlist');box.innerHTML='';var n=0;
+    MODELS.forEach(function(x){
+      if(ms.value&&x.s!==ms.value)return;n++;
+      var d=document.createElement('div');d.className='bk';
+      d.innerHTML='<div class="bk-h"><b></b><span class="tag"></span></div><div class="bk-m">ثالثة ثانوي · ٢٠٢٦ · نموذج الوزارة الرسمي</div>'+
+        '<a class="btn" target="_blank" rel="noopener">افتح النموذج PDF ⬇</a>';
+      d.querySelector('b').textContent=x.s;
+      d.querySelector('.tag').textContent='النموذج '+(x.n===1?'الأول':'الثاني');
+      d.querySelector('a').href=x.u;
+      box.appendChild(d);
+    });
+    el('mcnt').textContent=ar(n)+' نموذج';
+  }
+  ms.onchange=renderM;renderM();
+  refresh();
+})();
+</script>
+</body>
+</html>
