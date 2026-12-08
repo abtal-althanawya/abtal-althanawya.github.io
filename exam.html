@@ -89,6 +89,31 @@ font-family:inherit;font-size:16px;padding:0 14px;outline:none;margin-top:4px}
 border:1px solid var(--line);background:var(--card2);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
 .muteBtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:17px;cursor:pointer}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ===== كارت النتيجة + المشاركة ===== */
+#scBox{margin-top:12px}
+.sc{position:relative;overflow:hidden;width:100%;max-width:360px;margin:0 auto;aspect-ratio:4/5;
+ border-radius:20px;border:1px solid var(--line);
+ background:
+  radial-gradient(circle at 18% 0,rgba(139,92,246,.38),rgba(139,92,246,0) 58%),
+  radial-gradient(circle at 88% 102%,rgba(245,158,11,.20),rgba(245,158,11,0) 55%),
+  linear-gradient(160deg,var(--card2),var(--page));
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 16px;text-align:center}
+.sc-brand{font-size:13px;font-weight:800;color:var(--pur2);letter-spacing:.2px}
+.sc-exam{font-size:13px;color:var(--ink2);font-weight:700;max-width:100%}
+.sc-big{display:flex;align-items:baseline;gap:8px;direction:rtl}
+.sc-big b{font-size:64px;line-height:1;font-weight:900;
+ background:linear-gradient(135deg,#fff,var(--pur2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-big span{font-size:15px;color:var(--ink2);font-weight:700}
+.sc-pill{display:inline-block;border-radius:999px;padding:5px 16px;font-size:14px;font-weight:800;
+ background:rgba(139,92,246,.20);border:1px solid rgba(139,92,246,.45);color:#dcd4ff}
+.sc-rank{border-radius:14px;padding:9px 14px;font-size:13px;font-weight:800;line-height:1.55;
+ background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.40);color:#ffd08a;max-width:100%}
+.sc-name{font-size:15px;font-weight:800;color:var(--ink)}
+.sc-foot{position:absolute;bottom:14px;left:0;right:0;font-size:11px;color:var(--ink2);font-weight:700;letter-spacing:.3px}
+.sc-row{display:flex;gap:8px;margin-top:8px}
+.sc-row .btn{flex:1;margin-top:0}
+.sc-note{font-size:12px;color:var(--ink2);margin:10px 0 0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -286,7 +311,7 @@ el('loginBtn').onclick=async function(){
   el('loginBtn').disabled=false;
   if(!r.ok){el('loginErr').textContent=msg(r.err);return;}
   if(!r.data||!r.data.ok){el('loginErr').textContent=msg(r.data&&r.data.err);return;}
-  mem=r.data.token;store(TK,r.data.token);
+  mem=r.data.token;store(TK,r.data.token);ME.name=r.data.name||'';
   el('heroSub').textContent='أهلًا '+r.data.name;
   maybeGov();
   loadList().then(afterList);
@@ -310,9 +335,9 @@ async function loadList(){
       '<span class="badge '+bcls+'">'+btxt+'</span></div>'+
       (e.attempted?'<p class="meta">درجتك: '+ar(e.score)+' من '+ar(e.total)+'</p>':'');
     var b=document.createElement('button');b.className='btn';
-    if(e.attempted&&e.attempt_id){b.textContent='راجع إجاباتك';b.onclick=function(){showResult(e.attempt_id);};}
+    if(e.attempted&&e.attempt_id){b.textContent='راجع إجاباتك';b.onclick=function(){S.examTitle=e.title;showResult(e.attempt_id);};}
     else if(e.attempted){b.textContent='خدت الامتحان';b.disabled=true;}
-    else if(st==='open'){b.textContent='ابدأ الامتحان';b.onclick=function(){startExam(e.id);};}
+    else if(st==='open'){b.textContent='ابدأ الامتحان';b.onclick=function(){S.examTitle=e.title;startExam(e.id);};}
     else if(st==='upcoming'){b.textContent='لسه مفتحش';b.disabled=true;}
     else {b.textContent='مقفل';b.disabled=true;}
     d.appendChild(b);box.appendChild(d);
@@ -335,6 +360,7 @@ async function startExam(id){
     return;
   }
   var d=r.data;
+  try{if(!S.examTitle&&typeof exams!=='undefined'){var _x=exams.filter(function(y){return y.id===id;})[0];if(_x)S.examTitle=_x.title;}}catch(e){}
   S.q=d.questions||[];S.i=0;S.ans={};S.attempt=d.attempt_id;
   var draft=read('abtal-exam-draft:'+d.attempt_id);
   if(draft){try{var o=JSON.parse(draft);S.ans=o.ans||{};S.i=o.i||0;}catch(e){}}
@@ -414,6 +440,7 @@ async function showResult(attemptId){
   var rb=el('rightList');rb.innerHTML='';
   right.forEach(function(it){rb.appendChild(renderItem(it,d.key_open,false));});
   window.scrollTo(0,0);
+  try{scBuild(d,S.examTitle);}catch(e){}
 }
 function renderItem(it,keyOpen,isWrong){
   var w=document.createElement('div');w.className='card rev';
@@ -441,6 +468,109 @@ el('backList').onclick=function(){loadList();};
   if(r.ok){maybeGov();loadList().then(afterList);}
   else{show('loginCard',true);}
 })();
+
+/* ===== كارت النتيجة + المشاركة (بيتضاف في شاشة النتيجة) ===== */
+var ME={name:''};
+var SITE='https://abtal-althanawya.github.io';
+var SCR={exam:'',score:0,total:0,rank:0,of:0,gov:'',name:''};
+function scCard(){
+  return '<p class="lbl" style="margin:0">كارت نتيجتك</p>'+
+   '<h2 style="font-size:19px;margin:4px 0 12px;font-weight:900">شارك درجتك مع أصحابك</h2>'+
+   '<div class="sc">'+
+     '<div class="sc-brand">أبطال الثانوية العامة ٢٠٢٧</div>'+
+     '<div class="sc-exam" id="scExam"></div>'+
+     '<div class="sc-big"><b id="scScore"></b><span id="scOf"></span></div>'+
+     '<div><span class="sc-pill" id="scPct"></span></div>'+
+     '<div class="sc-rank" id="scRank"></div>'+
+     '<div class="sc-name" id="scName"></div>'+
+     '<div class="sc-foot">abtal-althanawya.github.io</div>'+
+   '</div>'+
+   '<button class="btn" id="scShare" type="button">شارك</button>'+
+   '<div class="sc-row"><button class="btn ghost sm" id="scWa" type="button">واتساب</button>'+
+   '<button class="btn ghost sm" id="scFb" type="button">فيسبوك</button></div>'+
+   '<button class="btn ghost sm" id="scDl" type="button">حمّل الصورة</button>'+
+   '<p class="sc-note">الكارت بيتعمل على موبايلك. مفيش حاجة بتتبعت لأي حد غير لما تضغط شارك.</p>';
+}
+function scPaint(){
+  var pct=SCR.total?Math.round(100*SCR.score/SCR.total):0;
+  el('scExam').textContent=SCR.exam;
+  el('scScore').textContent=ar(SCR.score);
+  el('scOf').textContent='من '+ar(SCR.total);
+  el('scPct').textContent=ar(pct)+'٪';
+  el('scRank').textContent=SCR.rank?('المركز '+ar(SCR.rank)+' من '+ar(SCR.of)+(SCR.gov?' في محافظة '+SCR.gov:'')):'مش داخل ترتيب الليلة';
+  el('scName').textContent=SCR.name||'';
+}
+function scText(){
+  var pct=SCR.total?Math.round(100*SCR.score/SCR.total):0;
+  var t='جبت '+ar(SCR.score)+' من '+ar(SCR.total)+' ('+ar(pct)+'٪) في '+SCR.exam;
+  if(SCR.rank)t+=' · المركز '+ar(SCR.rank)+' من '+ar(SCR.of)+(SCR.gov?' في محافظة '+SCR.gov:'');
+  t+='\nجرّب انت كمان: '+SITE;
+  return t;
+}
+function scDraw(){
+  var c=document.createElement('canvas');c.width=1080;c.height=1350;
+  var x=c.getContext('2d'),pct=SCR.total?Math.round(100*SCR.score/SCR.total):0;
+  var g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#241f3d');g.addColorStop(1,'#14111f');
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  var rg=x.createRadialGradient(190,-60,0,190,-60,950);
+  rg.addColorStop(0,'rgba(139,92,246,.42)');rg.addColorStop(1,'rgba(139,92,246,0)');
+  x.fillStyle=rg;x.fillRect(0,0,1080,1350);
+  var rg2=x.createRadialGradient(950,1400,0,950,1400,700);
+  rg2.addColorStop(0,'rgba(245,158,11,.20)');rg2.addColorStop(1,'rgba(245,158,11,0)');
+  x.fillStyle=rg2;x.fillRect(0,0,1080,1350);
+  x.strokeStyle='rgba(255,255,255,.10)';x.lineWidth=2;x.strokeRect(40,40,1000,1270);
+  x.textAlign='center';x.direction='rtl';
+  x.fillStyle='#a78bfa';x.font='800 34px system-ui,Tahoma,Arial';x.fillText('أبطال الثانوية العامة ٢٠٢٧',540,190);
+  x.fillStyle='#a8a3bd';x.font='700 32px system-ui,Tahoma,Arial';x.fillText(SCR.exam,540,310);
+  var sg=x.createLinearGradient(300,430,780,430);sg.addColorStop(0,'#ffffff');sg.addColorStop(1,'#a78bfa');
+  x.fillStyle=sg;x.font='900 190px system-ui,Tahoma,Arial';x.fillText(ar(SCR.score),540,630);
+  x.fillStyle='#a8a3bd';x.font='700 40px system-ui,Tahoma,Arial';x.fillText('من '+ar(SCR.total),540,700);
+  x.fillStyle='rgba(139,92,246,.22)';x.beginPath();x.roundRect(400,740,280,76,38);x.fill();
+  x.strokeStyle='rgba(139,92,246,.45)';x.lineWidth=3;x.stroke();
+  x.fillStyle='#dcd4ff';x.font='800 40px system-ui,Tahoma,Arial';x.fillText(ar(pct)+'٪',540,795);
+  if(SCR.rank){
+    x.fillStyle='rgba(245,158,11,.12)';x.beginPath();x.roundRect(150,860,780,96,24);x.fill();
+    x.strokeStyle='rgba(245,158,11,.40)';x.lineWidth=3;x.stroke();
+    x.fillStyle='#ffd08a';x.font='800 38px system-ui,Tahoma,Arial';
+    x.fillText('المركز '+ar(SCR.rank)+' من '+ar(SCR.of)+(SCR.gov?' في محافظة '+SCR.gov:''),540,922);
+  }
+  if(SCR.name){x.fillStyle='#f4f1ff';x.font='800 42px system-ui,Tahoma,Arial';x.fillText(SCR.name,540,1030);}
+  x.fillStyle='#a8a3bd';x.font='700 30px system-ui,Tahoma,Arial';x.fillText('abtal-althanawya.github.io',540,1240);
+  return c;
+}
+async function scBuild(d,examTitle){
+  SCR={exam:examTitle||'',score:d.score,total:d.total,rank:0,of:0,gov:'',name:ME.name||''};
+  var box=el('scBox');
+  if(!box){
+    box=document.createElement('div');box.className='card';box.id='scBox';box.innerHTML=scCard();
+    var first=el('resWrap').querySelector('.card');
+    if(first)first.insertAdjacentElement('afterend',box);else el('resWrap').insertBefore(box,el('resWrap').firstChild);
+  }
+  scPaint();
+  try{
+    var a=await call('exam_account_summary',{p_token:token()});
+    if(a.ok&&a.data&&a.data.ok&&a.data.rows&&a.data.rows.length){
+      var rows=a.data.rows.slice().sort(function(p,q){return String(q.submitted_at).localeCompare(String(p.submitted_at));});
+      var r0=rows[0];
+      if(r0&&r0.rank&&Number(r0.score)===Number(d.score)&&Number(r0.total)===Number(d.total)){SCR.rank=r0.rank;SCR.of=r0.of;}
+    }
+    var gb=await call('exam_gov_board',{p_token:token()});
+    if(gb.ok&&gb.data&&gb.data.ok&&gb.data.gov)SCR.gov=gb.data.gov;
+  }catch(e){}
+  scPaint();
+  if(!box.getAttribute('data-wired')){
+    box.setAttribute('data-wired','1');
+    el('scShare').onclick=function(){
+      var t=scText();
+      if(navigator.share){navigator.share({title:'نتيجتي في أبطال الثانوية العامة',text:t,url:SITE}).catch(function(){});return;}
+      window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+    };
+    el('scWa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(scText()),'_blank');};
+    el('scFb').onclick=function(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITE)+'&quote='+encodeURIComponent(scText()),'_blank');};
+    el('scDl').onclick=function(){var a2=document.createElement('a');a2.download='abtal-result.png';a2.href=scDraw().toDataURL('image/png');a2.click();};
+  }
+}
+
 })();
 </script>
 </body>
