@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chemistry 3 · Chemical Equilibrium | قسم اللغات | أبطال الثانوية العامة 2027</title>
+<link rel="stylesheet" href="theme.css?v=7">
+<style>
+html,body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,"Noto Sans Arabic",sans-serif}
+.lg-page{max-width:820px;margin:0 auto;padding:10px 12px 44px;position:relative;z-index:1;
+  --tx:#DCE5EF;--tx2:#AFC0D2;--eqbg:#0A1017;--eqtx:#E2E8F0;--card-soft:#151B23}
+html:not(.dark) .lg-page{--tx:#1F2937;--tx2:#475569;--eqbg:#EEF2F7;--eqtx:#0F172A;--card-soft:#F8FAFC}
+.lg-hero{background:linear-gradient(180deg,rgba(34,211,238,.10),rgba(34,211,238,.02)),var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;margin:6px 0 12px;text-align:center}
+.lg-kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#A5F3FC;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.30);border-radius:999px;padding:4px 10px}
+.lg-eyebrow{direction:ltr;font-size:10.5px;font-weight:800;letter-spacing:.10em;color:#67E8F9;margin:12px 0 4px}
+html:not(.dark) .lg-eyebrow{color:#0E7490}
+.lg-h1{direction:ltr;font-size:30px;font-weight:800;margin:0 0 4px;color:var(--ink);letter-spacing:-.6px;line-height:1.15}
+.lg-h2{direction:ltr;font-size:14.5px;font-weight:700;color:var(--cyan);margin:0}
+.lg-meta{direction:ltr;font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+.lg-meta b{color:#CBD5E1;font-weight:700}
+.idx{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;direction:ltr}
+.idx::-webkit-scrollbar{display:none}
+.idx a{flex:none;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--tx2);text-decoration:none;white-space:nowrap}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 13px;margin:11px 0;direction:ltr;text-align:left}
+.sec-h{display:flex;align-items:center;gap:9px;margin:0 0 8px}
+.sec-n{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.32);color:#A5F3FC;font-size:13px;font-weight:800}
+.sec-h h2{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+.sec-h .pp{font-size:11px;color:var(--muted);font-weight:600;margin-inline-start:auto;white-space:nowrap}
+.sec p{font-size:14px;line-height:1.78;color:var(--tx);margin:8px 0}
+.sec ul,.sec ol{margin:8px 0;padding-inline-start:18px}
+.sec li{font-size:14px;line-height:1.75;color:var(--tx);margin:5px 0}
+.sec b,.sec strong{color:var(--ink);font-weight:700}
+.sec .en{direction:ltr;text-align:left}
+.tbl-wrap{overflow-x:auto;margin:10px -4px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px;direction:ltr;text-align:left}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;line-height:1.55}
+table.tbl th{background:rgba(34,211,238,.09);color:#A5F3FC;font-weight:700;white-space:nowrap}
+table.tbl td b{color:#F8FAFC}
+table.tbl tr:nth-child(even) td{background:rgba(148,163,184,.045)}
+.eq{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.9;background:var(--eqbg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:7px 0;overflow-x:auto;color:var(--eqtx);white-space:pre-wrap;overflow-wrap:break-word}
+.eq .cap{color:var(--tx2);font-family:inherit}
+.note-sm{font-size:11.5px;color:var(--tx2);margin:2px 0 10px}
+.eq em{color:#0891B2;font-style:normal}
+html.dark .eq .cap{color:var(--tx2);font-family:inherit}
+.note-sm{font-size:11.5px;color:var(--tx2);margin:2px 0 10px}
+.eq em{color:#67E8F9}
+.tip{direction:ltr;text-align:left;border-inline-start:3px solid var(--cyan);background:rgba(34,211,238,.07);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;margin:10px 0;color:var(--tx)}
+.tip b{color:#A5F3FC}
+.el{display:flex;gap:8px;margin:7px 0;direction:ltr;text-align:left}
+.el .sym{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.28);color:#A5F3FC;font-weight:800;font-size:13px}
+.el .tx{font-size:13.5px;line-height:1.65;color:var(--tx)}
+
+.srow{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0;padding-bottom:2px}
+.sbadge{flex:none;align-self:flex-start;font-size:11px;font-weight:800;color:#A5F3FC;background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.3);border-radius:8px;padding:3px 7px;margin-top:1px}
+html:not(.dark) .sbadge{color:#0E7490}
+.s1{font-size:12.5px;color:var(--tx2);line-height:1.6}
+.s2c{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.6;font-variant-numeric:tabular-nums}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chips2 span{font-size:12px;background:var(--card-soft);border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--tx)}
+.chips2 span b{color:#A5F3FC;font-weight:800}
+html:not(.dark) .chips2 span b{color:#0E7490}
+.g{font-size:10.5px;color:var(--tx2);font-weight:600}
+.ex{display:block;font-size:10.5px;color:var(--tx2);margin-top:3px;line-height:1.5}
+table.compact{font-size:11px}
+table.compact th,table.compact td{padding:5px 4px}
+table.compact th{font-size:10px;letter-spacing:.01em}
+.ox{border:1px solid var(--line);border-radius:12px;padding:11px 11px 6px;margin:10px 0;background:var(--card-soft)}
+.ox-h{font-size:14px;font-weight:800;color:var(--ink);direction:ltr}
+.ox-h span{font-size:11.5px;font-weight:600;color:var(--tx2);margin-inline-start:6px}
+.ox-l{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#A5F3FC;margin:9px 0 2px;text-transform:uppercase}
+html:not(.dark) .ox-l{color:#0E7490}
+.ox p{font-size:13px;margin:4px 0 6px}
+details.q{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:7px 0}
+details.q summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);line-height:1.6;direction:ltr;text-align:left;list-style:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:before{content:"+ ";color:var(--cyan);font-weight:800}
+details.q[open] summary:before{content:"– "}
+details.q p{font-size:13px;line-height:1.7;color:var(--tx);margin:7px 0 2px;direction:ltr;text-align:left}
+.foot{font-size:12px;color:var(--muted);line-height:1.85;margin:14px 4px 0;text-align:center}
+.foot b{color:#CBD5E1}
+.wm{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22340%22%20height%3D%22180%22%20viewBox%3D%220%200%20340%20180%22%3E%3Cg%20transform%3D%22rotate%28-28%20170%2090%29%22%3E%3Ctext%20x%3D%220%22%20y%3D%22100%22%20font-family%3D%22Tahoma%2CArial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2322D3EE%22%20fill-opacity%3D%220.30%22%3E%D8%A3%D8%A8%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%202027%3C/text%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat;opacity:.5}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"></div>
+<div class="lg-page">
+  <nav class="nav">
+    <a href="./">🏠 الرئيسية</a>
+    <a href="languages.html">قسم اللغات</a>
+    <button class="tg" id="theme" type="button" aria-label="الوضع الليلي"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg></button>
+  </nav>
+  <section class="lg-hero">
+    <span class="lg-kick">قسم اللغات · كيمياء</span>
+    <div class="lg-eyebrow">CHEMISTRY · LANGUAGES SCHOOLS</div>
+    <h1 class="lg-h1">Chemical Equilibrium</h1>
+    <p class="lg-h2">Chapter Three</p>
+    <div class="lg-meta">
+      Third secondary · summarised page by page from the Ministry student book, 2026 / 2027 · <span style="white-space:nowrap">pages 53–80</span>
+    </div>
+  </section>
+
+  <div class="idx">
+    <a href="#s1">1 · Equilibrium</a>
+    <a href="#s2">2 · Complete &amp; reversible</a>
+    <a href="#s3">3 · Rate of reaction</a>
+    <a href="#s4">4 · The six factors</a>
+    <a href="#s5">5 · Mass action</a>
+    <a href="#s6">6 · Kc</a>
+    <a href="#s7">7 · Temperature</a>
+    <a href="#s8">8 · Pressure</a>
+    <a href="#s9">9 · Catalysts &amp; light</a>
+    <a href="#s10">10 · Ionic equilibrium</a>
+    <a href="#s11">11 · Ostwald's law</a>
+    <a href="#s12">12 · H₃O⁺ &amp; OH⁻</a>
+    <a href="#s13">13 · Kw &amp; pH</a>
+    <a href="#s14">14 · Ksp</a>
+    <a href="#s15">15 · Questions</a>
+  </div>
+
+  <!-- 1 -->
+  <section class="sec" id="s1">
+    <div class="sec-h"><span class="sec-n">1</span><h2>When a reaction reaches equilibrium</h2><span class="pp">p. 55</span></div>
+    <p>Leave water in an open vessel and it evaporates until nothing is left. Put the same water in a closed vessel at constant temperature and something else happens: part of it evaporates and part of the vapour condenses back into liquid, and after a while the amount of liquid and the amount of vapour stop changing.</p>
+    <p>That steady state is a <b>physical equilibrium</b>. The two changes have not stopped: evaporation and condensation both carry on, at equal rates, so nothing appears to change. The pressure the vapour exerts above the liquid is its <b>vapour pressure</b>, and the value it settles at when the vapour is in equilibrium with the liquid at that temperature is the <b>saturated vapour pressure</b>.</p>
+    <div class="tip">Equilibrium is <b>dynamic</b>, not frozen. The opposing changes continue at the same rate, which is why the quantities stay constant while the particles keep moving in both directions.</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec" id="s2">
+    <div class="sec-h"><span class="sec-n">2</span><h2>Complete and reversible reactions</h2><span class="pp">pp. 56–57</span></div>
+    <p>In a <b>complete reaction</b> the reaction goes in one direction only, and continues until the reactants are used up:</p>
+    <div class="eq">NaCl + AgNO₃ → AgCl + NaNO₃
+Mg + 2HCl → MgCl₂ + H₂</div>
+    <p>In a <b>reversible reaction</b> the products react together as soon as they are formed and give the reactants back, so both directions run in the same vessel at the same time. The sign ⇌ is written instead of →:</p>
+    <div class="eq">CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O
+<span class="cap">acetic acid + ethyl alcohol ⇌ ethyl acetate + water</span></div>
+    <div class="tip"><b>Dynamic equilibrium:</b> the state reached in a reversible reaction when the rate of the forward reaction equals the rate of the backward reaction, so that the concentrations of the reactants and the products remain constant.</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec" id="s3">
+    <div class="sec-h"><span class="sec-n">3</span><h2>The rate of a chemical reaction</h2><span class="pp">pp. 57–58</span></div>
+    <p>The <b>rate of reaction</b> is the change in the concentration of the reactants in unit time.</p>
+    <div class="eq">rate = change in concentration ÷ time
+unit = mole / litre · second</div>
+    <p>Follow the concentration of a reactant and of a product against time and you get two mirror-image curves (Fig. 3-1 and Fig. 3-2): the reactant curve falls, the product curve rises, and both flatten out once the system has reached equilibrium.</p>
+    <p>Some reactions are over the moment the solutions meet: precipitation, neutralisation, explosives. Others take minutes, days or years: the rusting of iron, the fermentation of sugar, the souring of milk. The rate is what separates one from the other.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="s4">
+    <div class="sec-h"><span class="sec-n">4</span><h2>The six factors that change the rate</h2><span class="pp">pp. 58–59</span></div>
+    <ol>
+      <li>Nature of the reacting substances</li>
+      <li>Concentration of the reactants</li>
+      <li>Temperature</li>
+      <li>Pressure</li>
+      <li>Catalysts</li>
+      <li>Light</li>
+    </ol>
+    <p><b>1 · Nature of the reacting substances.</b> Two things decide it. The <b>type of bonding</b>: an ionic compound is already built of separate ions, so its reactions in solution are fast, while a covalent compound has to break bonds first and is slower. And the <b>surface area</b>: a powdered solid exposes far more surface than the same mass in one lump, so it reacts faster.</p>
+    <p>The other five factors are taken one by one in the sections that follow.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec" id="s5">
+    <div class="sec-h"><span class="sec-n">5</span><h2>2 · Concentration and the law of mass action</h2><span class="pp">pp. 59–60</span></div>
+    <p>The more concentrated the reactants, the more particles there are in the same volume, the more collisions take place between them, and the faster the reaction goes.</p>
+    <p>The relation was stated by <b>Waage and Goldberg</b> as the <b>law of mass action</b>:</p>
+    <div class="tip">At constant temperature, the rate of a chemical reaction is directly proportional to the product of the concentrations of the reacting substances, each raised to the power of the number of its molecules (moles) in the balanced equation.</div>
+    <p>The demonstration in the book is the reaction of iron(III) chloride with ammonium thiocyanate. The solution turns blood red because of the iron(III) thiocyanate formed, and adding more iron(III) chloride deepens the red: more of the product has been formed.</p>
+    <div class="eq">FeCl₃ + 3NH₄SCN ⇌ Fe(SCN)₃ + 3NH₄Cl</div>
+    <p>At that moment the two rates are:</p>
+    <div class="eq">r₁ ∝ [FeCl₃][NH₄SCN]³        r₁ = k₁[FeCl₃][NH₄SCN]³
+r₂ ∝ [Fe(SCN)₃][NH₄Cl]³      r₂ = k₂[Fe(SCN)₃][NH₄Cl]³
+<span class="cap">the square brackets mean concentration in mole / litre; k₁ and k₂ are the rate constants of the forward and the backward reaction</span></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec" id="s6">
+    <div class="sec-h"><span class="sec-n">6</span><h2>The equilibrium constant Kc</h2><span class="pp">pp. 60–61</span></div>
+    <p>At equilibrium the two rates are equal, r₁ = r₂, so the two rate expressions can be put against each other and rearranged:</p>
+    <div class="eq">k₁[FeCl₃][NH₄SCN]³ = k₂[Fe(SCN)₃][NH₄Cl]³
+
+k₁ / k₂ = Kc = [Fe(SCN)₃][NH₄Cl]³ ÷ ( [FeCl₃][NH₄SCN]³ )</div>
+    <p>The ratio k₁/k₂ has a constant value, and it is called the <b>equilibrium constant</b> of the reaction, Kc: the products on top, each raised to its number of moles in the balanced equation, the reactants underneath, raised the same way.</p>
+    <div class="ox">
+      <div class="ox-h">Example <span>p. 60</span></div>
+      <p>Calculate the equilibrium constant of the reaction I₂(g) + H₂(g) ⇌ 2HI(g), provided that the concentrations of I₂, H₂ and HI at equilibrium are 0.221, 0.221 and 1.563 mole / litre respectively.</p>
+      <div class="eq">Kc = [HI]² ÷ ( [H₂][I₂] )
+   = (1.563)² ÷ (0.221 × 0.221) = 50</div>
+    </div>
+    <p>What the size of Kc tells you:</p>
+    <ul>
+      <li><b>Kc &lt; 1</b>: multiplying the product concentrations gives less than multiplying the reactant concentrations, so the reaction does not proceed well towards forming the products and the backward reaction has an effective role. Silver chloride is the example: AgCl(s) ⇌ Ag⁺ + Cl⁻, Kc = 1.7 × 10⁻¹⁰, which is why silver chloride is only sparingly soluble in water.</li>
+      <li><b>Kc &gt; 1</b>: the reaction proceeds almost to its end and the forward reaction is the predominant one, as with hydrogen and chlorine: H₂ + Cl₂ ⇌ 2HCl, Kc = 4.4 × 10³².</li>
+    </ul>
+    <p>Three rules for writing the expression:</p>
+    <ul>
+      <li>Pure water as a solvent, solid substances and precipitates are left out, because their concentrations remain practically constant whatever their quantity.</li>
+      <li>At the same temperature the value of Kc does not change when the concentration of a reactant or a product changes.</li>
+      <li>Its value does depend on temperature, which is the next factor.</li>
+    </ul>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec" id="s7">
+    <div class="sec-h"><span class="sec-n">7</span><h2>3 · Effect of temperature</h2><span class="pp">pp. 61–63</span></div>
+    <p>The effect of temperature is explained by <b>collision theory</b>. Molecules have to collide with each other to react, and only the molecules of very high speed can react, because their kinetic energy is high enough to break the bonds inside them.</p>
+    <div class="tip"><b>Activation energy:</b> the minimum amount of energy that must be gained by a molecule in order to react on collision.<br><b>Activated molecules:</b> the molecules whose kinetic energy equals or exceeds the activation energy.</div>
+    <p>Raising the temperature increases the proportion of activated molecules, and with it the rate of the reaction. The rate of many chemical reactions is doubled by raising the temperature 10 °C.</p>
+    <p>The book's experiment shows what that does to a system that is already at equilibrium. A flask filled with nitrogen dioxide gas, which is reddish brown, is placed in a cooling mixture:</p>
+    <div class="eq">2NO₂(g) ⇌ N₂O₄(g) + heat
+<span class="cap">NO₂ is reddish brown, N₂O₄ is colourless</span></div>
+    <ul>
+      <li>In the <b>cooling mixture</b> the intensity of the colour decreases gradually until the reddish brown disappears.</li>
+      <li>Taken out and kept at <b>room temperature (25 °C)</b>, the reddish brown starts to reappear gradually until the flask returns to its first state.</li>
+      <li>In <b>hot water</b> the colour deepens to a strong reddish brown.</li>
+    </ul>
+    <p>So if an exothermic reaction has reached the equilibrium state, a decrease in temperature forces it to proceed in the forward direction in order to liberate heat. Heating pushes it the other way.</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec" id="s8">
+    <div class="sec-h"><span class="sec-n">8</span><h2>4 · Effect of pressure</h2><span class="pp">pp. 63–64</span></div>
+    <p>In solution the concentration of a substance is given as molarity, written by placing the substance between two square brackets. If the reactants or products are in the gaseous state, the concentration is expressed by their <b>partial pressure</b> instead. Ammonia is prepared in industry from its elements:</p>
+    <div class="eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g) ,  ΔH = −92 kJ</div>
+    <p>Four moles react to form two moles, so forming ammonia is followed by a decrease in the number of moles and therefore a reduction in volume. Applying pressure and cooling was found to increase the rate of ammonia formation. From this: <b>increasing the pressure, or cooling, on a gaseous reaction at equilibrium shifts it in the direction of reducing the volume</b>, that is towards the side with the fewer moles of gas.</p>
+    <p>When the concentrations are written as partial pressures, the equilibrium constant takes the symbol Kp:</p>
+    <div class="eq">Kp = (P_NH₃)² ÷ ( (P_N₂) × (P_H₂)³ )</div>
+    <p>As with Kc, the value of Kp does not change when the partial pressures of the reacting gases change, at the same temperature and total pressure.</p>
+    <div class="ox">
+      <div class="ox-h">Example <span>p. 64</span></div>
+      <p>Calculate the equilibrium constant Kp of the reaction N₂(g) + 2O₂(g) ⇌ 2NO₂(g), provided that the pressures are P_NO₂ = 2 atm, P_O₂ = 1 atm and P_N₂ = 0.2 atm.</p>
+      <div class="eq">Kp = (P_NO₂)² ÷ ( (P_N₂) × (P_O₂)² )
+   = (2)² ÷ (0.2 × 1²) = 20
+∴ the equilibrium constant = 20</div>
+    </div>
+    <div class="tip"><b>Le Chatelier's principle:</b> if a change occurs in any of the conditions of a system at equilibrium, such as concentration, pressure or temperature, the system shifts in the direction that decreases or cancels the effect of that change.</div>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec" id="s9">
+    <div class="sec-h"><span class="sec-n">9</span><h2>5 · Catalysts, and 6 · Effect of light</h2><span class="pp">pp. 64–65</span></div>
+    <p>Slow reactions go faster on heating, but in industry that is very expensive: the fuel costs are added to the price of the product. Chemists found that slow reactions can be accelerated by certain substances that increase the rate without raising the temperature.</p>
+    <div class="tip"><b>Catalyst:</b> a substance that, in a small amount, causes a change in the rate of a chemical reaction without itself being changed and without changing the position of equilibrium.</div>
+    <p>A catalyst decreases the <b>activation energy</b> of the reaction and increases the rate of the forward and the backward reaction at the same time, so the system reaches equilibrium sooner without the equilibrium moving.</p>
+    <ul>
+      <li>Catalysts are used in more than 90% of industrial processes, such as the food and petrochemical industries.</li>
+      <li>They are used in the catalytic converter of a car, which converts the gaseous combustion products that cause air pollution into safe products.</li>
+      <li>Catalysts are metals, metal oxides or compounds. <b>Enzymes</b> are protein molecules produced in the living cells and act as catalysts in many biological and industrial processes.</li>
+    </ul>
+    <p><b>6 · Effect of light.</b> Some chemical reactions are affected by light. Photosynthesis is the example: chlorophyll in plants absorbs light and forms carbohydrates in the presence of carbon dioxide and water.</p>
+    <p>Photographic film contains silver bromide in a gelatinous layer. When light falls on it, positive silver ions accept electrons from negative bromide ions and are converted to silver metal, and the bromine is absorbed in the gelatinous layer. The increase in light intensity goes with an increase in the amount of silver formed:</p>
+    <div class="eq">Ag⁺ + e⁻ → Ag</div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="s10">
+    <div class="sec-h"><span class="sec-n">10</span><h2>Ionic equilibrium · strong and weak electrolytes</h2><span class="pp">pp. 66–68</span></div>
+    <p>Some solid materials, sodium chloride for one, ionize completely into positive and negative ions when they dissolve in water, and their solutions are good conductors of electricity. These are the <b>ionic compounds</b>, whose ions are bonded by electrostatic attraction. <b>Covalent compounds</b> with polar covalent bonds between their atoms, such as hydrogen chloride gas and pure acetic acid, ionize in the presence of water: hydrogen chloride about 100%, acetic acid very slightly. Three experiments in the book show it.</p>
+    <div class="ox">
+      <div class="ox-h">Experiment 1</div>
+      <p>Test the electrical conductivity of pure (glacial) acetic acid and of hydrogen chloride gas dissolved in benzene, with the apparatus of Fig. 3-5. The lamp does not light in either case, which means neither solution contains ions that conduct the current.</p>
+    </div>
+    <div class="ox">
+      <div class="ox-h">Experiment 2</div>
+      <p>Dissolve 0.1 mole of hydrogen chloride gas in 1 L of water, and 0.1 mole of pure acetic acid in 1 L of water, so the two acidic solutions have equal concentrations. Test their conductivity: the lamp lights strongly with hydrochloric acid and gives faint light with acetic acid, which means the first solution contains more ions than the other.</p>
+    </div>
+    <div class="ox">
+      <div class="ox-h">Experiment 3</div>
+      <p>Dilute the two solutions from 0.01 mol/L to 0.001 mol/L and watch the strength of the illumination. With hydrochloric acid the illumination does not change; with acetic acid it increases.</p>
+    </div>
+    <p>So hydrogen chloride ionizes completely in water and acetic acid only very slightly. That is why the first solution conducts well and the second badly. Dilution does not affect the ionization of hydrochloric acid, while the ionization of acetic acid increases with dilution, which means there are un-ionized molecules in that solution:</p>
+    <div class="eq">HCl(g) → H⁺(aq) + Cl⁻(aq)
+CH₃COOH(aq) ⇌ CH₃COO⁻(aq) + H⁺(aq)</div>
+    <p>The ionization constants of some weak acids, for illustration only:</p>
+    <div class="tbl-wrap"><table class="tbl compact">
+      <tr><th>Acid</th><th>Chemical formula</th><th>Ionization constant (Ka)</th></tr>
+      <tr><td>Sulphurous acid</td><td>H₂SO₃</td><td>1.7 × 10⁻²</td></tr>
+      <tr><td>Hydrofluoric acid</td><td>HF</td><td>6.7 × 10⁻⁴</td></tr>
+      <tr><td>Nitrous acid</td><td>HNO₂</td><td>5.1 × 10⁻⁴</td></tr>
+      <tr><td>Acetic acid</td><td>CH₃COOH</td><td>1.8 × 10⁻⁵</td></tr>
+      <tr><td>Carbonic acid</td><td>H₂CO₃</td><td>4.4 × 10⁻⁷</td></tr>
+      <tr><td>Boric acid</td><td>H₃BO₃</td><td>5.8 × 10⁻¹⁰</td></tr>
+    </table></div>
+    <p><b>The hydronium ion.</b> There is no free hydrogen ion (proton) produced from the ionization of an acid in its aqueous solution, because the proton is attracted to the lone pair of electrons on the oxygen atom of the water molecule and combines with it by a co-ordinate bond. This hydrated proton is the <b>hydronium ion</b>, H₃O⁺:</p>
+    <div class="eq">HCl(g) + H₂O(l) → H₃O⁺(aq) + Cl⁻(aq)</div>
+    <p>Four definitions carry the rest of the chapter:</p>
+    <ul>
+      <li><b>Ionization:</b> a process in which un-ionized molecules are changed into ions.</li>
+      <li><b>Complete ionization:</b> a process in which all the un-ionized molecules are changed into ions, and this happens in strong electrolytes.</li>
+      <li><b>Incomplete (weak) ionization:</b> a process in which a small part of the un-ionized molecules is changed into ions, and this happens in weak electrolytes. Two opposite processes are then always present in the solution: the dissociation of molecules into ions, and the combination of ions to give molecules.</li>
+      <li><b>Ionic equilibrium:</b> the equilibrium arising between the molecules of a weak electrolyte and the ions resulting from it.</li>
+    </ul>
+    <div class="eq">AB ⇌ A⁺ + B⁻
+<span class="cap">weak electrolyte ⇌ free ions</span></div>
+    <p>The law of mass action cannot be applied to a strong electrolytic solution, because it is completely ionized.</p>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="s11">
+    <div class="sec-h"><span class="sec-n">11</span><h2>Ostwald's law and the degree of ionization</h2><span class="pp">pp. 69–71</span></div>
+    <p>Ostwald found the relation between the <b>degree of ionization</b> α and the concentration C in mol/L for the solutions of weak electrolytes. Take one mole of a weak monoprotic acid HA that dissociates in water:</p>
+    <div class="eq">HA ⇌ H⁺ + A⁻
+
+Ka = [H⁺][A⁻] ÷ [HA]</div>
+    <p>[H⁺], [A⁻] and [HA] are the concentrations of the ions produced and of the un-ionized acid at equilibrium, and Ka is the equilibrium constant of ionization. The degree of dissociation is:</p>
+    <div class="eq">degree of dissociation = number of dissociated moles ÷ total number of moles before dissociation</div>
+    <p>If the number of dissociated moles is α mole, then (1 − α) mole of HA stays un-ionized and α mole of H⁺ and α mole of A⁻ are produced. With concentration = number of moles ÷ volume in litres, the concentrations at equilibrium are (1 − α)/V for HA and α/V for each of the two ions. Substitution in the equation of mass action gives:</p>
+    <div class="eq">Ka = (α/V)(α/V) ÷ [ (1 − α)/V ] = α² ÷ [ V(1 − α) ]</div>
+    <p>This relation is <b>Ostwald's law for dilution</b>: the quantitative relation between the degree of ionization and the dilution. At constant temperature the degree of ionization increases by dilution while Ka remains constant. In a weak electrolyte α is small and can be neglected, so (1 − α) is considered approximately one and the relation becomes:</p>
+    <div class="eq">Ka = α² / V
+and since Ca = 1/V mole / litre:   Ka = α² × Ca
+∴  α = √( Ka ÷ Ca )</div>
+    <p>Increasing the dilution, which means decreasing the concentration, causes an increase in the degree of dissociation, and the reverse.</p>
+    <div class="ox">
+      <div class="ox-h">Example <span>p. 71</span></div>
+      <p>Calculate the degree of dissociation in a 0.1 molar hydrocyanic acid (HCN) solution at 25 °C, provided that the equilibrium constant of the acid is Ka = 7.2 × 10⁻¹⁰.</p>
+      <div class="eq">HCN(aq) + H₂O(l) ⇌ H₃O⁺(aq) + CN⁻(aq)
+
+Ka = α² × C
+7.2 × 10⁻¹⁰ = α² × 0.1
+∴ α² = (7.2 × 10⁻¹⁰) ÷ 0.1 = 72 × 10⁻¹⁰
+α = √(72 × 10⁻¹⁰) = 8.5 × 10⁻⁵</div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec" id="s12">
+    <div class="sec-h"><span class="sec-n">12</span><h2>[H₃O⁺] of a weak acid and [OH⁻] of a weak base</h2><span class="pp">pp. 71–73</span></div>
+    <p>A weak acid such as acetic acid of concentration Ca dissociates in water according to:</p>
+    <div class="eq">CH₃COOH(aq) + H₂O(l) ⇌ CH₃COO⁻(aq) + H₃O⁺(aq)
+
+Ka = [CH₃COO⁻][H₃O⁺] ÷ [CH₃COOH]</div>
+    <p>The quantity of acetate ion released equals the quantity of hydronium ion produced, so [H₃O⁺] = [CH₃COO⁻] and the constant becomes Ka = [H₃O⁺]² ÷ [CH₃COOH]. The acid is weak, so the amount dissociated α is small and can be neglected: the concentration of acetic acid at equilibrium (Ca − α) equals the original concentration Ca. Therefore:</p>
+    <div class="eq">Ka = [H₃O⁺]² ÷ Ca      ∴  [H₃O⁺] = √( Ca × Ka )</div>
+    <div class="ox">
+      <div class="ox-h">Example <span>p. 72</span></div>
+      <p>Calculate the hydrogen ion concentration in 0.1 molar acetic acid solution at 25 °C, provided that the equilibrium constant of the acid is 1.8 × 10⁻⁵.</p>
+      <div class="eq">[H₃O⁺] = √( Ca × Ka )
+       = √( 1.8 × 10⁻⁵ × 0.1 ) = 1.342 × 10⁻³ molar</div>
+    </div>
+    <p><b>Hydroxyl ion of weak bases.</b> Partially ionized bases in aqueous solutions are the weak bases, and the concentration of the hydroxyl ion is calculated by the same method. When ammonia, a weak base, is dissolved in water:</p>
+    <div class="eq">NH₃(g) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)
+
+Kb = [NH₄⁺][OH⁻] ÷ [NH₃] = 1.8 × 10⁻⁵</div>
+    <p>One mole of NH₄⁺ and one mole of OH⁻ are formed, so [NH₄⁺] = [OH⁻]. Since the dissociation constant of ammonia is small, only a small portion of the ammonia dissociates and at equilibrium the concentration of the remaining ammonia equals the original concentration Cb:</p>
+    <div class="eq">Kb = [OH⁻]² ÷ Cb      ∴  [OH⁻] = √( Cb × Kb )</div>
+  </section>
+
+  <!-- 13 -->
+  <section class="sec" id="s13">
+    <div class="sec-h"><span class="sec-n">13</span><h2>Ionization of water, Kw and pH</h2><span class="pp">pp. 73–76</span></div>
+    <p>Pure water is a very poor conductor of electricity, but some conductivity is detected, so some ionization of water must take place:</p>
+    <div class="eq">2H₂O(l) ⇌ H₃O⁺(aq) + OH⁻(aq)
+<span class="cap">written more simply:</span>
+H₂O(l) ⇌ H⁺(aq) + OH⁻(aq)
+
+Kw = [H⁺][OH⁻] ÷ [H₂O] = 10⁻¹⁴</div>
+    <p>The number of un-ionized water molecules can be considered a constant value, so the relation is rewritten as:</p>
+    <div class="eq">Kw = [H⁺][OH⁻] = 10⁻¹⁴</div>
+    <p>Water is neutral, so the concentration of H⁺ responsible for the acidic properties equals the concentration of OH⁻ responsible for the basic properties:</p>
+    <div class="eq">Kw = [10⁻⁷][10⁻⁷] = 10⁻¹⁴</div>
+    <div class="tip"><b>Ionic product of water (Kw):</b> the result of multiplying the concentration of the hydrogen ion [H⁺] and the hydroxide ion [OH⁻] produced from the ionization, and it equals 1 × 10⁻¹⁴, which is a constant value.</div>
+    <p>If the concentration of the hydrogen ion increases, the concentration of the hydroxyl ion decreases by the same amount, so knowing one of the two gives the other.</p>
+    <p><b>pH value.</b> It is the negative logarithm of the concentration of the hydrogen ion (to base 10):</p>
+    <div class="eq">pH = −log [H₃O⁺]        the symbol (p) means (−log)</div>
+    <p>This is a way of expressing the degree of acidity or alkalinity of an aqueous solution. Taking the negative logarithm of the ionic product of water:</p>
+    <div class="eq">−log Kw = (−log [H⁺]) + (−log [OH⁻]) = −log 10⁻¹⁴
+∴ pKw = pH + pOH = 14</div>
+    <p>In a neutral solution pH = 7 and pOH = 7. A solution of pH 5 has pOH = 9, and a solution of pH 8 has pOH = 6. So for acidic solutions pH is &lt; 7 and pOH is &gt; 7, and for basic solutions pH is &gt; 7 and pOH is &lt; 7.</p>
+    <p>The pH values of some solutions, as the book's table gives them (for illustration only):</p>
+    <div class="tbl-wrap"><table class="tbl compact">
+      <tr><th>Substance</th><th>pH</th></tr>
+      <tr><td>1 molar solution of HCl</td><td>Zero</td></tr>
+      <tr><td>0.1 molar solution of HCl</td><td>1.0</td></tr>
+      <tr><td>Gastric solution</td><td>1.6 – 1.8</td></tr>
+      <tr><td>Lemon juice</td><td>2.3</td></tr>
+      <tr><td>Acetic acid (vinegar)</td><td>2.9</td></tr>
+      <tr><td>Orange juice</td><td>3.5</td></tr>
+      <tr><td>Grape juice</td><td>4.0</td></tr>
+      <tr><td>Tomato juice</td><td>4.2</td></tr>
+      <tr><td>Coffee</td><td>5.0</td></tr>
+      <tr><td>Rain water</td><td>6.2</td></tr>
+      <tr><td>Milk</td><td>6.3 – 6.6</td></tr>
+      <tr><td>Urine</td><td>5.5 – 7</td></tr>
+      <tr><td>Neutral pure water</td><td>7.0</td></tr>
+      <tr><td>Saliva</td><td>6.2 – 7.4</td></tr>
+      <tr><td>Blood</td><td>7.35 – 7.45</td></tr>
+      <tr><td>Sea water</td><td>8.4</td></tr>
+      <tr><td>Bile juice</td><td>7.8 – 8.6</td></tr>
+      <tr><td>Magnesia emulsion</td><td>10.5</td></tr>
+      <tr><td>0.1 molar solution of ammonia</td><td>11.0</td></tr>
+      <tr><td>Washing soda</td><td>12.0</td></tr>
+      <tr><td>0.1 molar solution of sodium hydroxide</td><td>13.0</td></tr>
+      <tr><td>1 molar solution of sodium hydroxide</td><td>14.0</td></tr>
+    </table></div>
+    <p>The instrument used to measure pH is the <b>pH meter</b> (Fig. 3-6).</p>
+  </section>
+
+  <!-- 14 -->
+  <section class="sec" id="s14">
+    <div class="sec-h"><span class="sec-n">14</span><h2>Solubility product Ksp</h2><span class="pp">pp. 76–77</span></div>
+    <p>At a certain temperature every solid salt has a certain limit for being soluble in water. When it reaches that limit, a dynamic equilibrium state is established between the solid substance (the solute) and the solution (the solvent), and the solution is then a <b>saturated solution</b>.</p>
+    <p>Solubility of solid salts in water varies widely: the solubility of potassium nitrate KNO₃ in water is 31.6 g / 100 ml at 20 °C, while the solubility of silver chloride in water at the same temperature is 0.0016 g / 100 ml. The concentration of the saturated solution of a sparingly soluble salt at a certain temperature is known as the <b>degree of solubility</b>.</p>
+    <p>For the sparingly soluble lead(II) bromide PbBr₂ dissolving in water:</p>
+    <div class="eq">PbBr₂(s) ⇌ Pb²⁺(aq) + 2Br⁻(aq)</div>
+    <p>The law of mass action can be applied here, so the equilibrium constant is:</p>
+    <div class="eq">K = [Pb²⁺][Br⁻]² ÷ [PbBr₂]</div>
+    <p>The concentration of the solid PbBr₂ remains almost constant, so it is left out:</p>
+    <div class="eq">Ksp = [Pb²⁺][Br⁻]²</div>
+    <div class="tip"><b>Solubility product:</b> for any sparingly soluble ionic compound, it is the product of multiplying the concentration of its ions (expressed as mole / litre), raised to the power of the number of ions, which exist in equilibrium with its saturated solution.</div>
+    <div class="ox">
+      <div class="ox-h">Example <span>p. 77</span></div>
+      <p>If the degree of solubility of silver sulphate (Ag₂SO₄) is 1.4 × 10⁻² mole / litre, calculate the solubility product of Ag₂SO₄.</p>
+      <div class="eq">Ag₂SO₄ ⇌ 2Ag⁺  +  SO₄²⁻
+1 mol       2 mol      1 mol
+1.4×10⁻²    2 × 1.4×10⁻²   1.4×10⁻²
+
+Ksp = [Ag⁺]² [SO₄²⁻]
+    = (2 × 1.4×10⁻²)² × (1.4×10⁻²) = 1.0976 × 10⁻⁵</div>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="sec" id="s15">
+    <div class="sec-h"><span class="sec-n">15</span><h2>End-of-chapter questions</h2><span class="pp">pp. 78–80</span></div>
+    <p>These are the evaluation questions of the chapter as the book sets them, with the section that answers each one.</p>
+    <details class="q"><summary>Q1 · Define each of the following</summary><p>1- Chemical equilibrium · 2- Pressure of saturated water vapour in air · 3- Complete reactions · 4- Reversible reactions · 5- Rate of reaction · 6- Catalyst · 7- Law of mass action · 8- Le Chatelier's principle · 9- Solubility product · 10- Ionic product of water · 11- pH · 12- Ostwald law. <span class="g">Sections 1–14 define every one of them.</span></p></details>
+    <details class="q"><summary>Q2 · Put the letter (R) in front of reversible reactions and the letter (C) in front of complete reactions</summary><p>a- NaOH + HCl → NaCl + H₂O · b- AgNO₃ + BaCl₂ → 2AgCl + Ba(NO₃)₂ · c- 2Cu(NO₃)₂ → 2CuO + 4NO₂ + O₂ · d- CO₂ + H₂O ⇌ CO₂ + H₂ (in a closed vessel). <span class="g">Section 2.</span></p></details>
+    <details class="q"><summary>Q3 · Write on</summary><p>a- The rate of chemical reaction and the factors affecting it. · b- Equilibrium reaction and the factors affecting it. <span class="g">Sections 3 to 9.</span></p></details>
+    <details class="q"><summary>Q4 · How does each of the following changes affect the concentration of hydrogen in this equilibrium system</summary><p>H₂(g) + CO₂(g) ⇌ H₂O(g) + CO(g), ΔH = 41.1 kJ<br>a- Addition of more CO₂ gas. · b- Addition of more water vapour. · c- Addition of a catalyst. · d- Increase the temperature. · e- Decrease the vessel volume. <span class="g">Sections 6, 7 and 8.</span></p></details>
+    <details class="q"><summary>Q5 · In which of these reactions do you expect an increase in % dissociation by increasing the temperature</summary><p>NO(g) ⇌ ½N₂(g) + ½O₂(g), ΔH = (−) · SO₃(g) ⇌ SO₂(g) + ½O₂(g), ΔH = (+) · N₂H₄(g) ⇌ N₂(g) + 2H₂(g), ΔH = (−). <span class="g">Section 7: heating drives an endothermic direction forward.</span></p></details>
+    <details class="q"><summary>Q6 · Which of the following solutions is acidic, alkaline or neutral</summary><p>a- A solution of pH 3.5 · b- A solution of pH 7.0 · c- A solution of pH 4.0 · d- A solution of pH 12.0. <span class="g">Section 13.</span></p></details>
+    <details class="q"><summary>Q7 · Write the scientific expression indicated by each sentence</summary><p>a- Reactions which proceed in both the forward and the backward directions, and the reactants and products are continuously present in the reaction medium. · b- The change in the concentration of the reactants per unit time. · c- At constant temperature, the rate of a chemical reaction is directly proportional to the product of the multiplication of the reactants' concentrations raised to the power of the number of molecules. · d- If any of the factors affecting a system under equilibrium, such as pressure, concentration or temperature, undergoes change, the equilibrium shifts in the direction that opposes this change.</p></details>
+    <details class="q"><summary>Q14 · Fill the empty spaces in the table, provided that the ionic product of water Kw = 1 × 10⁻¹⁴ at 25 °C</summary><p>Row 1: [H⁺] = 1 × 10⁻¹¹, find [OH⁻], pH and pOH. · Row 2: [OH⁻] = 1 × 10⁻³, find [H⁺], pH and pOH. · Row 3: pH = 6, find [H⁺], [OH⁻] and pOH. · Row 4: pOH = 12, find [H⁺], [OH⁻] and pH. <span class="g">Section 13: Kw = [H⁺][OH⁻] and pH + pOH = 14.</span></p></details>
+    <details class="q"><summary>Q15 · Solubility product of barium sulphate</summary><p>If the solubility product of barium sulphate (BaSO₄) is Ksp = 1.1 × 10⁻¹⁰, calculate the concentration of [Ba²⁺] in a saturated solution. <span class="g">Section 14: BaSO₄ gives one Ba²⁺ per formula unit, so [Ba²⁺] = √Ksp.</span></p></details>
+    <details class="q"><summary>Q16 · Solubility product of silver chloride</summary><p>If the degree of solubility of silver chloride (AgCl) is 10⁻⁵ mole / litre, calculate the solubility product. <span class="g">Section 14.</span></p></details>
+  </section>
+
+  <div class="foot">
+    <b>Source:</b> Chemistry student book, third secondary, Ministry of Education, 2026/2027 · Chapter Three, pages 53–80<br>
+    قسم اللغات · أبطال الثانوية العامة 2027
+  </div>
+  </div>
+</div>
+<script>(function(){try{var h=document.documentElement,k='abtal-theme',v=localStorage.getItem(k);if(!v)v=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';function ap(x){h.classList.toggle('dark',x==='dark');var b=document.getElementById('theme');if(b)b.setAttribute('aria-label',x==='dark'?'الوضع النهاري':'الوضع الليلي');}ap(v);var b=document.getElementById('theme');if(b)b.addEventListener('click',function(){v=h.classList.contains('dark')?'light':'dark';try{localStorage.setItem(k,v)}catch(e){}ap(v);});}catch(e){}})();</script>
+</body>
+</html>
