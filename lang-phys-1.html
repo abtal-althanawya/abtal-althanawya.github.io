@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics 1 · Electric Current and Ohm's Law | قسم اللغات | أبطال الثانوية العامة 2027</title>
+<link rel="stylesheet" href="theme.css?v=7">
+<style>
+html,body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,"Noto Sans Arabic",sans-serif}
+.lg-page{max-width:820px;margin:0 auto;padding:10px 12px 44px;position:relative;z-index:1;
+  --tx:#DCE5EF;--tx2:#AFC0D2;--eqbg:#0A1017;--eqtx:#E2E8F0;--card-soft:#151B23}
+html:not(.dark) .lg-page{--tx:#1F2937;--tx2:#475569;--eqbg:#EEF2F7;--eqtx:#0F172A;--card-soft:#F8FAFC}
+.lg-hero{background:linear-gradient(180deg,rgba(34,211,238,.10),rgba(34,211,238,.02)),var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;margin:6px 0 12px;text-align:center}
+.lg-kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#A5F3FC;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.30);border-radius:999px;padding:4px 10px}
+.lg-eyebrow{direction:ltr;font-size:10.5px;font-weight:800;letter-spacing:.10em;color:#67E8F9;margin:12px 0 4px}
+html:not(.dark) .lg-eyebrow{color:#0E7490}
+.lg-h1{direction:ltr;font-size:30px;font-weight:800;margin:0 0 4px;color:var(--ink);letter-spacing:-.6px;line-height:1.15}
+.lg-h2{direction:ltr;font-size:14.5px;font-weight:700;color:var(--cyan);margin:0}
+.lg-meta{direction:ltr;font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+.lg-meta b{color:#CBD5E1;font-weight:700}
+.idx{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;direction:ltr}
+.idx::-webkit-scrollbar{display:none}
+.idx a{flex:none;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--tx2);text-decoration:none;white-space:nowrap}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 13px;margin:11px 0;direction:ltr;text-align:left}
+.sec-h{display:flex;align-items:center;gap:9px;margin:0 0 8px}
+.sec-n{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.32);color:#A5F3FC;font-size:13px;font-weight:800}
+.sec-h h2{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+.sec-h .pp{font-size:11px;color:var(--muted);font-weight:600;margin-inline-start:auto;white-space:nowrap}
+.sec p{font-size:14px;line-height:1.78;color:var(--tx);margin:8px 0}
+.sec ul,.sec ol{margin:8px 0;padding-inline-start:18px}
+.sec li{font-size:14px;line-height:1.75;color:var(--tx);margin:5px 0}
+.sec b,.sec strong{color:var(--ink);font-weight:700}
+.sec .en{direction:ltr;text-align:left}
+.tbl-wrap{overflow-x:auto;margin:10px -4px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px;direction:ltr;text-align:left}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;line-height:1.55}
+table.tbl th{background:rgba(34,211,238,.09);color:#A5F3FC;font-weight:700;white-space:nowrap}
+table.tbl td b{color:#F8FAFC}
+table.tbl tr:nth-child(even) td{background:rgba(148,163,184,.045)}
+.eq{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.9;background:var(--eqbg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:7px 0;overflow-x:auto;color:var(--eqtx);white-space:pre-wrap;overflow-wrap:break-word}
+.eq .cap{color:var(--tx2);font-family:inherit}
+.note-sm{font-size:11.5px;color:var(--tx2);margin:2px 0 10px}
+.eq em{color:#0891B2;font-style:normal}
+html.dark .eq .cap{color:var(--tx2);font-family:inherit}
+.note-sm{font-size:11.5px;color:var(--tx2);margin:2px 0 10px}
+.eq em{color:#67E8F9}
+.tip{direction:ltr;text-align:left;border-inline-start:3px solid var(--cyan);background:rgba(34,211,238,.07);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;margin:10px 0;color:var(--tx)}
+.tip b{color:#A5F3FC}
+.el{display:flex;gap:8px;margin:7px 0;direction:ltr;text-align:left}
+.el .sym{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.28);color:#A5F3FC;font-weight:800;font-size:13px}
+.el .tx{font-size:13.5px;line-height:1.65;color:var(--tx)}
+
+.srow{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0;padding-bottom:2px}
+.sbadge{flex:none;align-self:flex-start;font-size:11px;font-weight:800;color:#A5F3FC;background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.3);border-radius:8px;padding:3px 7px;margin-top:1px}
+html:not(.dark) .sbadge{color:#0E7490}
+.s1{font-size:12.5px;color:var(--tx2);line-height:1.6}
+.s2c{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.6;font-variant-numeric:tabular-nums}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chips2 span{font-size:12px;background:var(--card-soft);border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--tx)}
+.chips2 span b{color:#A5F3FC;font-weight:800}
+html:not(.dark) .chips2 span b{color:#0E7490}
+.g{font-size:10.5px;color:var(--tx2);font-weight:600}
+.ex{display:block;font-size:10.5px;color:var(--tx2);margin-top:3px;line-height:1.5}
+table.compact{font-size:11px}
+table.compact th,table.compact td{padding:5px 4px}
+table.compact th{font-size:10px;letter-spacing:.01em}
+.ox{border:1px solid var(--line);border-radius:12px;padding:11px 11px 6px;margin:10px 0;background:var(--card-soft)}
+.ox-h{font-size:14px;font-weight:800;color:var(--ink);direction:ltr}
+.ox-h span{font-size:11.5px;font-weight:600;color:var(--tx2);margin-inline-start:6px}
+.ox-l{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#A5F3FC;margin:9px 0 2px;text-transform:uppercase}
+html:not(.dark) .ox-l{color:#0E7490}
+.ox p{font-size:13px;margin:4px 0 6px}
+details.q{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:7px 0}
+details.q summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);line-height:1.6;direction:ltr;text-align:left;list-style:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:before{content:"+ ";color:var(--cyan);font-weight:800}
+details.q[open] summary:before{content:"– "}
+details.q p{font-size:13px;line-height:1.7;color:var(--tx);margin:7px 0 2px;direction:ltr;text-align:left}
+.foot{font-size:12px;color:var(--muted);line-height:1.85;margin:14px 4px 0;text-align:center}
+.foot b{color:#CBD5E1}
+.wm{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22340%22%20height%3D%22180%22%20viewBox%3D%220%200%20340%20180%22%3E%3Cg%20transform%3D%22rotate%28-28%20170%2090%29%22%3E%3Ctext%20x%3D%220%22%20y%3D%22100%22%20font-family%3D%22Tahoma%2CArial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2322D3EE%22%20fill-opacity%3D%220.30%22%3E%D8%A3%D8%A8%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%202027%3C/text%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat;opacity:.5}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"></div>
+<div class="lg-page">
+  <nav class="nav">
+    <a href="./">🏠 الرئيسية</a>
+    <a href="languages.html">قسم اللغات</a>
+    <button class="tg" id="theme" type="button" aria-label="الوضع الليلي"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg></button>
+  </nav>
+  <section class="lg-hero">
+    <span class="lg-kick">قسم اللغات · فيزياء</span>
+    <div class="lg-eyebrow">PHYSICS · LANGUAGES SCHOOLS</div>
+    <h1 class="lg-h1">Electric Current and Ohm's Law</h1>
+    <p class="lg-h2">Chapter One</p>
+    <div class="lg-meta">
+      Third secondary · summarised page by page from the Ministry student book, 2026 / 2027 · <span style="white-space:nowrap">pages 7–28</span>
+    </div>
+  </section>
+
+  <div class="idx">
+    <a href="#s1">1 · The basics</a>
+    <a href="#s2">2 · Ohm's law</a>
+    <a href="#s3">3 · Series</a>
+    <a href="#s4">4 · Parallel</a>
+    <a href="#s5">5 · Closed circuit</a>
+    <a href="#s6">6 · emf &amp; terminal V</a>
+    <a href="#s7">7 · Examples</a>
+    <a href="#s8">8 · Kirchhoff 1</a>
+    <a href="#s9">9 · Kirchhoff 2</a>
+    <a href="#s10">10 · Kirchhoff examples</a>
+    <a href="#s11">11 · In a nutshell</a>
+    <a href="#s12">12 · Questions</a>
+  </div>
+
+  <section class="sec" id="s1">
+    <div class="sec-h"><div class="sec-n">1</div><h2>The quantities the chapter builds on</h2><div class="pp">pp. 8–9</div></div>
+    <p>The chapter starts from what you already know. Every law that follows stands on these six ideas.</p>
+    <ol>
+      <li><b>Electric current</b> is a flow of electric charges in a conducting material.</li>
+      <li><b>The intensity of the current</b> I = Q / t, where Q is the quantity of electricity in coulomb (C), t is the time in second (s) and I is in ampere (A). So 1 A = 1 C/s.</li>
+      <li><b>The potential difference</b> between two points V = W / Q, where W is the work done in joule (J) and V is the potential difference in volt (V). So 1 V = 1 J/C.</li>
+      <li><b>The emf of a source</b> is the total work done to transfer a unit charge (one coulomb) throughout the circuit, outside the source and inside it. Its unit is the volt.</li>
+      <li><b>The resistance</b> R is the opposition to the flow of the electric current, measured in ohm (Ω). It depends on the length of the conductor, its cross-sectional area and its material at constant temperature, and it is given by R = ρₑ ℓ / A, where ℓ is the length in metre (m), A is the cross-sectional area in square metre (m²) and ρₑ is the resistivity in ohm metre (Ω·m).</li>
+      <li><b>The electrical conductivity</b> σ of a material, in (Ω⁻¹·m⁻¹), is the reciprocal of the resistivity.</li>
+    </ol>
+    <div class="eq">
+I = Q / t        1 A = 1 C / s<br>
+V = W / Q        1 V = 1 J / C<br>
+R = ρₑ · ℓ / A<br>
+σ = 1 / ρₑ
+    </div>
+    <div class="tip"><b>Two ways of measuring the same thing.</b> R = ρₑ ℓ / A looks at the conductor's shape and material. R = V / I (next section) measures the resistance from the current and the voltage. The two are used side by side in this chapter.</div>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="sec-h"><div class="sec-n">2</div><h2>Ohm's law and the conventional direction</h2><div class="pp">p. 9</div></div>
+    <p><b>Ohm's law:</b> the current intensity in a conductor is directly proportional to the potential difference across its terminals at a constant temperature.</p>
+    <div class="eq">V = I R</div>
+    <p><b>The conventional direction of the current:</b> as a convention, the direction of flow of the electric current always goes from the positive terminal to the negative terminal outside the source in a closed electric circuit. It is opposite to the direction of motion of the electrons.</p>
+    <div class="tip"><b>Read the condition with the law.</b> Ohm's law is stated for a conductor at a constant temperature. Keep that condition in mind every time you use V = I R.</div>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="sec-h"><div class="sec-n">3</div><h2>Connecting resistors: series</h2><div class="pp">pp. 9–10</div></div>
+    <p><b>Why connect in series?</b> To obtain a higher resistance from a group of resistors.</p>
+    <p>The resistors are connected one after the other (Fig 1-1), and the group is put in a circuit with a battery, an ammeter, a rheostat (variable resistor) and a switch. The rheostat is adjusted so that a suitable current I passes. The voltage difference across each resistor is measured (V₁ across R₁, V₂ across R₂, V₃ across R₃) together with the total voltage V.</p>
+    <p>The total voltage is the sum of the voltage differences across the resistors:</p>
+    <div class="eq">
+V′ = V₁ + V₂ + V₃<br>
+V₁ = I R₁ , V₂ = I R₂ , V₃ = I R₃<br>
+I R′ = I R₁ + I R₂ + I R₃<br>
+R′ = R₁ + R₂ + R₃        (1-1)
+    </div>
+    <p>So the equivalent resistance of a group of resistors connected in series equals the sum of their resistances. The largest resistance in the combination determines the total resistance in a series connection.</p>
+    <p>If N resistances are connected in series, each equal to R:</p>
+    <div class="eq">R′ = N R        (1-2)</div>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="sec-h"><div class="sec-n">4</div><h2>Connecting resistors: parallel</h2><div class="pp">pp. 11–12</div></div>
+    <p><b>Why connect in parallel?</b> To obtain a small resistance out of a bunch of large resistances.</p>
+    <p>Each resistor is connected between the same two points (Fig 1-3), so the voltage difference V is the same across every branch. The total current I in the main circuit is measured by the ammeter and the current in each branch is measured too (I₁ in R₁, I₂ in R₂, I₃ in R₃).</p>
+    <p>In a parallel connection the total current is determined by the smallest resistance. This case is similar to the flow of water in pipes.</p>
+    <div class="eq">
+I = V / R′ , I₁ = V / R₁ , I₂ = V / R₂ , I₃ = V / R₃<br>
+I = I₁ + I₂ + I₃<br>
+V / R′ = V / R₁ + V / R₂ + V / R₃<br>
+1 / R′ = 1 / R₁ + 1 / R₂ + 1 / R₃        (1-3)
+    </div>
+    <p>So the reciprocal of the equivalent resistance is the sum of the reciprocals of the resistances in a parallel connection. For two resistors in parallel:</p>
+    <div class="eq">R′ = R₁ R₂ / (R₁ + R₂)        (1-4)</div>
+    <p>And when N resistances are connected in parallel, each equal to R:</p>
+    <div class="eq">
+1 / R′ = N / R<br>
+R′ = R / N        (1-5)
+    </div>
+  </section>
+
+  <section class="sec" id="s5">
+    <div class="sec-h"><div class="sec-n">5</div><h2>Ohm's law for a closed circuit</h2><div class="pp">p. 13</div></div>
+    <p>The source of emf is part of the circuit, and it has its own resistance, called the <b>internal resistance</b> r. The emf V<sub>B</sub> drives the current through the external resistance R′ and through the internal resistance r at the same time.</p>
+    <p>The total emf equals the sum of the potential differences: across the external resistance and across the internal resistance.</p>
+    <div class="eq">
+V<sub>B</sub> = I R′ + I r<br>
+V<sub>B</sub> = I (R′ + r)<br>
+I = V<sub>B</sub> / (R′ + r)
+    </div>
+    <p>In words: the current in a closed circuit equals the total emf divided by the total resistance of the circuit, the external resistance plus the internal resistance.</p>
+  </section>
+
+  <section class="sec" id="s6">
+    <div class="sec-h"><div class="sec-n">6</div><h2>emf and the voltage across a source</h2><div class="pp">p. 13</div></div>
+    <p>The voltage V across the poles of a source (its terminal voltage) is less than its emf, because part of the emf is used to push the current through the internal resistance of the source.</p>
+    <div class="eq">V = V<sub>B</sub> − I r</div>
+    <p>Increase the external resistance and the current falls, so I r falls and the voltage across the poles rises. When the current stops altogether, I r = 0 and V = V<sub>B</sub>. That is why the emf of a source is described as the voltage across its poles when no current is flowing.</p>
+    <div class="tip"><b>Keep the two apart.</b> V<sub>B</sub> is a property of the source and stays the same. V is what you measure across its poles, and it changes with the current.</div>
+  </section>
+
+  <section class="sec" id="s7">
+    <div class="sec-h"><div class="sec-n">7</div><h2>Worked examples: series, parallel, closed circuit</h2><div class="pp">pp. 14–17</div></div>
+
+    <div class="ox">
+      <div class="ox-h">Example 1 <span>series connection · p. 14</span></div>
+      <div class="ox-l">Given</div>
+      <p>Three resistors 25 Ω, 70 Ω and 85 Ω are connected in series to a battery of emf 45 V with a negligible internal resistance.</p>
+      <div class="ox-l">Solution</div>
+      <div class="eq">
+R′ = R₁ + R₂ + R₃ = 25 + 70 + 85 = 180 Ω<br>
+I = V / R′ = 45 / 180 = 0.25 A<br>
+V₁ = I R₁ = 0.25 × 25 = 6.25 V<br>
+V₂ = I R₂ = 0.25 × 70 = 17.5 V<br>
+V₃ = I R₃ = 0.25 × 85 = 21.25 V
+      </div>
+      <p>Check: 6.25 + 17.5 + 21.25 = 45 V, the emf of the battery.</p>
+    </div>
+
+    <div class="ox">
+      <div class="ox-h">Example 2 <span>the same three resistors in parallel · p. 15</span></div>
+      <div class="ox-l">Solution</div>
+      <div class="eq">
+I₁ = V / R₁ = 45 / 25 = 1.8 A<br>
+I₂ = V / R₂ = 45 / 70 = 0.643 A<br>
+I₃ = V / R₃ = 45 / 85 = 0.529 A<br>
+1 / R′ = 1/25 + 1/70 + 1/85 = 0.0660 Ω⁻¹  →  R′ = 15.14 Ω<br>
+I = V / R′ = 45 / 15.14 = 2.972 A
+      </div>
+      <p>The total current equals the sum of the branch currents: 1.8 + 0.643 + 0.529 = 2.972 A.</p>
+    </div>
+
+    <div class="ox">
+      <div class="ox-h">Example 3 <span>parallel group in series with a resistor · pp. 16–17</span></div>
+      <div class="ox-l">Given</div>
+      <p>Two resistors A = 3 Ω and B = 6 Ω are connected in parallel, and the combination is connected in series with a resistor C = 7 Ω to a battery of emf 18 V with a negligible internal resistance.</p>
+      <div class="ox-l">Solution</div>
+      <div class="eq">
+R′ (A and B) = R₁ R₂ / (R₁ + R₂) = (3 × 6) / (3 + 6) = 2 Ω<br>
+R (total) = R′ + C = 2 + 7 = 9 Ω<br>
+I = V / R = 18 / 9 = 2 A<br>
+V′ (across A and B) = I R′ = 2 × 2 = 4 V<br>
+I₁ (in A) = 4 / 3 = 1.333 A<br>
+I₂ (in B) = 4 / 6 = 0.667 A
+      </div>
+      <p>Check: 1.333 + 0.667 = 2 A, the total current.</p>
+    </div>
+
+    <div class="ox">
+      <div class="ox-h">Example 4 <span>a cell with internal resistance · p. 17</span></div>
+      <div class="ox-l">Given</div>
+      <p>A cell of emf 2 V and internal resistance 0.1 Ω is connected to an external resistance of 3.9 Ω.</p>
+      <div class="ox-l">Solution</div>
+      <div class="eq">I = V<sub>B</sub> / (R′ + r) = 2 / (3.9 + 0.1) = 2 / 4 = 0.5 A</div>
+    </div>
+  </section>
+
+  <section class="sec" id="s8">
+    <div class="sec-h"><div class="sec-n">8</div><h2>Kirchhoff's first law (the current law)</h2><div class="pp">p. 18</div></div>
+    <p>The first law is based on the <b>conservation of electric charge</b>. The charge that enters a point (a junction) of a circuit in a certain time equals the charge that leaves it in the same time. So the sum of the currents entering a point equals the sum of the currents leaving it:</p>
+    <div class="eq">
+Σ I (entering) = Σ I (leaving)<br>
+Σ I = 0        (the algebraic sum of the currents at a point)
+    </div>
+    <p>A junction is any point where three or more branches meet. In the worked examples that follow, the first law is written at the junction first, then the second law is applied to the loops.</p>
+  </section>
+
+  <section class="sec" id="s9">
+    <div class="sec-h"><div class="sec-n">9</div><h2>Kirchhoff's second law (the voltage law)</h2><div class="pp">pp. 18–19</div></div>
+    <p>The second law is based on the <b>conservation of energy</b>. In any closed loop of a circuit, the algebraic sum of the emfs equals the algebraic sum of the potential differences across the resistances of that loop:</p>
+    <div class="eq">Σ V<sub>B</sub> = Σ I R</div>
+    <p>The book's way of working a circuit with the two laws, in order:</p>
+    <ol>
+      <li>Assume a direction for the current in every branch and draw the arrows on the circuit.</li>
+      <li>Apply the first law at the junctions.</li>
+      <li>Apply the second law to closed loops, as many loops as you need.</li>
+      <li>Solve the equations together.</li>
+      <li>A negative answer means the real current runs opposite to the direction you assumed. The size of the current is the value you found.</li>
+    </ol>
+    <div class="tip"><b>Two loops, two equations.</b> Each closed loop gives one equation of the form ΣV<sub>B</sub> = ΣIR. Use the loops that pass through the branches you do not know.</div>
+  </section>
+
+  <section class="sec" id="s10">
+    <div class="sec-h"><div class="sec-n">10</div><h2>Worked examples with Kirchhoff's laws</h2><div class="pp">pp. 20–23</div></div>
+
+    <div class="ox">
+      <div class="ox-h">Example 1 <span>two batteries, three branches · pp. 20–21</span></div>
+      <div class="ox-l">Solution</div>
+      <p>Assume the current directions as in the figure. Applying the first law at the junction:</p>
+      <div class="eq">I₁ + I₂ = I₃        (1)</div>
+      <p>Applying the second law to the loop that contains the 6 V battery and the 5 Ω resistor:</p>
+      <div class="eq">6 = 2 I₁ + 5 I₃        (2)</div>
+      <p>Applying the second law to the loop that contains the 2 V battery and the 5 Ω resistor:</p>
+      <div class="eq">2 = 3 I₂ + 5 I₃        (3)</div>
+      <p>Substituting (1) in (2) and (3) gives 6 = 7 I₁ + 5 I₂ and 2 = 5 I₁ + 8 I₂. Solving the two equations together:</p>
+      <div class="eq">
+I₁ = 1.226 A<br>
+I₂ = −0.516 A<br>
+I₃ = 0.71 A<br>
+V (across ab) = 6 − (1.226 × 2) = 3.55 V
+      </div>
+      <p>The negative sign of I₂ means the current in that branch runs opposite to the assumed direction.</p>
+    </div>
+
+    <div class="ox">
+      <div class="ox-h">Example 2 <span>two loops, three currents · pp. 21–22</span></div>
+      <div class="ox-l">Solution</div>
+      <p>Assume the directions as in the figure. From the first law at the junction and the second law on the two loops:</p>
+      <div class="eq">
+I₁ + I₃ = I₂        (1)<br>
+50 = 21 I₁ + I₂        (2)<br>
+26 = I₂ + 3 I₃        (3)
+      </div>
+      <p>Solving the three equations together:</p>
+      <div class="eq">
+I₂ = 8 A<br>
+I₁ = 2 A<br>
+I₃ = 6 A
+      </div>
+      <p>All three values are positive, so all the assigned directions are correct.</p>
+    </div>
+
+    <div class="ox">
+      <div class="ox-h">Example 3 <span>charging and discharging batteries · pp. 22–23</span></div>
+      <div class="ox-l">Given</div>
+      <p>In the circuit shown: a 20 V battery with r = 1 Ω, a 30 V battery with r = 2 Ω and a 15 V battery with r = 0, with a 5 Ω resistor. Find the current through each battery, the terminal voltage of each battery, and the potential difference across the 5 Ω resistor.</p>
+      <div class="ox-l">Solution</div>
+      <p>Assume the current directions as in the figure. Applying the first law at the point (e):</p>
+      <div class="eq">I₁ + I₂ = I₃        (1)</div>
+      <p>Applying the second law to the closed loop (a e c b a):</p>
+      <div class="eq">
+ΣV<sub>B</sub> = Σ I R<br>
+20 − 30 = 1 × I₁ − 2 × I₂<br>
+−10 = I₁ − 2 I₂        (2)
+      </div>
+      <p>Applying the second law to the closed loop (a e f d b a):</p>
+      <div class="eq">
+20 − 15 = 1 × I₁ + 5 × I₃<br>
+5 = I₁ + 5 (I₁ + I₂)<br>
+5 = 6 I₁ + 5 I₂        (3)
+      </div>
+      <p>Solving (2) and (3) by multiplying (2) × 5 and (3) × 2 and adding:</p>
+      <div class="eq">
+−50 = 5 I₁ − 10 I₂<br>
+10 = 12 I₁ + 10 I₂<br>
+−40 = 17 I₁   →   I₁ = −2.35 A
+      </div>
+      <p>The current I₁ runs opposite to the assumed direction, which means the 20 V battery is in a state of charging. Substituting in (2) gives I₂ = −3.82 A, which means the 30 V battery is in a state of discharge, and the current I₃ = 1.46 A.</p>
+      <div class="eq">
+V₁ (terminal voltage of the 20 V battery) = V<sub>B</sub> + I r = 20 + (2.35 × 1) = 22.35 V<br>
+V₂ (terminal voltage of the 30 V battery) = V<sub>B</sub> − I r = 30 − (3.82 × 2) = 22.36 V<br>
+V₃ = 15 V<br>
+V<sub>R</sub> = 5 × 1.46 = 7.3 V
+      </div>
+      <div class="tip"><b>Checking your own work.</b> If you put I₁ = −2.35 A back into equation (2) you get I₂ = +3.83 A, and then I₁ + I₂ = 1.48 A, which is the book's I₃ = 1.46 A up to rounding. The book writes I₂ = −3.82 A because it reads that value as a current running opposite to the arrow it assumed. Both readings end in the same physical result: the 20 V battery is being charged and the 30 V battery is discharging.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="s11">
+    <div class="sec-h"><div class="sec-n">11</div><h2>In a nutshell</h2><div class="pp">pp. 24–25</div></div>
+    <p>The laws of the chapter, with the unit each one is measured in.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <tr><th>Quantity or law</th><th>Relation</th><th>Unit</th></tr>
+        <tr><td>Current intensity</td><td>I = Q / t</td><td>A</td></tr>
+        <tr><td>Potential difference</td><td>V = W / Q</td><td>V</td></tr>
+        <tr><td>Ohm's law</td><td>R = V / I</td><td>Ω</td></tr>
+        <tr><td>Resistivity</td><td>ρₑ = R A / ℓ</td><td>Ω·m</td></tr>
+        <tr><td>Conductivity</td><td>σ = 1 / ρₑ</td><td>Ω⁻¹·m⁻¹</td></tr>
+        <tr><td>Series, different resistors</td><td>R′ = R₁ + R₂ + R₃ + …</td><td>Ω</td></tr>
+        <tr><td>Series, N equal resistors</td><td>R′ = N R</td><td>Ω</td></tr>
+        <tr><td>Parallel, different resistors</td><td>1 / R′ = 1/R₁ + 1/R₂ + 1/R₃ + …</td><td>Ω</td></tr>
+        <tr><td>Parallel, N equal resistors</td><td>R′ = R / N</td><td>Ω</td></tr>
+        <tr><td>Closed circuit</td><td>I = V<sub>B</sub> / (R′ + r)</td><td>A</td></tr>
+        <tr><td>Kirchhoff's first law</td><td>Σ I = 0</td><td>A</td></tr>
+        <tr><td>Kirchhoff's second law</td><td>Σ V<sub>B</sub> = Σ I R</td><td>V</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="s12">
+    <div class="sec-h"><div class="sec-n">12</div><h2>Questions and drills</h2><div class="pp">pp. 26–28</div></div>
+    <p>The chapter's own questions, so you can test yourself. The section that answers each one is named beside it.</p>
+
+    <p><b>I) Complete</b></p>
+    <details class="q"><summary>Q1 · Charge through a point</summary><p>When a current of intensity 3 A passes through a point in an electric circuit, the electric charge passing through it in one minute equals ……… . <span class="g">Section 1.</span></p></details>
+    <details class="q"><summary>Q2 · Voltage across a 6 Ω resistor</summary><p>The voltage difference in volt required to let a current of 3 A pass through a 6 Ω resistor equals ……… . <span class="g">Section 2.</span></p></details>
+    <details class="q"><summary>Q3 · Current through a 2 Ω resistor</summary><p>If the voltage difference across a 2 Ω resistor is 6 V, the current intensity is ……… . <span class="g">Section 2.</span></p></details>
+    <details class="q"><summary>Q4 · Two 1 Ω resistors</summary><p>If two equal resistances 1 Ω each are connected in series, the equivalent resistance is ……… , but if they are connected in parallel, it is ……… . <span class="g">Sections 3 and 4.</span></p></details>
+    <details class="q"><summary>Q5 · The unit of emf</summary><p>The emf is measured in the same unit as ……… . <span class="g">Section 1.</span></p></details>
+    <details class="q"><summary>Q6 · Circuit with 5 Ω, 10 Ω and 8 Ω</summary><p>In the circuit shown: a) the ammeter reading is ……… ; b) the voltmeter reading is ……… . <span class="g">Sections 3 and 4.</span></p></details>
+    <details class="q"><summary>Q7 · Circuit with two ammeters</summary><p>In the circuit shown: a) the ammeter reading A₁ is ……… ; b) the ammeter reading A₂ is ……… . <span class="g">Sections 2 and 4.</span></p></details>
+
+    <p><b>II) Choose the right answer</b></p>
+    <p>Four lamps, 6 Ω each, are connected in parallel. The combination is connected to a 12 V battery with a negligible internal resistance. Each item below has five options (a to e) printed with it in the book, page 27.</p>
+    <details class="q"><summary>Q1 · The current in the battery</summary><p>The current in the battery equals ……… . <span class="g">Section 4.</span></p></details>
+    <details class="q"><summary>Q2 · Charge leaving the battery in 10 s</summary><p>The total charge leaving the battery in 10 s is ……… . <span class="g">Section 1.</span></p></details>
+    <details class="q"><summary>Q3 · The current in each lamp</summary><p>The current in each lamp is ……… . <span class="g">Section 4.</span></p></details>
+    <details class="q"><summary>Q4 · Voltage across each lamp</summary><p>The voltage difference across each lamp is ……… . <span class="g">Section 4.</span></p></details>
+    <details class="q"><summary>Q5 · Total resistance of the four lamps</summary><p>The total resistance of the four equal lamps is ……… . <span class="g">Section 4.</span></p></details>
+    <details class="q"><summary>Q6 · The four lamps in series</summary><p>If the 4 lamps are connected in series, the total resistance is ……… . <span class="g">Section 3.</span></p></details>
+
+    <p><b>III) Essay questions</b></p>
+    <details class="q"><summary>Q1 · Prove the series rule</summary><p>Show how to prove that the equivalent resistance of 3 resistors connected in series is given by R = R₁ + R₂ + R₃. <span class="g">Section 3.</span></p></details>
+    <details class="q"><summary>Q2 · Prove the parallel rule</summary><p>Show that the reciprocal of the equivalent resistance of 3 resistors connected in parallel is equal to the sum of the reciprocals. <span class="g">Section 4.</span></p></details>
+    <details class="q"><summary>Q3 · What sets the resistance</summary><p>What are the factors determining the resistance of a conductor? <span class="g">Section 1.</span></p></details>
+
+    <p><b>IV) Drills</b></p>
+    <details class="q"><summary>Drill 1 · Total resistance and total current</summary><p>Calculate the total resistance in the circuit shown and also the total current intensity if the internal resistance of each cell is 2 Ω. The book prints the answers (0.75 A, 20 Ω). <span class="g">Sections 3, 4 and 5.</span></p></details>
+    <details class="q"><summary>Drill 2 · Equivalent resistance of a bunch of resistors</summary><p>Determine the equivalent resistance of a bunch of the resistors shown (1 Ω, 6 Ω, 3 Ω, 15 Ω and 30 Ω in the arrangement drawn in the book). <span class="g">Section 4.</span></p></details>
+  </section>
+
+  <div class="foot">
+    <b>Source:</b> Physics student book, third secondary, Ministry of Education, 2026/2027 · Unit 1, Chapter One, pages 7–28<br>
+    قسم اللغات · أبطال الثانوية العامة 2027
+  </div>
+  </div>
+</div>
+<script>(function(){try{var h=document.documentElement,k='abtal-theme',v=localStorage.getItem(k);if(!v)v=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';function ap(x){h.classList.toggle('dark',x==='dark');var b=document.getElementById('theme');if(b)b.setAttribute('aria-label',x==='dark'?'الوضع النهاري':'الوضع الليلي');}ap(v);var b=document.getElementById('theme');if(b)b.addEventListener('click',function(){v=h.classList.contains('dark')?'light':'dark';try{localStorage.setItem(k,v)}catch(e){}ap(v);});}catch(e){}})();</script>
+</body>
+</html>
