@@ -69,6 +69,16 @@ async function todayExams(dateStr) {
       if (name && !names.includes(name)) names.push(name);
     }
   }
+  // التصميم الجديد: كاردات الليلة بقت <article class="tn-card" data-night="YYYY-MM-DD" data-short="...">
+  for (const c of html.split('<article').slice(1)) {
+    if (!/class="[^"]*tn-card/.test(c)) continue;
+    const d = (c.match(/data-night="([^"]+)"/) || [])[1];
+    if (d !== dateStr) continue;
+    const sh = (c.match(/data-short="([^"]+)"/) || [])[1];
+    const nm = (c.match(/class="tn-name">([^<]+)</) || [])[1];
+    const name = (sh || nm || '').trim();
+    if (name && !names.includes(name)) names.push(name);
+  }
   return names;
 }
 
