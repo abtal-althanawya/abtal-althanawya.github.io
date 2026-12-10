@@ -335,7 +335,7 @@ async function loadList(){
       '<span class="badge '+bcls+'">'+btxt+'</span></div>'+
       (e.attempted?'<p class="meta">درجتك: '+ar(e.score)+' من '+ar(e.total)+'</p>':'');
     var b=document.createElement('button');b.className='btn';
-    if(e.attempted&&e.attempt_id){b.textContent='راجع إجاباتك';b.onclick=function(){S.examTitle=e.title;showResult(e.attempt_id);};}
+    if(e.attempted&&e.attempt_id){b.textContent='راجع إجاباتك';b.onclick=function(){S.examTitle=e.title;S.examId=e.id;showResult(e.attempt_id);};}
     else if(e.attempted){b.textContent='خدت الامتحان';b.disabled=true;}
     else if(st==='open'){b.textContent='ابدأ الامتحان';b.onclick=function(){S.examTitle=e.title;startExam(e.id);};}
     else if(st==='upcoming'){b.textContent='لسه مفتحش';b.disabled=true;}
@@ -346,8 +346,9 @@ async function loadList(){
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 /* ---------- runner ---------- */
-var S={q:[],i:0,ans:{},attempt:null,exam:null,timer:null,left:0,deadline:0,noLimit:false};
+var S={q:[],i:0,ans:{},attempt:null,exam:null,examId:null,timer:null,left:0,deadline:0,noLimit:false};
 async function startExam(id){
+  S.examId=id;
   var r=await call('exam_start',{p_token:token(),p_exam_id:id});
   if(!r.ok||!r.data||!r.data.ok){
     var e1=r.ok?(r.data&&r.data.err):r.err;
@@ -440,7 +441,7 @@ async function showResult(attemptId){
   var rb=el('rightList');rb.innerHTML='';
   right.forEach(function(it){rb.appendChild(renderItem(it,d.key_open,false));});
   window.scrollTo(0,0);
-  try{scBuild(d,S.examTitle);}catch(e){}
+  try{scBuild(d,S.examTitle,S.examId);}catch(e){}
 }
 function renderItem(it,keyOpen,isWrong){
   var w=document.createElement('div');w.className='card rev';
@@ -472,7 +473,7 @@ el('backList').onclick=function(){loadList();};
 /* ===== كارت النتيجة + المشاركة (بيتضاف في شاشة النتيجة) ===== */
 var ME={name:''};
 var SITE='https://abtal-althanawya.github.io';
-var SCR={exam:'',score:0,total:0,rank:0,of:0,gov:'',name:''};
+var SCR={exam:'',score:0,total:0,rank:0,of:0,gov:'',name:'',lateRank:false};
 function scCard(){
   return '<p class="lbl" style="margin:0">كارت نتيجتك</p>'+
    '<h2 style="font-size:19px;margin:4px 0 12px;font-weight:900">شارك درجتك مع أصحابك</h2>'+
@@ -497,7 +498,7 @@ function scPaint(){
   el('scScore').textContent=ar(SCR.score);
   el('scOf').textContent='من '+ar(SCR.total);
   el('scPct').textContent=ar(pct)+'٪';
-  el('scRank').textContent=SCR.rank?('المركز '+ar(SCR.rank)+' من '+ar(SCR.of)+(SCR.gov?' في محافظة '+SCR.gov:'')):'مش داخل ترتيب الليلة';
+  el('scRank').textContent=SCR.rank?('المركز '+ar(SCR.rank)+' من '+ar(SCR.of)+(SCR.gov?' في محافظة '+SCR.gov:'')):(SCR.lateRank?'درجتك اتسجلت ✓ · سلمت بعد ١١:٣٠ فمركزك مش محسوب في ترتيب الليلة':'درجتك اتسجلت ✓ · مركزك هيظهر مع ترتيب الليلة');
   el('scName').textContent=SCR.name||'';
 }
 function scText(){
@@ -538,8 +539,8 @@ function scDraw(){
   x.fillStyle='#a8a3bd';x.font='700 30px system-ui,Tahoma,Arial';x.fillText('abtal-althanawya.github.io',540,1240);
   return c;
 }
-async function scBuild(d,examTitle){
-  SCR={exam:examTitle||'',score:d.score,total:d.total,rank:0,of:0,gov:'',name:ME.name||''};
+async function scBuild(d,examTitle,examId){
+  SCR={exam:examTitle||'',score:d.score,total:d.total,rank:0,of:0,gov:'',name:ME.name||'',lateRank:false};
   var box=el('scBox');
   if(!box){
     box=document.createElement('div');box.className='card';box.id='scBox';box.innerHTML=scCard();
@@ -550,9 +551,11 @@ async function scBuild(d,examTitle){
   try{
     var a=await call('exam_account_summary',{p_token:token()});
     if(a.ok&&a.data&&a.data.ok&&a.data.rows&&a.data.rows.length){
-      var rows=a.data.rows.slice().sort(function(p,q){return String(q.submitted_at).localeCompare(String(p.submitted_at));});
-      var r0=rows[0];
-      if(r0&&r0.rank&&Number(r0.score)===Number(d.score)&&Number(r0.total)===Number(d.total)){SCR.rank=r0.rank;SCR.of=r0.of;}
+      var rows=a.data.rows,r0=null,i2;
+      if(examId){for(i2=0;i2<rows.length;i2++){if(rows[i2].exam_id===examId&&Number(rows[i2].score)===Number(d.score)&&Number(rows[i2].total)===Number(d.total)){r0=rows[i2];break;}}}
+      if(!r0){var srt=rows.slice().sort(function(p,q){return String(q.submitted_at).localeCompare(String(p.submitted_at));});var t0=srt[0];
+        if(t0&&Number(t0.score)===Number(d.score)&&Number(t0.total)===Number(d.total))r0=t0;}
+      if(r0){SCR.of=r0.of||0;if(r0.rank)SCR.rank=r0.rank;else SCR.lateRank=true;}
     }
     var gb=await call('exam_gov_board',{p_token:token()});
     if(gb.ok&&gb.data&&gb.data.ok&&gb.data.gov)SCR.gov=gb.data.gov;
