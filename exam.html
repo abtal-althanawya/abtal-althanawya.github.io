@@ -45,6 +45,9 @@ border:1px solid rgba(245,158,11,.35);color:#fcd34d;border-radius:999px;padding:
 .timer.low{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.45);color:#fca5a5}
 .qn{font-size:13px;color:var(--ink2)}
 .stem{font-size:17px;font-weight:700;line-height:1.75;margin:6px 0 12px}
+.psum{cursor:pointer;font-weight:800;font-size:13px;color:var(--pur2)}
+.pass{font-size:15px;line-height:1.95;white-space:pre-wrap;margin:8px 0 0;color:var(--ink);max-height:42vh;overflow:auto}
+.stem,.q,.pass,.opt>span:last-child{unicode-bidi:plaintext;text-align:start}
 .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;background:var(--card2);
 border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;color:var(--ink);
 font-family:inherit;font-size:15.5px;line-height:1.6;cursor:pointer}
@@ -160,6 +163,7 @@ border:1px solid var(--line);background:var(--card2);color:var(--ink);text-decor
       <div class="timer" id="timer">--:--</div>
     </div>
     <div class="bar"><i id="prog" style="width:0%"></i></div>
+    <details id="passBox" class="card hide" open><summary class="psum">القطعة — اضغط للطي</summary><div class="pass" id="passTxt"></div></details>
     <div class="card">
       <p class="stem" id="stem"></p>
       <div id="opts"></div>
@@ -387,6 +391,7 @@ function renderQ(){
   el('qn').textContent='سؤال '+ar(S.i+1)+' من '+ar(S.q.length);
   el('prog').style.width=(100*(S.i+1)/S.q.length)+'%';
   el('stem').textContent=q.stem;
+  if(q.passage){el('passTxt').textContent=q.passage;show('passBox',true);}else{show('passBox',false);}
   var box=el('opts');box.innerHTML='';
   q.opts.forEach(function(o,ix){
     var b=document.createElement('button');b.className='opt'+(S.ans[q.qid]===ix?' sel':'');
@@ -445,7 +450,7 @@ async function showResult(attemptId){
 }
 function renderItem(it,keyOpen,isWrong){
   var w=document.createElement('div');w.className='card rev';
-  var h='<p class="q">'+ar(it.ord)+'. '+esc(it.stem)+'</p>';
+  var h=(it.passage?'<details class="pdet"><summary class="psum">القطعة</summary><div class="pass">'+esc(it.passage)+'</div></details>':'')+'<p class="q">'+ar(it.ord)+'. '+esc(it.stem)+'</p>';
   if(it.your_index!==null&&it.your_index!==undefined){
     h+='<div class="ans '+(it.correct?'good':'you')+'"><span class="t">إجابتك</span>'+
        ar(it.your_index+1)+' — '+esc(it.opts[it.your_index]||'')+'</div>';
