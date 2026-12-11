@@ -70,6 +70,8 @@ async function todayExams(dateStr) {
     }
   }
   // التصميم الجديد: كاردات الليلة بقت <article class="tn-card" data-night="YYYY-MM-DD" data-short="...">
+  // لو لقينا كاردات الشكل الجديد بنستخدم أسماءها القصيرة بس (من غير تكرار مع أسماء الأرشيف الطويلة)
+  const short = [];
   for (const c of html.split('<article').slice(1)) {
     if (!/class="[^"]*tn-card/.test(c)) continue;
     const d = (c.match(/data-night="([^"]+)"/) || [])[1];
@@ -77,9 +79,9 @@ async function todayExams(dateStr) {
     const sh = (c.match(/data-short="([^"]+)"/) || [])[1];
     const nm = (c.match(/class="tn-name">([^<]+)</) || [])[1];
     const name = (sh || nm || '').trim();
-    if (name && !names.includes(name)) names.push(name);
+    if (name && !short.includes(name)) short.push(name);
   }
-  return names;
+  return short.length ? short : names;
 }
 
 function custom(dateStr, mode) {
