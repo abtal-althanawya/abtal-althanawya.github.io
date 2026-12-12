@@ -491,6 +491,7 @@ function scCard(){
      '<div class="sc-name" id="scName"></div>'+
      '<div class="sc-foot">abtal-althanawya.github.io</div>'+
    '</div>'+
+   '<p class="sc-note" id="scRankNote"></p>'+
    '<button class="btn" id="scShare" type="button">شارك</button>'+
    '<div class="sc-row"><button class="btn ghost sm" id="scWa" type="button">واتساب</button>'+
    '<button class="btn ghost sm" id="scFb" type="button">فيسبوك</button></div>'+
@@ -503,7 +504,8 @@ function scPaint(){
   el('scScore').textContent=ar(SCR.score);
   el('scOf').textContent='من '+ar(SCR.total);
   el('scPct').textContent=ar(pct)+'٪';
-  el('scRank').textContent=SCR.rank?('المركز '+ar(SCR.rank)+' من '+ar(SCR.of)+(SCR.gov?' في محافظة '+SCR.gov:'')):(SCR.lateRank?'درجتك اتسجلت ✓ · سلمت بعد ١١:٣٠ فمركزك مش محسوب في ترتيب الليلة':'درجتك اتسجلت ✓ · مركزك هيظهر مع ترتيب الليلة');
+  el('scRank').textContent=SCR.rank?('المركز '+ar(SCR.rank)+' من '+ar(SCR.of)+(SCR.gov?' في محافظة '+SCR.gov:'')):(SCR.lateRank?'درجتك اتسجلت ✓ · محسوبة في دوري المحافظات':'درجتك اتسجلت ✓ · مركزك هيظهر مع ترتيب الليلة');
+  var rn=el('scRankNote');if(rn)rn.textContent=(!SCR.rank&&SCR.lateRank)?'المركز بيتحسب للي سلّم قبل ١١:٣٠ من ليلة الامتحان.':'';
   el('scName').textContent=SCR.name||'';
 }
 function scText(){
