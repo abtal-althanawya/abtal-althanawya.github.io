@@ -1626,7 +1626,7 @@ function render(d){
   var rows=(d.rows||[]),h='';
   if(!rows.length){empty('لسه مامتحنتش على الموقع. أول امتحان تحله هتلاقي درجتك ومركزك هنا.');return}
   rows.slice(0,10).forEach(function(r){
-    var rk=r.rank?('المركز '+ar(r.rank)+' من '+ar(r.of)):'مش داخل الترتيب';
+    var rk=r.rank?('المركز '+ar(r.rank)+' من '+ar(r.of)):'محسوبة في الدوري';
     h+='<div class="ac-row"><div class="ac-r-main"><div class="ac-r-sub">'+esc(r.subject||r.title)+'</div>'+(r.part?'<div class="ac-r-part">'+esc(r.part)+'</div>':'')+'<div class="ac-r-date">'+esc(fmtD(r.submitted_at))+'</div></div><div class="ac-r-end"><div class="ac-r-score">'+ar(r.score)+' من '+ar(r.total)+'</div><span class="ac-r-rank'+(r.rank?'':' nr')+'">'+rk+'</span></div></div>';
   });
   $('acList').innerHTML=h;
