@@ -149,14 +149,20 @@
 /* قسم المسابقة: تحميل لوبي العد التنازلي على الصفحة الرئيسية */
 (function () {
   function load() {
-    if (!document.querySelector('.hx-banner')) return;
-    if (document.getElementById('liveBoard')) return;
-    if (document.getElementById('teamBoardLoader')) return;
-    var s = document.createElement('script');
-    s.id = 'teamBoardLoader';
-    s.src = '/team-board.js?v=1';
-    s.defer = true;
-    document.head.appendChild(s);
+    if (document.querySelector('.hx-banner') && !document.getElementById('liveBoard') && !document.getElementById('teamBoardLoader')) {
+      var s = document.createElement('script');
+      s.id = 'teamBoardLoader';
+      s.src = '/team-board.js?v=2';
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+    if (document.getElementById('list') && !document.getElementById('teamUiLoader')) {
+      var u = document.createElement('script');
+      u.id = 'teamUiLoader';
+      u.src = '/exam-team.js?v=1';
+      u.defer = true;
+      document.head.appendChild(u);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
