@@ -1,0 +1,142 @@
+/* مسابقة العربي: اختيار الفريق + رصد الخروجات (يُحمَّل من push.js على صفحة الامتحان) */
+(function () {
+  if (window.__abtalTeamUI) return;
+  window.__abtalTeamUI = true;
+  var SB = 'https://zcamgbtmwwwcumidavut.supabase.co';
+  var K = 'sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
+  var EXAM = 'ar-comp-2027';
+  var TK = 'abtal-exam-token';
+  function tok() { try { return localStorage.getItem(TK); } catch (e) { return null; } }
+  function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
+  function rpc(fn, body) {
+    return fetch(SB + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'apikey': K, 'Authorization': 'Bearer ' + K, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .catch(function () { return { ok: false }; });
+  }
+  var CSS = '.tm-card{margin:10px 0 14px;border-radius:18px;padding:14px;border:1px solid rgba(255,255,255,.14);' +
+    'background:linear-gradient(165deg,#221a3d,#1a1430 60%,#241a3f)}' +
+    '.tm-h{font-size:13.5px;font-weight:900;color:#f4f1ff;margin:0 0 4px}' +
+    '.tm-s{font-size:11.5px;color:#a8a3bd;margin:0 0 10px;line-height:1.7}' +
+    '.tm-row{display:flex;gap:8px}' +
+    '.tm-b{flex:1;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 8px;font:inherit;font-size:13.5px;' +
+    'font-weight:800;color:#e9e4ff;background:rgba(255,255,255,.04);cursor:pointer}' +
+    '.tm-b.g.on{border-color:#f472b6;background:linear-gradient(180deg,rgba(244,114,182,.24),rgba(244,114,182,.06));color:#f9a8d4}' +
+    '.tm-b.b.on{border-color:#38bdf8;background:linear-gradient(180deg,rgba(56,189,248,.24),rgba(56,189,248,.06));color:#7dd3fc}' +
+    '.tm-b[disabled]{opacity:.55;cursor:default}' +
+    '.tm-lock{font-size:11.5px;color:#fbbf24;font-weight:800;margin-top:8px;text-align:center}' +
+    '.tm-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;' +
+    'background:rgba(255,255,255,.06);color:#c9c3dd;border:1px solid rgba(255,255,255,.14);white-space:nowrap}' +
+    '.tm-chip.hot{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.4)}' +
+    '.tm-toast{position:fixed;left:12px;right:12px;bottom:16px;border-radius:14px;padding:11px 14px;font-size:12.5px;' +
+    'font-weight:800;color:#fde68a;background:#3a2a11;border:1px solid rgba(245,158,11,.5);z-index:9999;text-align:center;display:none}' +
+    '.tm-when{font-size:11.5px;color:#c4b5fd;font-weight:800;margin-top:8px;text-align:center}';
+  function style() {
+    if (document.getElementById('tmCss')) return;
+    var s = document.createElement('style'); s.id = 'tmCss'; s.textContent = CSS; document.head.appendChild(s);
+  }
+  /* ---------- team card ---------- */
+  function paint(card, team) {
+    var g = card.querySelector('.tm-b.g'), b = card.querySelector('.tm-b.b');
+    if (!g || !b) return;
+    g.classList.toggle('on', team === 'girls'); b.classList.toggle('on', team === 'boys');
+    var lock = card.querySelector('.tm-lock');
+    if (team) {
+      g.disabled = true; b.disabled = true;
+      if (lock) lock.textContent = 'اختيارك اتقفل: ' + (team === 'girls' ? 'فريق البنات' : 'فريق الشباب');
+    }
+  }
+  function teamCard() {
+    if (document.getElementById('tmCard')) return document.getElementById('tmCard');
+    var list = document.getElementById('list');
+    if (!list) return null;
+    var card = document.createElement('div');
+    card.className = 'tm-card'; card.id = 'tmCard';
+    card.innerHTML = '<p class="tm-h">فريقك في المسابقة</p>' +
+      '<p class="tm-s">اختار فريقك مرة واحدة بس. الاختيار بيتقفل بعد كده وبيتحسب مع محاولتك.</p>' +
+      '<div class="tm-row"><button class="tm-b g" type="button">فريق البنات</button>' +
+      '<button class="tm-b b" type="button">فريق الشباب</button></div>' +
+      '<div class="tm-lock"></div>';
+    list.parentNode.insertBefore(card, list);
+    card.querySelector('.tm-b.g').onclick = function () { pick('girls'); };
+    card.querySelector('.tm-b.b').onclick = function () { pick('boys'); };
+    rpc('exam_my_team', { p_token: tok() }).then(function (r) { if (r && r.ok && r.team) paint(card, r.team); });
+    return card;
+  }
+  function pick(team) {
+    var card = document.getElementById('tmCard'); if (!card) return;
+    rpc('exam_set_team', { p_token: tok(), p_exam_id: EXAM, p_team: team }).then(function (r) {
+      if (r && r.ok) { paint(card, r.team || team); }
+      else if (r && r.err === 'locked') { paint(card, r.team); }
+      else { var l = card.querySelector('.tm-lock'); if (l) l.textContent = 'مش عارفين نسجل الاختيار، جرب تاني.'; }
+    });
+  }
+  /* ---------- "opens at" line on the exam card ---------- */
+  function whenLine() {
+    var list = document.getElementById('list'); if (!list) return;
+    var nodes = list.querySelectorAll('.card, div');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.dataset && n.dataset.tmDone) continue;
+      var t = n.textContent || '';
+      if (t.indexOf('مسابقة العربي') >= 0 && t.indexOf('لسه مفتحش') >= 0 && n.children.length <= 3) {
+        if (n.querySelector('.tm-when')) { n.dataset.tmDone = '1'; continue; }
+        var d = document.createElement('div');
+        d.className = 'tm-when';
+        d.textContent = 'هيفتح الخميس ١٧ ديسمبر ١٠:٠٠ بالليل، والقفل ١١:٣٠';
+        n.appendChild(d);
+        n.dataset.tmDone = '1';
+      }
+    }
+  }
+  /* ---------- exit tracking ---------- */
+  var EXITS = 0, last = 0, toastEl = null;
+  function chip() {
+    var bar = document.querySelector('.topbar'); if (!bar || document.getElementById('tmChip')) return;
+    var c = document.createElement('span');
+    c.id = 'tmChip'; c.className = 'tm-chip'; c.textContent = 'خروجات: ٠';
+    var t = bar.querySelector('.timer');
+    if (t) bar.insertBefore(c, t); else bar.appendChild(c);
+  }
+  function toast(n) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'tm-toast'; document.body.appendChild(toastEl); }
+    toastEl.textContent = 'اتسجل خروج (' + ar(n) + ')، ده بيتحسب مع محاولتك';
+    toastEl.style.display = 'block';
+    clearTimeout(toastEl._h);
+    toastEl._h = setTimeout(function () { toastEl.style.display = 'none'; }, 4000);
+  }
+  function running() {
+    var w = document.getElementById('runWrap');
+    return w && !w.classList.contains('hide');
+  }
+  function logExit() {
+    if (!running() || !tok()) return;
+    var now = Date.now();
+    if (now - last < 1500) return;
+    last = now;
+    rpc('exam_log_exit', { p_token: tok(), p_exam_id: EXAM }).then(function (r) {
+      if (!r || !r.ok) return;
+      EXITS = r.exits || EXITS + 1;
+      var c = document.getElementById('tmChip');
+      if (!c) { chip(); c = document.getElementById('tmChip'); }
+      if (c) { c.textContent = 'خروجات: ' + ar(EXITS); c.classList.add('hot'); }
+      toast(EXITS);
+    });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) logExit(); });
+  window.addEventListener('blur', logExit);
+  /* ---------- boot ---------- */
+  function boot() {
+    style();
+    if (!document.getElementById('list')) { setTimeout(boot, 800); return; }
+    if (!tok()) return;
+    teamCard();
+    whenLine();
+    setInterval(whenLine, 2500);
+    setInterval(function () { if (running()) chip(); }, 1500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
