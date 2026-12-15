@@ -1,0 +1,31 @@
+name: أذكار كل ٣ ساعات
+
+# التذكيرات نفسها متجدولة جوّه OneSignal (٧ و١٠ و١٣ و١٦ و١٩ و٢٢ بتوقيت القاهرة)،
+# والـworkflow ده بيزوّد الطابور ١٤ يوم لقدّام مرة كل يوم. لو جيت هاب فوّت يوم
+# أو أكتر مفيش مشكلة — الطابور فيه احتياطي أسبوعين، والإرسال في معاده من OneSignal
+# مش من جيت هاب.
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: جدولة تذكيرات الأذكار
+        env:
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          DAYS_AHEAD: '14'
+        run: node .github/scripts/adhkar.mjs
