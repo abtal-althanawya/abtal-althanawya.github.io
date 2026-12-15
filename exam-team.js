@@ -85,7 +85,7 @@
         if (n.querySelector('.tm-when')) { n.dataset.tmDone = '1'; continue; }
         var d = document.createElement('div');
         d.className = 'tm-when';
-        d.textContent = 'هيفتح الخميس ١٧ ديسمبر ١٠:٠٠ بالليل، والقفل ١١:٣٠';
+        d.textContent = 'هيفتح الخميس ١٧ ديسمبر ١٠:٠٠ بالليل، وآخر ميعاد للبدء ١٠:٣٠، والقفل ١١:٣٠';
         n.appendChild(d);
         n.dataset.tmDone = '1';
       }
