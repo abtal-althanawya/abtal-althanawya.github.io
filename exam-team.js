@@ -91,6 +91,25 @@
       }
     }
   }
+
+  /* ---------- آخر ميعاد للبدء ---------- */
+  var CUTOFF = new Date('2026-12-17T22:30:00+02:00').getTime();
+  function startGuard() {
+    if (Date.now() < CUTOFF) return;
+    var list = document.getElementById('list'); if (!list) return;
+    var btns = list.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.dataset.tmCut) continue;
+      var card = b.closest('.card') || b.parentNode;
+      if (!card || (card.textContent || '').indexOf('مسابقة العربي') < 0) continue;
+      b.dataset.tmCut = '1';
+      b.disabled = true;
+      b.textContent = 'آخر ميعاد لبدء المسابقة كان ١٠:٣٠';
+      b.style.opacity = '.6';
+    }
+  }
+
   /* ---------- exit tracking ---------- */
   var EXITS = 0, last = 0, toastEl = null;
   function chip() {
@@ -135,6 +154,8 @@
     teamCard();
     whenLine();
     setInterval(whenLine, 2500);
+    startGuard();
+    setInterval(startGuard, 2500);
     setInterval(function () { if (running()) chip(); }, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
