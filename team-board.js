@@ -18,7 +18,7 @@
     '.lb-title .g{color:#f9a8d4}.lb-title .x{color:#7f7a99;font-size:20px;margin:0 6px}.lb-title .b{color:#7dd3fc}' +
     '.lb-sub{text-align:center;font-size:12.5px;color:#c9c3dd;padding:6px 20px 0;line-height:1.7}' +
     '.lb-teams{display:flex;gap:8px;justify-content:center;padding:12px 14px 0}' +
-    '.lb-team{flex:1;border-radius:14px;padding:9px 6px;text-align:center;font-size:12.5px;font-weight:800}' +
+    '.lb-team{flex:1;display:block;border-radius:14px;padding:9px 6px;text-align:center;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.lb-team.g{color:#f9a8d4;background:linear-gradient(180deg,rgba(244,114,182,.20),rgba(244,114,182,.06));border:1px solid rgba(244,114,182,.45)}' +
     '.lb-team.b{color:#7dd3fc;background:linear-gradient(180deg,rgba(56,189,248,.20),rgba(56,189,248,.06));border:1px solid rgba(56,189,248,.45)}' +
     '.lb-cdlabel{text-align:center;font-size:11.5px;font-weight:800;color:#c4b5fd;padding:16px 0 6px;letter-spacing:.4px}' +
@@ -44,7 +44,7 @@
     '<div class="lb-top"><span class="lb-pill">مسابقة العربي</span><span class="lb-date">الخميس ١٧ ديسمبر</span></div>' +
     '<div class="lb-title"><span class="g">البنات</span><span class="x">×</span><span class="b">الشباب</span></div>' +
     '<div class="lb-sub">مسابقة واحدة، امتحان واحد، <b>٥٠ سؤال</b> في <b>٩٠ دقيقة</b>، والفرق بيلعبوا على أعلى ٣ مراكز</div>' +
-    '<div class="lb-teams"><div class="lb-team g">فريق البنات</div><div class="lb-team b">فريق الشباب</div></div>' +
+    '<div class="lb-teams"><a class="lb-team g" href="/exam.html#comp">فريق البنات</a><a class="lb-team b" href="/exam.html#comp">فريق الشباب</a></div>' +
     '<div id="lbCdWrap"><div class="lb-cdlabel">باقي على بداية المسابقة</div>' +
     '<div class="lb-cd" id="lbcd"><div><b id="lbd">--</b><span>يوم</span></div><div><b id="lbh">--</b><span>ساعة</span></div>' +
     '<div><b id="lbm">--</b><span>دقيقة</span></div><div><b id="lbs">--</b><span>ثانية</span></div></div></div>' +
