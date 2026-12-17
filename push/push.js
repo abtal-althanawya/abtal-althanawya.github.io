@@ -175,7 +175,7 @@
   if (document.getElementById('abtalNpLoader')) return;
   var s = document.createElement('script');
   s.id = 'abtalNpLoader';
-  s.src = '/push/notify-prompt.js?v=2';
+  s.src = '/push/notify-prompt.js?v=3';
   s.defer = true;
   document.head.appendChild(s);
 })();
