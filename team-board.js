@@ -8,6 +8,7 @@
   var EXAM = 'ar-comp-2027';
   var OPEN = new Date('2026-12-17T21:00:00+02:00').getTime();
   var CLOSE = new Date('2026-12-17T22:30:00+02:00').getTime();
+  var WIN_UNTIL = new Date('2026-12-18T22:00:00+02:00').getTime();
   function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
   function pad(n) { n = String(n); return ar(n.length < 2 ? '0' + n : n); }
   var CSS = '.lb{position:relative;margin:10px 0 20px;border-radius:28px;padding:16px 14px 0;overflow:hidden;isolation:isolate;' +
@@ -64,7 +65,7 @@
     '.lb-ch.g{background:rgba(244,114,182,.18);color:#f9a8d4;border:1px solid rgba(244,114,182,.4)}' +
     '.lb-ch.b{background:rgba(56,189,248,.18);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}' +
     '.lb-sc{font-size:11.5px;color:#a8a3bd;font-variant-numeric:tabular-nums;flex:0 0 auto}' +
-    '.lb-win{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;margin-top:6px;font-weight:800;font-size:13px;color:#fde68a;background:rgba(245,158,11,.10);border-top:1px solid rgba(245,158,11,.25)}' +
+    '.lb-win{display:block;margin:10px 0 2px;padding:12px 14px;border-radius:14px;text-align:center;font-weight:900;font-size:14.5px;color:#1b1327;background:linear-gradient(100deg,#fde68a,#fbbf24,#fde68a);background-size:200% 100%;animation:lbWinShine 3s linear infinite;box-shadow:0 14px 34px -16px rgba(251,191,36,.95)}@keyframes lbWinShine{to{background-position:-200% 0}}' +
     '@media(min-width:900px){' +
     '.lb{max-width:860px;margin:22px auto 26px;padding:24px 26px 0;border-radius:32px}' +
     '.lb-title{font-size:58px}.lb-title .x{font-size:40px}' +
@@ -148,11 +149,19 @@
       });
       h += '</div>';
       box.innerHTML = h;
+      var win = '';
+      if (d.winner === 'girls') win = 'فريق البنات كسب ' + ar(d.girls) + ' مقابل ' + ar(d.boys);
+      else if (d.winner === 'boys') win = 'فريق الشباب كسب ' + ar(d.boys) + ' مقابل ' + ar(d.girls);
+      else win = 'تعادل ' + ar(d.girls) + ' مقابل ' + ar(d.boys);
+      if (Date.now() < WIN_UNTIL) box.insertAdjacentHTML('beforeend', '<div class="lb-win">' + win + '</div>');
       var ft = document.getElementById('lbFoot');
       if (ft) ft.style.display = 'none';
     }).catch(function () { setTimeout(podium, 30000); });
   }
   var iv = setInterval(tick, 1000);
+  setInterval(function () {
+    if (Date.now() >= WIN_UNTIL) { var w = document.querySelector('.lb-win'); if (w && w.parentNode) w.parentNode.removeChild(w); }
+  }, 30000);
   tick();
   counts();
   setInterval(counts, 20000);
