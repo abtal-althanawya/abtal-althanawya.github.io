@@ -127,6 +127,7 @@
   function podium() {
     var cd = document.getElementById('lbCdWrap'); if (cd) cd.style.display = 'none';
     var cta = document.getElementById('lbCta'); if (cta) cta.style.display = 'none';
+    var tk = document.querySelector('.lb-tick'); if (tk) tk.style.display = 'none';
     var box = document.getElementById('lbPod'); if (!box) return;
     box.style.display = 'block';
     fetch(SB + '/rest/v1/rpc/exam_podium', {
