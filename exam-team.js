@@ -110,7 +110,7 @@
         if (n.querySelector('.tm-when')) { n.dataset.tmDone = '1'; continue; }
         var d = document.createElement('div');
         d.className = 'tm-when';
-        d.textContent = 'هيفتح الخميس ١٧ ديسمبر ٩:٠٠ بالليل، وآخر ميعاد للبدء ٩:٣٠، والقفل ١٠:٣٠';
+        d.textContent = 'هيفتح الخميس ١٧ ديسمبر ٩:٠٠ بالليل، وآخر ميعاد للبدء ١٠:٠٠، والقفل ١٠:٣٠';
         n.appendChild(d);
         n.dataset.tmDone = '1';
       }
@@ -118,7 +118,7 @@
   }
 
   /* ---------- آخر ميعاد للبدء ---------- */
-  var CUTOFF = new Date('2026-12-17T21:30:00+02:00').getTime();
+  var CUTOFF = new Date('2026-12-17T22:00:00+02:00').getTime();
   function startGuard() {
     if (Date.now() < CUTOFF) return;
     var list = document.getElementById('list'); if (!list) return;
@@ -130,7 +130,7 @@
       if (!card || (card.textContent || '').indexOf('مسابقة العربي') < 0) continue;
       b.dataset.tmCut = '1';
       b.disabled = true;
-      b.textContent = 'آخر ميعاد لبدء المسابقة كان ٩:٣٠';
+      b.textContent = 'آخر ميعاد لبدء المسابقة كان ١٠:٠٠';
       b.style.opacity = '.6';
     }
   }
