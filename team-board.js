@@ -146,12 +146,9 @@
              '<div class="lb-sc">' + ar(x.score == null ? '—' : x.score) + ' من ' + ar(x.total == null ? 50 : x.total) + '</div></div>';
       });
       h += '</div>';
-      if (d.winner === 'girls') h += '<div class="lb-win">فريق البنات كسب ' + ar(d.girls) + ' مقابل ' + ar(d.boys) + '</div>';
-      else if (d.winner === 'boys') h += '<div class="lb-win">فريق الشباب كسب ' + ar(d.boys) + ' مقابل ' + ar(d.girls) + '</div>';
-      else h += '<div class="lb-win">تعادل ' + ar(d.girls) + ' مقابل ' + ar(d.boys) + '</div>';
       box.innerHTML = h;
       var ft = document.getElementById('lbFoot');
-      if (ft) ft.innerHTML = 'الحسم بأعلى ٣ مراكز، والفريق اللي له مركزين من التلاتة يكسب';
+      if (ft) ft.style.display = 'none';
     }).catch(function () { setTimeout(podium, 30000); });
   }
   var iv = setInterval(tick, 1000);
