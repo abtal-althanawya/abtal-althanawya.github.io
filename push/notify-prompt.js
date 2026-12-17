@@ -89,8 +89,10 @@
     for (var i = 0; i < ids.length; i++) {
       var g = document.getElementById(ids[i]);
       if (!g) continue;
-      if (g.classList && g.classList.contains('on')) return true;
-      if (g.offsetParent !== null && getComputedStyle(g).display !== 'none') return true;
+      var cs = getComputedStyle(g);
+      var r = g.getBoundingClientRect();
+      var op = parseFloat(cs.opacity);
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && (isNaN(op) || op > 0.05) && r.height > 0) return true;
     }
     return false;
   }
