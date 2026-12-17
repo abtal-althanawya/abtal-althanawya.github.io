@@ -5,6 +5,7 @@
   var SB = 'https://zcamgbtmwwwcumidavut.supabase.co';
   var K = 'sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
   var EXAM = 'ar-comp-2027';
+  var MYTEAM = null, TEAMKNOWN = false;
   var TK = 'abtal-exam-token';
   function tok() { try { return localStorage.getItem(TK); } catch (e) { return null; } }
   function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
@@ -32,7 +33,14 @@
     '.tm-chip.hot{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.4)}' +
     '.tm-toast{position:fixed;left:12px;right:12px;bottom:16px;border-radius:14px;padding:11px 14px;font-size:12.5px;' +
     'font-weight:800;color:#fde68a;background:#3a2a11;border:1px solid rgba(245,158,11,.5);z-index:9999;text-align:center;display:none}' +
-    '.tm-when{font-size:11.5px;color:#c4b5fd;font-weight:800;margin-top:8px;text-align:center}';
+    '.tm-when{font-size:11.5px;color:#c4b5fd;font-weight:800;margin-top:8px;text-align:center}' +
+    '.tm-need{position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;display:none;border-radius:16px;padding:12px;' +
+    'background:#2a1f3d;border:1px solid rgba(245,158,11,.45);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}' +
+    '.tm-need-t{margin:0 0 8px;font-size:13px;font-weight:900;color:#fde68a}' +
+    '.tm-need-b{width:100%;border:0;border-radius:12px;padding:11px;font:inherit;font-size:13.5px;font-weight:900;' +
+    'color:#1b1327;background:#fbbf24;cursor:pointer}' +
+    '.tm-hi{outline:2px solid #fbbf24;outline-offset:2px;animation:tmpulse 1s ease-in-out 2}' +
+    '@keyframes tmpulse{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 0 0 6px rgba(251,191,36,.35)}';
   function style() {
     if (document.getElementById('tmCss')) return;
     var s = document.createElement('style'); s.id = 'tmCss'; s.textContent = CSS; document.head.appendChild(s);
@@ -41,6 +49,7 @@
   function paint(card, team) {
     var g = card.querySelector('.tm-b.g'), b = card.querySelector('.tm-b.b');
     if (!g || !b) return;
+    MYTEAM = team || null; TEAMKNOWN = true;
     g.classList.toggle('on', team === 'girls'); b.classList.toggle('on', team === 'boys');
     var lock = card.querySelector('.tm-lock');
     if (team) {
@@ -163,6 +172,52 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) logExit(); });
   window.addEventListener('blur', logExit);
   /* ---------- boot ---------- */
+  /* gate: the competition cannot start before a team is picked */
+  function needTeam() {
+    var el = document.getElementById('tmNeed');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'tmNeed'; el.className = 'tm-need';
+      el.innerHTML = '<p class="tm-need-t">اختار فريقك الأول عشان تبدأ المسابقة</p>' +
+        '<button type="button" class="tm-need-b">روح لاختيار الفريق</button>';
+      document.body.appendChild(el);
+      el.querySelector('.tm-need-b').onclick = function () {
+        el.style.display = 'none';
+        var c = document.getElementById('tmCard');
+        if (!c) return;
+        c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        c.classList.add('tm-hi');
+        setTimeout(function () { c.classList.remove('tm-hi'); }, 1800);
+      };
+    }
+    el.style.display = 'block';
+  }
+  function startBlock(e) {
+    if (!TEAMKNOWN || MYTEAM) return;
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var card = b.closest('.card') || b.parentNode;
+    if (!card || (card.textContent || '').indexOf('مسابقة العربي') < 0) return;
+    e.preventDefault(); e.stopPropagation();
+    needTeam();
+  }
+  document.addEventListener('click', startBlock, true);
+  /* deep link from the home board: /exam.html#comp */
+  function jumpHash() {
+    if (window.__tmJump) return;
+    var h = (location.hash || '').toLowerCase();
+    if (h !== '#comp' && h !== '#team') return;
+    var wrap = document.getElementById('listWrap');
+    if (!wrap || wrap.classList.contains('hide')) return;
+    var c = document.getElementById('tmCard');
+    if (!c) return;
+    window.__tmJump = true;
+    setTimeout(function () {
+      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      c.classList.add('tm-hi');
+      setTimeout(function () { c.classList.remove('tm-hi'); }, 2000);
+    }, 300);
+  }
   /* keep the card in sync with the current account */
   function sync() {
     if (!document.getElementById('list')) return;
@@ -177,7 +232,8 @@
     sync();
     whenLine();
     startGuard();
-    setInterval(sync, 2000);
+    jumpHash();
+    setInterval(function () { sync(); jumpHash(); }, 2000);
     setInterval(whenLine, 2500);
     setInterval(startGuard, 2500);
     setInterval(function () { if (running()) chip(); }, 1500);
