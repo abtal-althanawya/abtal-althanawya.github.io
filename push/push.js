@@ -152,7 +152,7 @@
     if (document.querySelector('.hx-banner') && !document.getElementById('liveBoard') && !document.getElementById('teamBoardLoader')) {
       var s = document.createElement('script');
       s.id = 'teamBoardLoader';
-      s.src = '/team-board.js?v=3';
+      s.src = '/team-board.js?v=4';
       s.defer = true;
       document.head.appendChild(s);
     }
