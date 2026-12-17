@@ -46,7 +46,22 @@
     if (team) {
       g.disabled = true; b.disabled = true;
       if (lock) lock.textContent = 'اختيارك اتقفل: ' + (team === 'girls' ? 'فريق البنات' : 'فريق الشباب');
+    } else {
+      g.disabled = false; b.disabled = false;
+      if (lock) lock.textContent = '';
     }
+  }
+  /* fetch the current account's team and repaint the card */
+  function refresh(card) {
+    if (!card) return;
+    var t = tok();
+    card.dataset.tk = t || '';
+    if (!t) { paint(card, null); return; }
+    rpc('exam_my_team', { p_token: t }).then(function (r) {
+      if (!r || !r.ok) return;
+      if (card.dataset.tk !== t) return;
+      paint(card, r.team || null);
+    });
   }
   function teamCard() {
     if (document.getElementById('tmCard')) return document.getElementById('tmCard');
@@ -62,11 +77,12 @@
     list.parentNode.insertBefore(card, list);
     card.querySelector('.tm-b.g').onclick = function () { pick('girls'); };
     card.querySelector('.tm-b.b').onclick = function () { pick('boys'); };
-    rpc('exam_my_team', { p_token: tok() }).then(function (r) { if (r && r.ok && r.team) paint(card, r.team); });
+    refresh(card);
     return card;
   }
   function pick(team) {
     var card = document.getElementById('tmCard'); if (!card) return;
+    card.dataset.tk = tok() || '';
     rpc('exam_set_team', { p_token: tok(), p_exam_id: EXAM, p_team: team }).then(function (r) {
       if (r && r.ok) { paint(card, r.team || team); }
       else if (r && r.err === 'locked') { paint(card, r.team); }
@@ -147,14 +163,22 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) logExit(); });
   window.addEventListener('blur', logExit);
   /* ---------- boot ---------- */
+  /* keep the card in sync with the current account */
+  function sync() {
+    if (!document.getElementById('list')) return;
+    var card = document.getElementById('tmCard');
+    if (!tok()) { if (card && card.parentNode) card.parentNode.removeChild(card); return; }
+    if (!card) { teamCard(); return; }
+    if (card.dataset.tk !== tok()) refresh(card);
+  }
   function boot() {
     style();
     if (!document.getElementById('list')) { setTimeout(boot, 800); return; }
-    if (!tok()) return;
-    teamCard();
+    sync();
     whenLine();
-    setInterval(whenLine, 2500);
     startGuard();
+    setInterval(sync, 2000);
+    setInterval(whenLine, 2500);
     setInterval(startGuard, 2500);
     setInterval(function () { if (running()) chip(); }, 1500);
   }
