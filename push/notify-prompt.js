@@ -100,7 +100,7 @@
   function start() {
     var tries = 0;
     (function waitGate() {
-      if (gateOpen() && tries < 4500) { tries++; setTimeout(waitGate, 400); return; }
+      if (gateOpen() && tries < 4500) { tries++; setTimeout(waitGate, 150); return; }
       setTimeout(function () {
         if (document.visibilityState !== 'visible') { document.addEventListener('visibilitychange', function once() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', once); show(); } }); return; }
         show();
