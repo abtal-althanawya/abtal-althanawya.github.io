@@ -167,3 +167,15 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
 })();
+
+
+/* first-visit notifications prompt (home page only) */
+(function () {
+  if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+  if (document.getElementById('abtalNpLoader')) return;
+  var s = document.createElement('script');
+  s.id = 'abtalNpLoader';
+  s.src = '/push/notify-prompt.js?v=1';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
