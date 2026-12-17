@@ -83,11 +83,27 @@
       } catch (e) { done(false); }
     });
   }
+  // البوابة (دعاء طلب العلم + بوابة الدخول) لازم تتقفل الأول — مفيش نافذة فوقها
+  function gateOpen() {
+    var ids = ['gate', 'authgate'];
+    for (var i = 0; i < ids.length; i++) {
+      var g = document.getElementById(ids[i]);
+      if (!g) continue;
+      if (g.classList && g.classList.contains('on')) return true;
+      if (g.offsetParent !== null && getComputedStyle(g).display !== 'none') return true;
+    }
+    return false;
+  }
+
   function start() {
-    setTimeout(function () {
-      if (document.visibilityState !== 'visible') { document.addEventListener('visibilitychange', function once() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', once); show(); } }); return; }
-      show();
-    }, DELAY);
+    var tries = 0;
+    (function waitGate() {
+      if (gateOpen() && tries < 4500) { tries++; setTimeout(waitGate, 400); return; }
+      setTimeout(function () {
+        if (document.visibilityState !== 'visible') { document.addEventListener('visibilitychange', function once() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', once); show(); } }); return; }
+        show();
+      }, DELAY);
+    })();
   }
   if (document.readyState === 'complete' || document.readyState === 'interactive') start(); else document.addEventListener('DOMContentLoaded', start);
 })();
