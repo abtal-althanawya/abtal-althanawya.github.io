@@ -110,7 +110,7 @@
         if (n.querySelector('.tm-when')) { n.dataset.tmDone = '1'; continue; }
         var d = document.createElement('div');
         d.className = 'tm-when';
-        d.textContent = 'هيفتح الخميس ١٧ ديسمبر ١٠:٠٠ بالليل، وآخر ميعاد للبدء ١٠:٣٠، والقفل ١١:٣٠';
+        d.textContent = 'هيفتح الخميس ١٧ ديسمبر ٩:٠٠ بالليل، وآخر ميعاد للبدء ٩:٣٠، والقفل ١٠:٣٠';
         n.appendChild(d);
         n.dataset.tmDone = '1';
       }
@@ -118,7 +118,7 @@
   }
 
   /* ---------- آخر ميعاد للبدء ---------- */
-  var CUTOFF = new Date('2026-12-17T22:30:00+02:00').getTime();
+  var CUTOFF = new Date('2026-12-17T21:30:00+02:00').getTime();
   function startGuard() {
     if (Date.now() < CUTOFF) return;
     var list = document.getElementById('list'); if (!list) return;
@@ -130,7 +130,7 @@
       if (!card || (card.textContent || '').indexOf('مسابقة العربي') < 0) continue;
       b.dataset.tmCut = '1';
       b.disabled = true;
-      b.textContent = 'آخر ميعاد لبدء المسابقة كان ١٠:٣٠';
+      b.textContent = 'آخر ميعاد لبدء المسابقة كان ٩:٣٠';
       b.style.opacity = '.6';
     }
   }
@@ -172,6 +172,73 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) logExit(); });
   window.addEventListener('blur', logExit);
   /* ---------- boot ---------- */
+  /* celebration sound + message when the attempt is submitted */
+  var DID = false;
+  function celebrate() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var ac = new AC(); var t0 = ac.currentTime + 0.03;
+      var master = ac.createGain(); master.gain.value = 0.8; master.connect(ac.destination);
+      var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400; lp.connect(master);
+      function brass(f, s, d, amp) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + s);
+        g.gain.exponentialRampToValueAtTime(amp, t0 + s + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + s + d);
+        o.connect(g); g.connect(lp);
+        o.start(t0 + s); o.stop(t0 + s + d + 0.03);
+      }
+      function kick(s, amp) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(150, t0 + s);
+        o.frequency.exponentialRampToValueAtTime(45, t0 + s + 0.14);
+        g.gain.setValueAtTime(amp, t0 + s);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + s + 0.20);
+        o.connect(g); g.connect(master);
+        o.start(t0 + s); o.stop(t0 + s + 0.22);
+      }
+      function noise(s, d, amp, freq, q) {
+        var n = Math.floor(ac.sampleRate * d), buf = ac.createBuffer(1, n, ac.sampleRate), ch = buf.getChannelData(0);
+        for (var i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+        var src = ac.createBufferSource(); src.buffer = buf;
+        var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq || 2200; bp.Q.value = q || 0.9;
+        var g = ac.createGain(); g.gain.setValueAtTime(amp, t0 + s); g.gain.exponentialRampToValueAtTime(0.0001, t0 + s + d);
+        src.connect(bp); bp.connect(g); g.connect(master);
+        src.start(t0 + s); src.stop(t0 + s + d);
+      }
+      brass(523.25, 0.00, 0.16, 0.20); brass(659.25, 0.00, 0.16, 0.16); brass(783.99, 0.00, 0.16, 0.14);
+      kick(0.00, 0.55);
+      brass(392.00, 0.16, 0.11, 0.18); brass(440.00, 0.28, 0.11, 0.19); brass(493.88, 0.40, 0.11, 0.20);
+      noise(0.16, 0.09, 0.18, 2400, 1.1); noise(0.40, 0.09, 0.20, 2400, 1.1);
+      brass(523.25, 0.50, 0.14, 0.22); brass(659.25, 0.50, 0.14, 0.18); brass(783.99, 0.50, 0.14, 0.16);
+      kick(0.50, 0.60);
+      brass(523.25, 0.66, 0.95, 0.18); brass(659.25, 0.66, 0.95, 0.16);
+      brass(783.99, 0.66, 0.95, 0.15); brass(1046.50, 0.68, 0.90, 0.15);
+      kick(0.66, 0.70); noise(0.66, 0.22, 0.22, 3000, 0.7);
+      var k = 0, s2 = 0.66;
+      while (s2 < 2.15) { if (k % 2 === 0) kick(s2, 0.30); else noise(s2, 0.10, 0.16, 2400, 1.1); s2 += 0.17; k++; }
+      var c = 0.80;
+      while (c < 2.30) { noise(c, 0.05, 0.10 + Math.random() * 0.08, 2600, 0.8); c += 0.02 + Math.random() * 0.02; }
+      setTimeout(function () { try { ac.close(); } catch (e) {} }, 3200);
+    } catch (e) {}
+  }
+  function finished() {
+    var w = document.getElementById('runWrap'), r = document.getElementById('resWrap');
+    if (!r || !w) return;
+    if (!w.classList.contains('hide')) { DID = false; return; }
+    if (r.classList.contains('hide') || DID) return;
+    DID = true;
+    celebrate();
+    var t = document.getElementById('tmDone');
+    if (!t) {
+      t = document.createElement('div'); t.id = 'tmDone'; t.className = 'tm-need'; document.body.appendChild(t);
+    }
+    t.innerHTML = '<p class="tm-need-t">خلصت! إجاباتك اتسجلت — استنى النتيجة بعد القفل</p>';
+    t.style.display = 'block';
+    setTimeout(function () { t.style.display = 'none'; }, 5000);
+  }
   /* gate: the competition cannot start before a team is picked */
   function needTeam() {
     var el = document.getElementById('tmNeed');
@@ -233,7 +300,7 @@
     whenLine();
     startGuard();
     jumpHash();
-    setInterval(function () { sync(); jumpHash(); }, 2000);
+    setInterval(function () { sync(); jumpHash(); finished(); }, 2000);
     setInterval(whenLine, 2500);
     setInterval(startGuard, 2500);
     setInterval(function () { if (running()) chip(); }, 1500);

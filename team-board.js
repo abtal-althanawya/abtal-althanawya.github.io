@@ -6,8 +6,8 @@
   var SB = 'https://zcamgbtmwwwcumidavut.supabase.co';
   var K = 'sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
   var EXAM = 'ar-comp-2027';
-  var OPEN = new Date('2026-12-17T22:00:00+02:00').getTime();
-  var CLOSE = new Date('2026-12-17T23:30:00+02:00').getTime();
+  var OPEN = new Date('2026-12-17T21:00:00+02:00').getTime();
+  var CLOSE = new Date('2026-12-17T22:30:00+02:00').getTime();
   function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
   function pad(n) { n = String(n); return ar(n.length < 2 ? '0' + n : n); }
   var CSS = '.lb{position:relative;margin:10px 0 20px;border-radius:28px;padding:16px 14px 0;overflow:hidden;isolation:isolate;' +
@@ -87,8 +87,8 @@
     '<a class="lb-side b" href="/exam.html#comp"><b id="lbCntB">--</b><span>الشباب مشترك</span></a></div>' +
     '<a class="lb-cta" id="lbCta" href="/exam.html#comp">اختار فريقك وابدأ</a>' +
     '<div id="lbPod" style="display:none"></div>' +
-    '<div class="lb-foot" id="lbFoot">بتفتح <b>١٠:٠٠ بالليل</b>، وبتتقفل <span class="amber">١١:٣٠</span></div>' +
-    '<div class="lb-tick"><div class="lb-tick-in"><span>الليلة ١٠:٠٠ · ٥٠ سؤال · ٩٠ دقيقة · اختار فريقك · ابدأ · خلّي اسمك فوق</span><span>الليلة ١٠:٠٠ · ٥٠ سؤال · ٩٠ دقيقة · اختار فريقك · ابدأ · خلّي اسمك فوق</span></div></div>' +
+    '<div class="lb-foot" id="lbFoot">بتفتح <b>٩:٠٠ بالليل</b>، وبتتقفل <span class="amber">١٠:٣٠</span></div>' +
+    '<div class="lb-tick"><div class="lb-tick-in"><span>الليلة ٩:٠٠ · ٥٠ سؤال · ٩٠ دقيقة · اختار فريقك · ابدأ · خلّي اسمك فوق</span><span>الليلة ٩:٠٠ · ٥٠ سؤال · ٩٠ دقيقة · اختار فريقك · ابدأ · خلّي اسمك فوق</span></div></div>' +
     '</section>';
   var sec = wrap.firstElementChild;
   host.parentNode.insertBefore(sec, host);
@@ -117,7 +117,7 @@
     if (now < CLOSE) {
       if (cta) cta.textContent = 'ابدأ المسابقة دلوقتي';
       var lab = document.getElementById('lbFoot');
-      if (lab) lab.innerHTML = 'المسابقة شغالة دلوقتي، وبتتقفل <span class="amber">١١:٣٠</span>';
+      if (lab) lab.innerHTML = 'المسابقة شغالة دلوقتي، وبتتقفل <span class="amber">١٠:٣٠</span>';
       clearInterval(iv);
       return;
     }
