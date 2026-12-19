@@ -2,6 +2,9 @@
 // بتشتغل من pg_cron كل ١٠ دقايق في نافذة المساء، وبتقرر بنفسها:
 //   الساعة ٨–٩ بالليل (القاهرة) → تذكير بأسماء امتحانات النهاردة
 //   الساعة ١٠–١١ بالليل → «الامتحان بدأ» من غير أسماء
+// المصدر الأساسي: push/schedule.json (سطر لكل ليلة فيها امتحان).
+// لو مفيش سطر لتاريخ النهاردة، بنرجع لكروت الصفحة الرئيسية (tn-card / exwrap).
+// قاعدة: أي امتحان بيتضاف على exam.html لازم يتضاف معاه كارت tn-card في index.html، ويفضل كمان سطر في schedule.json.
 // مفيش إرسال لو مفيش امتحان متسجل على الموقع بتاريخ النهاردة.
 // الـguard: قبل أي إرسال بنسأل OneSignal لو الرسالة دي اتبعتت النهاردة، فمفيش تكرار
 // حتى لو الـcron اشتغل كذا مرة أو جيت هاب اشتغل في نفس الوقت.
@@ -39,6 +42,22 @@ function todayExams(html, dateStr) {
     }
   }
   return short.length ? short : long;
+}
+
+async function scheduleNames(dateStr) {
+  // المصدر الأساسي: ملف ثابت في الريبو، بيتحدث مع كل ليلة فيها امتحان
+  try {
+    const res = await fetch(`${SITE}push/schedule.json?v=${Date.now()}`, { headers: { 'cache-control': 'no-cache' } });
+    if (!res.ok) return { names: [], found: false };
+    const j = await res.json();
+    const row = (j.nights || []).find((n) => n && n.day === dateStr);
+    if (!row) return { names: [], found: false };
+    const names = (row.names || []).map((s) => String(s).trim()).filter(Boolean);
+    return { names: [...new Set(names)], found: true };
+  } catch (e) {
+    console.log('schedule read failed', e.message);
+    return { names: [], found: false };
+  }
 }
 
 function buildMessage(mode, exams, minsLeft) {
@@ -100,19 +119,26 @@ Deno.serve(async (req) => {
   }
 
   let exams = [];
-  try {
-    const res = await fetch(`${SITE}?v=${Date.now()}`, { headers: { 'cache-control': 'no-cache' } });
-    if (!res.ok) throw new Error(`site ${res.status}`);
-    exams = todayExams(await res.text(), date);
-  } catch (e) {
-    return Response.json({ ok: false, error: `site fetch failed: ${e.message}`, date, hour, mode }, { status: 502 });
+  let source = 'schedule';
+  const sched = await scheduleNames(date);
+  if (sched.names.length) {
+    exams = sched.names;
+  } else {
+    source = 'html';
+    try {
+      const res = await fetch(`${SITE}?v=${Date.now()}`, { headers: { 'cache-control': 'no-cache' } });
+      if (!res.ok) throw new Error(`site ${res.status}`);
+      exams = todayExams(await res.text(), date);
+    } catch (e) {
+      return Response.json({ ok: false, error: `site fetch failed: ${e.message}`, date, hour, mode }, { status: 502 });
+    }
   }
 
   if (!exams.length && mode !== 'test') {
-    return Response.json({ ok: true, skipped: 'no exam today', date, hour, mode });
+    return Response.json({ ok: true, skipped: 'no exam today', source, date, hour, mode });
   }
   if (await alreadySent(APP_ID, API_KEY, mode, date)) {
-    return Response.json({ ok: true, skipped: 'already sent', date, hour, mode });
+    return Response.json({ ok: true, skipped: 'already sent', source, date, hour, mode });
   }
 
   const minsLeft = 22 * 60 - (Number(new Intl.DateTimeFormat('en-CA', {
@@ -139,5 +165,5 @@ Deno.serve(async (req) => {
     body: JSON.stringify(payload),
   });
   const body = await send.text();
-  return Response.json({ ok: send.ok, status: send.status, mode, date, exams, onesignal: body.slice(0, 400) });
+  return Response.json({ ok: send.ok, status: send.status, mode, source, date, exams, onesignal: body.slice(0, 400) });
 });
