@@ -1,0 +1,37 @@
+name: إشعار امتحان الليلة
+
+# رسالتين في اليوم بتوقيت القاهرة:
+#   ٨:٠٠ بالليل  → تذكير: «امتحانات النهاردة … باقي ساعتين»
+#   ١٠:٠٠ بالليل → البدء: «الامتحان بدأ …»
+#
+# الإرسال اليومي بقى من مسار واحد بس: وظيفة مجدولة على Supabase (abtal-tonight-notify)
+# بتنده دالة السيرفر tonight-notify. الملف ده تشغيل يدوي فقط (workflow_dispatch)
+# عشان مايبقاش فيه مسارين بيبعتوا في نفس الوقت.
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'للتجربة: yes (رسالة تناسب الساعة الحالية أو تجربة صريحة) أو start أو reminder أو test'
+        required: false
+        default: 'no'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: ابعت إشعار امتحان الليلة
+        env:
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: node .github/scripts/tonight-notify.mjs
