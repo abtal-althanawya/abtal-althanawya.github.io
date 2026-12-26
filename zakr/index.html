@@ -572,7 +572,8 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{set
 $('printBtn').addEventListener('click',()=>window.print());
 $('newBtn').addEventListener('click',()=>{
   $('resultWrap').style.display='none'; $('uploadWrap').style.display='block';
-  $('foot').classList.remove('on'); picked=[]; $('goBtn').disabled=true;
+  $('foot').classList.remove('on'); picked=[]; $('goBtn').disabled=true; $('goBtn').textContent='افتح الدرس';
+  const fi=$('file'); if(fi) fi.value='';
   $('dropTitle').textContent='اختار ملف أو صور من موبايلك'; $('dropSub').textContent='PDF أو صور · لحد ٢٠ صفحة';
   pdfDoc=null; pdfPages=0; $('rng').style.display='none'; hideProg();
   $('drop').classList.remove('on'); setSteps(0); window.scrollTo({top:0});
