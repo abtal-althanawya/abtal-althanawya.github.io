@@ -64,6 +64,19 @@ input{font:inherit}
 .step.now{color:var(--blue)}
 .step.now .d{background:var(--blue);box-shadow:0 0 0 4px rgba(56,189,248,.18)}
 .note{font-size:11.5px;color:var(--tx3);text-align:center;margin:12px 0 0}
+.rng{margin:12px 0 0;background:#0d1727;border:1.4px solid var(--line);border-radius:14px;padding:11px 12px}
+.rngTop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--tx2)}
+.rngTop b{color:var(--tx);font-size:12.5px}
+.rngRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.rngF{display:flex;align-items:center;gap:7px;background:#111f33;border:1px solid var(--line);border-radius:11px;padding:6px 9px;font-size:11px;color:var(--tx2)}
+.rngF input{flex:1;min-width:0;width:100%;background:transparent;border:0;color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-align:center;outline:none}
+.rngOut{margin:9px 0 0;font-size:11.5px;font-weight:700;color:#93c5fd}
+.rngOut.warn{color:#fcd34d}
+.prog{display:none;margin:12px 0 0}
+.prog.on{display:block}
+.pbar{height:7px;border-radius:99px;background:#16233a;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#f97316);transition:width .25s}
+.ptxt{margin:7px 0 0;font-size:11.5px;color:var(--tx2);font-weight:700}
 .err{background:#2a1013;border:1px solid #7f1d1d;color:#fecaca;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:12px 0 0;display:none}
 /* login */
 .field{width:100%;background:#0b1526;border:1.5px solid var(--line);border-radius:13px;padding:13px;color:var(--tx);margin:0 0 10px}
@@ -185,9 +198,20 @@ input{font:inherit}
       <label class="drop" id="drop">
         <input type="file" id="file" accept="application/pdf,image/*" multiple>
         <b id="dropTitle">اختار ملف أو صور من موبايلك</b>
-        <span id="dropSub">PDF أو صور · أول ٨ صفحات</span>
+        <span id="dropSub">PDF أو صور · لحد ٢٠ صفحة</span>
       </label>
+
+      <div class="rng" id="rng" style="display:none">
+        <div class="rngTop"><b id="rngInfo">—</b><span id="rngHint">اختار لحد ٢٠ صفحة</span></div>
+        <div class="rngRow">
+          <label class="rngF"><span>من صفحة</span><input id="pFrom" inputmode="numeric" value="1"></label>
+          <label class="rngF"><span>لصفحة</span><input id="pTo" inputmode="numeric" value="20"></label>
+        </div>
+        <div class="rngOut" id="rngOut"></div>
+      </div>
+
       <button class="btn amber" id="goBtn" style="margin-top:12px" disabled>افتح الدرس</button>
+      <div class="prog" id="prog"><div class="pbar"><i id="pfill"></i></div><div class="ptxt" id="ptxt"></div></div>
       <div class="steps" id="steps">
         <div class="step" data-s="1"><span class="d"></span>بنقرا الصفحات</div>
         <div class="step" data-s="2"><span class="d"></span>بنطلّع النقاط والقوانين</div>
@@ -237,7 +261,7 @@ input{font:inherit}
 const SBU='https://zcamgbtmwwwcumidavut.supabase.co';
 const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const SBK='sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
-const TK='abtal-exam-token', MAXP=8, MAXW=1100;
+const TK='abtal-exam-token', MAXP=20, CHUNK=10, MAXW=1100;
 const $=id=>document.getElementById(id);
 const tok=()=>{try{return localStorage.getItem(TK)||''}catch(e){return ''}};
 
@@ -285,31 +309,87 @@ function fit(c){ if(c.width<=MAXW) return c;
   d.getContext('2d').drawImage(c,0,0,d.width,d.height); return d; }
 const jpg=c=>fit(c).toDataURL('image/jpeg',0.82);
 
-async function pdfToImages(file){
-  const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs');
-  pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs';
-  const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
-  const n=Math.min(doc.numPages,MAXP), out=[];
-  for(let i=1;i<=n;i++){
+let pdfjsLib=null;
+async function loadPdf(file){
+  if(!pdfjsLib){
+    pdfjsLib=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs';
+  }
+  return pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+}
+async function renderRange(doc,a,b,onP){
+  const out=[];
+  for(let i=a;i<=b;i++){
     const page=await doc.getPage(i), vp=page.getViewport({scale:2});
     const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
     await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-    out.push(jpg(c));
+    out.push(jpg(c)); if(onP) onP(i-a+1,b-a+1);
   }
   return out;
 }
-function imageToJpeg(file){return new Promise((res,rej)=>{
-  const img=new Image();
-  img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
-    c.getContext('2d').drawImage(img,0,0);res(jpg(c));URL.revokeObjectURL(img.src)};
-  img.onerror=()=>rej(new Error('img')); img.src=URL.createObjectURL(file);});}
+function showProg(txt,pct){
+  $('prog').classList.add('on');
+  if(typeof pct==='number') $('pfill').style.width=Math.max(0,Math.min(100,pct))+'%';
+  $('ptxt').textContent=txt;
+}
+function hideProg(){ $('prog').classList.remove('on'); $('pfill').style.width='0%'; }
 
-let picked=[];
-$('file').addEventListener('change',e=>{
-  picked=[...e.target.files];
-  if(picked.length){$('dropTitle').textContent=picked.length===1?picked[0].name:picked.length+' ملفات';$('dropSub').textContent='جاهز للرفع';$('drop').classList.add('on')}
-  $('goBtn').disabled=!picked.length; $('err').style.display='none';
+let picked=[], pdfDoc=null, pdfPages=0;
+const unitsFor=n=>n>CHUNK?2:1;
+
+function clampRange(){
+  const n=pdfDoc?pdfPages:picked.length;
+  if(!n) return {a:1,b:1,count:0,n:0};
+  let a=parseInt($('pFrom').value||'1',10); if(!a||a<1) a=1; if(a>n) a=n;
+  let b=parseInt($('pTo').value||String(n),10); if(!b||b<a) b=a; if(b>n) b=n;
+  if(b-a+1>MAXP) b=a+MAXP-1;
+  $('pFrom').value=a; $('pTo').value=b;
+  return {a:a,b:b,count:b-a+1,n:n};
+}
+function paintRange(){
+  const btn=$('goBtn');
+  if(!pdfDoc && !picked.length){ $('rng').style.display='none'; btn.textContent='افتح الدرس'; return; }
+  const r=clampRange(), u=unitsFor(r.count);
+  $('rng').style.display='block';
+  $('rngInfo').textContent=(pdfDoc? 'الملف '+ar(r.n)+' صفحة' : ar(r.n)+' صورة');
+  $('rngHint').textContent='اختار لحد '+ar(MAXP)+' صفحة';
+  const out=$('rngOut');
+  out.textContent='هتبعت '+ar(r.count)+' صفحة'+(u>1?' · هياخد '+ar(u)+' من ملفاتك النهاردة':'');
+  out.classList.toggle('warn',u>1);
+  if(!btn.disabled) btn.textContent='افتح الدرس ('+ar(r.count)+' صفحة)';
+}
+
+$('file').addEventListener('change',async e=>{
+  picked=[...e.target.files]; pdfDoc=null; pdfPages=0;
+  $('err').style.display='none';
+  if(!picked.length){ $('goBtn').disabled=true; paintRange(); return; }
+  const singlePdf = picked.length===1 && (picked[0].type==='application/pdf'||/\.pdf$/i.test(picked[0].name));
+  $('dropTitle').textContent = picked.length===1 ? picked[0].name : ar(picked.length)+' صور';
+  $('drop').classList.add('on');
+  $('goBtn').disabled=true;
+  if(singlePdf){
+    $('dropSub').textContent='بقرا عدد الصفحات…';
+    try{
+      const doc=await loadPdf(picked[0]);
+      pdfDoc=doc; pdfPages=doc.numPages;
+      $('dropSub').textContent='جاهز';
+      $('pFrom').value=1; $('pTo').value=Math.min(MAXP,pdfPages);
+    }catch(err){
+      $('dropSub').textContent='مش عارف أقرا الملف';
+      $('err').textContent='الملف مش مقروء. جرّب PDF تاني أو صوّر الصفحات.';
+      $('err').style.display='block';
+      return;
+    }
+  }else{
+    $('dropSub').textContent='جاهز';
+    $('pFrom').value=1; $('pTo').value=Math.min(MAXP,picked.length);
+  }
+  paintRange();
+  $('goBtn').disabled=false;
+  paintRange();
 });
+$('pFrom').addEventListener('input',paintRange);
+$('pTo').addEventListener('input',paintRange);
 
 function setSteps(n){
   document.querySelectorAll('#steps .step').forEach(s=>{
@@ -319,21 +399,36 @@ function setSteps(n){
 
 $('goBtn').addEventListener('click',async()=>{
   const err=$('err'); err.style.display='none';
-  const b=$('goBtn'); b.disabled=true; b.textContent='بيشتغل…';
+  const btn=$('goBtn'); btn.disabled=true; btn.textContent='بيشتغل…';
+  let tick=null;
   try{
     setSteps(1);
+    const R=clampRange();
     let imgs=[];
-    for(const f of picked){
-      if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)) imgs=imgs.concat(await pdfToImages(f));
-      else if(f.type.startsWith('image/')) imgs.push(await imageToJpeg(f));
-      if(imgs.length>=MAXP) break;
+    if(pdfDoc){
+      imgs=await renderRange(pdfDoc,R.a,R.b,(i,n)=>showProg('بقرا صفحة '+ar(i)+' من '+ar(n),(i/n)*50));
+    }else{
+      let k=0;
+      for(const f of picked){
+        if(imgs.length>=MAXP) break;
+        k++;
+        if(f.type.startsWith('image/')) imgs.push(await imageToJpeg(f));
+        showProg('بجهّز صورة '+ar(k)+' من '+ar(picked.length),(k/picked.length)*50);
+      }
+      imgs=imgs.slice(0,MAXP);
     }
-    imgs=imgs.slice(0,MAXP);
     if(!imgs.length) throw new Error('nofile');
     setSteps(2);
+    const t0=Date.now();
+    showProg('ببعت '+ar(imgs.length)+' صفحة للتحليل…',58);
+    tick=setInterval(()=>{
+      const sec=Math.round((Date.now()-t0)/1000);
+      showProg('بشتغل على الدرس… ('+ar(sec)+' ثانية)',Math.min(96,58+sec*1.2));
+    },1000);
     const r=await fetch(SBU+'/functions/v1/study-ai',{method:'POST',
       headers:{'Content-Type':'application/json','apikey':SBK,'Authorization':'Bearer '+SBK},
       body:JSON.stringify({token:tok(),images:imgs})});
+    if(tick){clearInterval(tick);tick=null}
     setSteps(3);
     const j=await r.json().catch(()=>({ok:false,err:'server'}));
     if(!j.ok){
@@ -343,12 +438,18 @@ $('goBtn').addEventListener('click',async()=>{
       throw new Error(m[j.err]||('حصل خطأ: '+(j.err||'server')));
     }
     setSteps(4);
+    showProg('خلصت، بجهّز العرض…',100);
     render(j.data);
+    hideProg();
     if(typeof j.left==='number') $('quota').textContent='باقي '+ar(j.left)+' من '+ar(j.cap||3)+' النهاردة';
   }catch(e){
+    hideProg();
     err.textContent=e.message==='nofile'?'اختار ملف أو صور الأول.':(e.message||'حصل خطأ، جرّب تاني.');
     err.style.display='block'; setSteps(0);
-  }finally{ b.disabled=false; b.textContent='افتح الدرس'; }
+  }finally{
+    if(tick) clearInterval(tick);
+    btn.disabled=false; btn.textContent='افتح الدرس'; paintRange();
+  }
 });
 
 /* ---------- render ---------- */
