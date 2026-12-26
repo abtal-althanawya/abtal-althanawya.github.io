@@ -269,8 +269,8 @@ const TK='abtal-exam-token', MAXP=20, CHUNK=10, MAXW=1100;
 const $=id=>document.getElementById(id);
 const tok=()=>{try{return localStorage.getItem(TK)||''}catch(e){return ''}};
 
-/* read the student's remaining allowance on load */
-(async()=>{
+/* read the student's remaining allowance */
+async function refreshQuota(){
   try{
     const t=tok(); if(!t) return;
     const r=await fetch(SBU+'/rest/v1/rpc/ai_study_status',{method:'POST',
@@ -279,7 +279,8 @@ const tok=()=>{try{return localStorage.getItem(TK)||''}catch(e){return ''}};
     const j=await r.json().catch(()=>null);
     if(j && j.ok && typeof j.left==='number') document.getElementById('quota').textContent='باقي '+ar(j.left)+' من '+ar(j.cap)+' النهاردة';
   }catch(_){}
-})();
+}
+refreshQuota();
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function gate(){
@@ -287,6 +288,7 @@ function gate(){
   $('loginWrap').style.display=t?'none':'block';
   $('uploadWrap').style.display=t?'block':'none';
   if(!t){$('resultWrap').style.display='none';$('foot').classList.remove('on')}
+  else refreshQuota();
 }
 gate();
 
