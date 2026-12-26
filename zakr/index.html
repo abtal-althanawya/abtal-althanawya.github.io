@@ -312,6 +312,43 @@ function fit(c){ if(c.width<=MAXW) return c;
   d.width=Math.round(c.width*s); d.height=Math.round(c.height*s);
   d.getContext('2d').drawImage(c,0,0,d.width,d.height); return d; }
 const jpg=c=>fit(c).toDataURL('image/jpeg',0.82);
+const IMGMAX=1400;
+const isImg=f=>!!f && (String(f.type||'').startsWith('image/') || /\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i.test(f.name||''));
+async function imageToJpeg(file){
+  let src=null, url=null;
+  try{
+    if(window.createImageBitmap){
+      try{ src=await createImageBitmap(file,{imageOrientation:'from-image'}); }
+      catch(_){ src=await createImageBitmap(file); }
+    }
+    if(!src){
+      url=URL.createObjectURL(file);
+      src=await new Promise((res,rej)=>{
+        const im=new Image();
+        im.onload=()=>res(im);
+        im.onerror=()=>rej(new Error('bad'));
+        im.src=url;
+      });
+    }
+    const w=src.width||src.naturalWidth, h=src.height||src.naturalHeight;
+    if(!w||!h) throw new Error('bad');
+    const scale=Math.min(1,IMGMAX/Math.max(w,h));
+    const cw=Math.max(1,Math.round(w*scale)), ch=Math.max(1,Math.round(h*scale));
+    const c=document.createElement('canvas'); c.width=cw; c.height=ch;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,cw,ch);
+    ctx.drawImage(src,0,0,cw,ch);
+    if(src.close) src.close();
+    if(url) URL.revokeObjectURL(url);
+    const out=c.toDataURL('image/jpeg',0.8);
+    if(out.length<2000) throw new Error('bad');
+    return out;
+  }catch(e){
+    if(url) URL.revokeObjectURL(url);
+    const nm=(file&&file.name)?('«'+file.name+'» '):'';
+    throw new Error('مش عارف أقرا الصورة '+nm+'— حوّلها JPG أو ارفعها PDF وجرّب تاني.');
+  }
+}
 
 let pdfjsLib=null;
 async function loadPdf(file){
@@ -385,6 +422,19 @@ $('file').addEventListener('change',async e=>{
       return;
     }
   }else{
+    const bad=picked.filter(f=>!isImg(f));
+    if(bad.length){
+      $('dropSub').textContent='مش عارف أقرا الملف';
+      $('err').textContent='الملف «'+bad[0].name+'» مش صورة مقروءة. حوّله JPG أو ارفع PDF.';
+      $('err').style.display='block'; $('goBtn').disabled=true; paintRange(); return;
+    }
+    $('dropSub').textContent='بجهّز الصور…';
+    try{ await imageToJpeg(picked[0]); }
+    catch(ex){
+      $('dropSub').textContent='مش عارف أقرا الصورة';
+      $('err').textContent=ex.message; $('err').style.display='block';
+      $('goBtn').disabled=true; paintRange(); return;
+    }
     $('dropSub').textContent='جاهز';
     $('pFrom').value=1; $('pTo').value=Math.min(MAXP,picked.length);
   }
@@ -416,7 +466,7 @@ $('goBtn').addEventListener('click',async()=>{
       for(const f of picked){
         if(imgs.length>=MAXP) break;
         k++;
-        if(f.type.startsWith('image/')) imgs.push(await imageToJpeg(f));
+        if(isImg(f)) imgs.push(await imageToJpeg(f));
         showProg('بجهّز صورة '+ar(k)+' من '+ar(picked.length),(k/picked.length)*50);
       }
       imgs=imgs.slice(0,MAXP);
