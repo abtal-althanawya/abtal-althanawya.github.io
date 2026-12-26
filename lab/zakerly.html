@@ -455,8 +455,9 @@ $('goBtn').addEventListener('click',async()=>{
 /* ---------- render ---------- */
 function render(d){
   if(!d) return;
+  window.__last=d;
   $('lesTitle').textContent=d['عنوان']||'درس';
-  $('lesMeta').textContent=(d['اذكر']||[]).length+' نقطة · '+(d['احل']||[]).length+' سؤال · مسودة تحتاج مراجعة';
+  $('lesMeta').textContent=ar((d['اذكر']||[]).length)+' نقطة · '+ar((d['احل']||[]).length)+' سؤال · مسودة تحتاج مراجعة';
   const z=d['اذكر']||[], r=d['راجع']||[], h=d['احل']||[], t=d['ملخص_١٠_دقائق']||[];
   $('cZ').textContent=ar(z.length); $('cR').textContent=ar(r.length); $('cH').textContent=ar(h.length); $('cT').textContent=ar(t.length)+' خطوة';
 
