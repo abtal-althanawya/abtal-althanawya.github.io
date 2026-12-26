@@ -458,7 +458,7 @@ function render(d){
   $('lesTitle').textContent=d['عنوان']||'درس';
   $('lesMeta').textContent=(d['اذكر']||[]).length+' نقطة · '+(d['احل']||[]).length+' سؤال · مسودة تحتاج مراجعة';
   const z=d['اذكر']||[], r=d['راجع']||[], h=d['احل']||[], t=d['ملخص_١٠_دقائق']||[];
-  $('cZ').textContent=z.length; $('cR').textContent=r.length; $('cH').textContent=h.length; $('cT').textContent=t.length+' خطوة';
+  $('cZ').textContent=ar(z.length); $('cR').textContent=ar(r.length); $('cH').textContent=ar(h.length); $('cT').textContent=ar(t.length)+' خطوة';
 
   $('listZ').innerHTML=z.map((x,i)=>`<div class="pt"><span class="n">${i+1}</span><span class="t">${esc(x)}</span></div>`).join('');
 
@@ -518,7 +518,8 @@ $('printBtn').addEventListener('click',()=>window.print());
 $('newBtn').addEventListener('click',()=>{
   $('resultWrap').style.display='none'; $('uploadWrap').style.display='block';
   $('foot').classList.remove('on'); picked=[]; $('goBtn').disabled=true;
-  $('dropTitle').textContent='اختار ملف أو صور من موبايلك'; $('dropSub').textContent='PDF أو صور · أول ٨ صفحات';
+  $('dropTitle').textContent='اختار ملف أو صور من موبايلك'; $('dropSub').textContent='PDF أو صور · لحد ٢٠ صفحة';
+  pdfDoc=null; pdfPages=0; $('rng').style.display='none'; hideProg();
   $('drop').classList.remove('on'); setSteps(0); window.scrollTo({top:0});
 });
 $('againBtn').addEventListener('click',()=>$('newBtn').click());
