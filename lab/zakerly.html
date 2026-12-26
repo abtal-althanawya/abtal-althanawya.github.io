@@ -34,7 +34,8 @@ body{margin:0;background:var(--bg);color:var(--tx);
 .p{color:var(--tx2);font-size:13.5px;margin:0 0 14px}
 .btn{width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;color:#fff;
   background:linear-gradient(120deg,#0ea5e9,#2563eb);cursor:pointer;box-shadow:0 8px 22px rgba(37,99,235,.28)}
-.btn:disabled{opacity:.5;box-shadow:none;cursor:default}
+.btn:disabled{background:#16223a;color:#6b7f9c;border:1px solid var(--line);box-shadow:none;cursor:default}
+.btn.amber:disabled{background:#221a0e;color:#8a6a3a;border:1px solid #3d2c12}
 .btn.amber{background:linear-gradient(120deg,#f59e0b,#ea580c);box-shadow:0 8px 22px rgba(234,88,12,.25)}
 .btn.ghost{background:var(--card2);border:1px solid var(--line);box-shadow:none;color:var(--tx)}
 input{font:inherit}
@@ -87,8 +88,8 @@ input{font:inherit}
 .panel{display:none}
 .panel.on{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.draft{display:flex;gap:8px;align-items:flex-start;background:#2a1f06;border:1px solid #7c4a03;color:#fcd34d;
-  border-radius:12px;padding:9px 11px;font-size:11.5px;font-weight:700;margin:0 0 12px;line-height:1.7}
+.draft{display:flex;gap:8px;align-items:flex-start;background:#221a08;border:1px solid #6b4103;color:#fcd34d;
+  border-radius:12px;padding:8px 10px;font-size:11px;font-weight:700;margin:0 0 12px;line-height:1.65}
 /* point cards */
 .pt{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 10px}
 .pt .n{flex:none;width:28px;height:28px;border-radius:10px;background:#132c46;color:var(--blue);
@@ -341,7 +342,7 @@ $('goBtn').addEventListener('click',async()=>{
 function render(d){
   if(!d) return;
   $('lesTitle').textContent=d['عنوان']||'درس';
-  $('lesMeta').textContent='مسودة بالذكاء الاصطناعي · '+(d['اذكر']||[]).length+' نقطة · '+(d['احل']||[]).length+' سؤال';
+  $('lesMeta').textContent=(d['اذكر']||[]).length+' نقطة · '+(d['احل']||[]).length+' سؤال · مسودة تحتاج مراجعة';
   const z=d['اذكر']||[], r=d['راجع']||[], h=d['احل']||[], t=d['ملخص_١٠_دقائق']||[];
   $('cZ').textContent=z.length; $('cR').textContent=r.length; $('cH').textContent=h.length; $('cT').textContent=t.length+' خطوة';
 
