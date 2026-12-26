@@ -153,7 +153,7 @@ input{font:inherit}
       <div class="ttl">ذاكرلي</div>
       <div class="sub">أبطال الثانوية العامة ٢٠٢٧</div>
     </div>
-    <span class="q" id="quota">٣ ملفات في اليوم</span>
+    <span class="q" id="quota">الحد اليومي للملفات</span>
   </div>
 
   <div id="loginWrap" class="pad" style="display:none">
@@ -235,6 +235,7 @@ input{font:inherit}
 
 <script type="module">
 const SBU='https://zcamgbtmwwwcumidavut.supabase.co';
+const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const SBK='sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
 const TK='abtal-exam-token', MAXP=8, MAXW=1100;
 const $=id=>document.getElementById(id);
@@ -324,14 +325,14 @@ $('goBtn').addEventListener('click',async()=>{
     setSteps(3);
     const j=await r.json().catch(()=>({ok:false,err:'server'}));
     if(!j.ok){
-      const m={quota:'خلصت الـ٣ ملفات بتوع النهاردة. جرّب بعد ٨ الصبح.',busy:'السيرفر مشغول دلوقتي. جرّب بعد شوية.',
+      const m={quota:'خلصت '+ar(j.cap||3)+' ملفات النهاردة. جرّب بعد ٨ الصبح.',busy:'السيرفر مشغول دلوقتي. جرّب بعد شوية.',
         nokey:'الإعداد ناقص.',auth:'دخولك انتهى، اعمل دخول تاني.',empty:'الملف فاضي أو مش مقروء.',
         parse:'الرد جه ناقص. جرّب تاني.'};
       throw new Error(m[j.err]||('حصل خطأ: '+(j.err||'server')));
     }
     setSteps(4);
     render(j.data);
-    if(typeof j.left==='number') $('quota').textContent='باقي '+j.left+' من ٣ النهاردة';
+    if(typeof j.left==='number') $('quota').textContent='باقي '+ar(j.left)+' من '+ar(j.cap||3)+' النهاردة';
   }catch(e){
     err.textContent=e.message==='nofile'?'اختار ملف أو صور الأول.':(e.message||'حصل خطأ، جرّب تاني.');
     err.style.display='block'; setSteps(0);
