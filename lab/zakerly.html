@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ذاكرلي — تجربة داخلية</title>
+<style>
+:root{--bg:#0a0f1c;--card:#111a2e;--card2:#0f172a;--line:#1e293b;--tx:#e6edf7;--tx2:#93a4bd;--ac:#38bdf8;--ac2:#2563eb;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Kufi Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{max-width:820px;margin:0 auto;padding:14px 12px 60px}
+.top{display:flex;align-items:center;gap:10px;padding:8px 2px 14px}
+.brand{font-weight:800;font-size:15px}
+.pill{margin-inline-start:auto;font-size:11px;font-weight:700;color:#0b1220;background:var(--ac);border-radius:999px;padding:3px 10px}
+.hero{background:linear-gradient(160deg,#0e7490,#1d4ed8);border-radius:18px;padding:20px 16px;margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:23px}
+.hero p{margin:0;font-size:13.5px;color:#dbeafe}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.lbl{font-size:12px;font-weight:800;color:var(--ac);margin:0 0 8px}
+input,button,textarea{font:inherit}
+.in{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--tx);margin:0 0 8px}
+.in:focus{outline:2px solid var(--ac2);border-color:transparent}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-weight:800;color:#fff;background:linear-gradient(120deg,#0ea5e9,#2563eb);cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.ghost{background:#1e293b;color:var(--tx)}
+.file{display:block;border:1.5px dashed #334155;border-radius:14px;padding:18px 12px;text-align:center;color:var(--tx2);font-size:13px;cursor:pointer;background:#0d1526}
+.file input{display:none}
+.hint{font-size:12px;color:var(--tx2);margin:8px 0 0}
+.err{background:#3b0d12;border:1px solid #7f1d1d;color:#fecaca;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0 0;display:none}
+.prog{height:6px;background:#1e293b;border-radius:999px;overflow:hidden;margin-top:10px;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#3b82f6);transition:width .25s}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.sec h2{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+.sec h2 .n{width:26px;height:26px;border-radius:8px;background:var(--ac2);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
+.sec ol,.sec ul{margin:0;padding-inline-start:20px}
+.sec li{margin:0 0 8px;font-size:14px}
+.q{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.q b{display:block;margin-bottom:6px;font-size:14px}
+.q .opt{font-size:13.5px;color:var(--tx2);margin:2px 0}
+.q .ans{font-size:13px;color:#86efac;margin-top:6px}
+.q .why{font-size:12.5px;color:var(--tx2)}
+.plan{display:grid;gap:8px}
+.plan .row{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.plan .t{flex:none;font-weight:800;color:var(--ac);font-size:13px;min-width:52px}
+.plan .a{font-size:13.5px}
+.draft{background:#3a2a08;border:1px solid #a16207;color:#fde68a;border-radius:12px;padding:9px 12px;font-size:12.5px;margin:0 0 12px;font-weight:700}
+.foot{text-align:center;color:#64748b;font-size:12px;margin-top:18px}
+@media print{
+  body{background:#fff;color:#0f172a}
+  .top,.hero,.file,.btn,.hint,.prog,.foot,#loginCard,#upCard{display:none!important}
+  .card,.sec{background:#fff;border-color:#cbd5e1;box-shadow:none}
+  .draft{background:#fff7ed;border-color:#f59e0b;color:#7c2d12}
+  .q{background:#f8fafc;border-color:#e2e8f0}
+  .q .opt{color:#334155}
+  .q .ans{color:#15803d}
+  .q .why{color:#475569}
+  .plan .row{background:#f8fafc;border-color:#e2e8f0}
+  .sec h2 .n{background:#1d4ed8}
+  a[href]:after{content:""}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="brand">أبطال الثانوية العامة ٢٠٢٧</span>
+    <span class="pill">تجربة داخلية</span>
+  </div>
+
+  <div class="hero">
+    <h1>ذاكرلي</h1>
+    <p>ارفع صفحات الدرس (PDF أو صور)، وهنرجعلك أربع حاجات: <b>اذكر</b> · <b>راجع</b> · <b>احل</b> · <b>ملخص ١٠ دقايق</b>.</p>
+  </div>
+
+  <div class="card" id="loginCard" style="display:none">
+    <p class="lbl">دخول بحساب الموقع</p>
+    <input class="in" id="ph" inputmode="numeric" placeholder="رقم الموبايل (01xxxxxxxxx)">
+    <input class="in" id="pin" inputmode="numeric" maxlength="4" placeholder="الكود السري (٤ أرقام)">
+    <button class="btn" id="loginBtn">دخول</button>
+    <p class="hint">نفس رقمك وكودك اللي بتدخل بيهم الموقع.</p>
+    <p class="err" id="loginErr"></p>
+  </div>
+
+  <div class="card" id="upCard" style="display:none">
+    <p class="lbl">ارفع الدرس</p>
+    <label class="file" id="drop">
+      <input type="file" id="file" accept="application/pdf,image/*" multiple>
+      <span id="fileName">دوس هنا واختار ملف PDF أو صور من موبايلك</span>
+    </label>
+    <button class="btn" id="goBtn" style="margin-top:12px" disabled>ابدأ</button>
+    <div class="prog" id="prog"><i id="progBar"></i></div>
+    <p class="hint" id="quotaHint">٣ ملفات في اليوم لكل حساب · أقصى ٨ صفحات في المرة.</p>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div id="out"></div>
+  <p class="foot">Designed by Hadi Diaa</p>
+</div>
+
+<script type="module">
+const SBU = 'https://zcamgbtmwwwcumidavut.supabase.co';
+const SBK = 'sb_publishable_lbWa2CPFnC4nJPpouyFmvg_WLETxd_M';
+const TOKEN_KEY = 'abtal-exam-token';
+const MAX_PAGES = 8;
+const MAX_W = 1100;
+
+const $ = (id) => document.getElementById(id);
+const token = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } };
+
+function showErr(el, msg) { el.textContent = msg; el.style.display = 'block'; }
+function hideErr(el) { el.style.display = 'none'; }
+
+function gate() {
+  const t = token();
+  $('loginCard').style.display = t ? 'none' : 'block';
+  $('upCard').style.display = t ? 'block' : 'none';
+}
+gate();
+
+async function rpc(fn, body) {
+  const r = await fetch(SBU + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { 'apikey': SBK, 'Authorization': 'Bearer ' + SBK, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body || {}),
+  });
+  return r.json().catch(() => ({ ok: false }));
+}
+
+$('loginBtn').addEventListener('click', async () => {
+  hideErr($('loginErr'));
+  const ph = ($('ph').value || '').replace(/[^0-9]/g, '');
+  const pin = ($('pin').value || '').replace(/[^0-9]/g, '');
+  if (!/^01[0-9]{9}$/.test(ph)) return showErr($('loginErr'), 'رقم الموبايل مش مظبوط');
+  if (!/^[0-9]{4}$/.test(pin)) return showErr($('loginErr'), 'الكود ٤ أرقام');
+  const r = await rpc('exam_login', { p_phone: ph, p_pin: pin });
+  if (!r || !r.ok || !r.token) return showErr($('loginErr'), 'الرقم أو الكود غلط');
+  localStorage.setItem(TOKEN_KEY, r.token);
+  gate();
+});
+
+// ---------- images ----------
+function fitCanvas(canvas) {
+  if (canvas.width <= MAX_W) return canvas;
+  const s = MAX_W / canvas.width;
+  const c2 = document.createElement('canvas');
+  c2.width = Math.round(canvas.width * s);
+  c2.height = Math.round(canvas.height * s);
+  c2.getContext('2d').drawImage(canvas, 0, 0, c2.width, c2.height);
+  return c2;
+}
+function canvasToJpeg(c) { return fitCanvas(c).toDataURL('image/jpeg', 0.82); }
+
+async function pdfToImages(file) {
+  const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs';
+  const buf = await file.arrayBuffer();
+  const doc = await pdfjs.getDocument({ data: buf }).promise;
+  const n = Math.min(doc.numPages, MAX_PAGES);
+  const out = [];
+  for (let i = 1; i <= n; i++) {
+    setProg(i / (n + 1));
+    const page = await doc.getPage(i);
+    const vp = page.getViewport({ scale: 2 });
+    const canvas = document.createElement('canvas');
+    canvas.width = vp.width; canvas.height = vp.height;
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    out.push(canvasToJpeg(canvas));
+  }
+  return out;
+}
+
+function imageToJpeg(file) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      res(canvasToJpeg(c));
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = () => rej(new Error('img'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+function setProg(p) {
+  const box = $('prog'); box.style.display = 'block';
+  $('progBar').style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%';
+}
+
+let picked = [];
+$('file').addEventListener('change', (e) => {
+  picked = [...e.target.files];
+  const n = picked.length;
+  $('fileName').textContent = n ? (n === 1 ? picked[0].name : n + ' ملفات مختارة') : 'دوس هنا واختار ملف PDF أو صور من موبايلك';
+  $('goBtn').disabled = !n;
+  hideErr($('err'));
+});
+
+$('goBtn').addEventListener('click', async () => {
+  hideErr($('err'));
+  const btn = $('goBtn');
+  btn.disabled = true; btn.textContent = 'بيقرا الملف…';
+  $('out').innerHTML = '';
+  try {
+    let images = [];
+    for (const f of picked) {
+      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+        const imgs = await pdfToImages(f);
+        images = images.concat(imgs);
+      } else if (f.type.startsWith('image/')) {
+        images.push(await imageToJpeg(f));
+      }
+      if (images.length >= MAX_PAGES) break;
+    }
+    images = images.slice(0, MAX_PAGES);
+    if (!images.length) throw new Error('nofile');
+    setProg(0.85);
+    btn.textContent = 'بيكتب الملخص…';
+    const r = await fetch(SBU + '/functions/v1/study-ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SBK, 'Authorization': 'Bearer ' + SBK },
+      body: JSON.stringify({ token: token(), images }),
+    });
+    setProg(1);
+    const j = await r.json().catch(() => ({ ok: false, err: 'server' }));
+    if (!j.ok) {
+      const map = {
+        quota: 'خلصت الـ٣ ملفات بتوع النهاردة. جرّب تاني بعد ٨ الصبح.',
+        busy: 'السيرفر مشغول دلوقتي أو الحد اليومي للموقع كله خلص. جرّب بعد شوية.',
+        nokey: 'الإعداد ناقص (مفتاح الذكاء الاصطناعي مش متسجل).',
+        auth: 'دخولك انتهى، سجّل خروج وادخل تاني.',
+        empty: 'الملف فاضي أو مش مقروء. جرّب صور أوضح.',
+        parse: 'الموديل رجّع رد مش مفهوم. جرّب تاني.',
+      };
+      throw new Error(map[j.err] || ('حصل خطأ: ' + (j.err || 'server')));
+    }
+    render(j.data, j.left);
+    if (typeof j.left === 'number') $('quotaHint').textContent = 'باقي لك ' + j.left + ' من ٣ ملفات النهاردة.';
+  } catch (e) {
+    showErr($('err'), e.message === 'nofile' ? 'اختار ملف PDF أو صور الأول.' : (e.message || 'حصل خطأ، جرّب تاني.'));
+  } finally {
+    btn.disabled = false; btn.textContent = 'ابدأ';
+    $('prog').style.display = 'none';
+  }
+});
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render(d, left) {
+  const out = $('out');
+  if (!d) return;
+  const dz = 'مسودة بالذكاء الاصطناعي — راجعها من الكتاب قبل ما تعتمد عليها.';
+  let h = '';
+  h += '<div class="draft">' + dz + '</div>';
+  h += '<div class="card"><p class="lbl">الدرس</p><div style="font-size:17px;font-weight:800">' + esc(d['عنوان'] || 'درس') + '</div></div>';
+
+  h += '<div class="sec"><h2><span class="n">١</span>اذكر</h2><ul>';
+  (d['اذكر'] || []).forEach((x) => { h += '<li>' + esc(x) + '</li>'; });
+  h += '</ul><p class="hint">' + dz + '</p></div>';
+
+  h += '<div class="sec"><h2><span class="n">٢</span>راجع</h2><ul>';
+  (d['راجع'] || []).forEach((x) => { h += '<li>' + esc(x) + '</li>'; });
+  h += '</ul><p class="hint">' + dz + '</p></div>';
+
+  h += '<div class="sec"><h2><span class="n">٣</span>احل</h2>';
+  (d['احل'] || []).forEach((q, i) => {
+    h += '<div class="q"><b>' + (i + 1) + ') ' + esc(q['س']) + '</b>';
+    (q['اختيارات'] || []).forEach((o) => { h += '<div class="opt">' + esc(o) + '</div>'; });
+    h += '<div class="ans">الإجابة: ' + esc(q['ج']) + '</div>';
+    if (q['ليه']) h += '<div class="why">' + esc(q['ليه']) + '</div>';
+    h += '</div>';
+  });
+  h += '<p class="hint">' + dz + '</p></div>';
+
+  h += '<div class="sec"><h2><span class="n">٤</span>ملخص ١٠ دقايق</h2><div class="plan">';
+  (d['ملخص_١٠_دقائق'] || []).forEach((s) => {
+    h += '<div class="row"><span class="t">' + esc(s['الدقايق']) + '</span><span class="a">' + esc(s['اعمل']) + '</span></div>';
+  });
+  h += '</div><p class="hint">' + dz + '</p></div>';
+
+  h += '<button class="btn ghost" onclick="window.print()">اطبع أو احفظ PDF</button>';
+  out.innerHTML = h;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
